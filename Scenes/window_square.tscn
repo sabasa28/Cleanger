@@ -28,7 +28,6 @@ z_index = 1
 collision = NodePath("../Area2D/CollisionShape2D")
 textureForMask = ExtResource("4_a0uui")
 amount_of_window_before_fullclean = 0.9
-super_pixels_per_side = 32
 window = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="Drawing" unique_id=2093804713]

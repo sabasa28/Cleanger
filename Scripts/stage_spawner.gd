@@ -17,6 +17,7 @@ func _ready() -> void:
 	Objectives.window_spawn_y = window_spawn_origin.y
 
 func on_window_cleaned(window_num : int) -> void:
+	InGameUi.clean_minimap_window(window_num)
 	windows_state[window_num] = true
 	Stats.add_window_cleaned()
 	var floor : int = window_num / columns_and_rows.x
@@ -29,9 +30,10 @@ func on_window_cleaned(window_num : int) -> void:
 		floors_state[floor] = true
 		Stats.add_floor_cleaned(floor)
 
-func reset_windows() -> void:
+func reset_windows(player_inital_pos : Vector2) -> void:
 	window_spawn_origin.x = Stats.get_map_h_limits().x
 	columns_and_rows = Stats.get_map_windows_amount()
+	InGameUi.initialize_minimap(columns_and_rows, player_inital_pos)
 	on_reset_windows.emit()
 	windows_state.clear()
 	floors_state.clear()

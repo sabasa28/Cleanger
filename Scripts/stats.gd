@@ -18,6 +18,7 @@ var gameplay_controller : GameplayController
 
 
 var total_coins : int = 1000000000000000
+var run_coins : int = 0
 var floors_cleaned : int
 var current_floor : int
 var windows_cleaned : int
@@ -29,8 +30,8 @@ var floor_value : float = 0.0
 var spot_value : float = 2.0
 var golden_spot_value : float = 50.0
 #combo related
-var initial_combo_value : int = 0.0
-var current_combo_value : int = 0.0
+var initial_combo_value : int = 0
+var current_combo_value : int = 0
 const initial_time_for_combo : float = 10000.0 #in miliseconds
 var current_time_for_combo : float 
 var combo_time_lowering_speed : float = 1.0
@@ -39,7 +40,7 @@ var last_combo_time : float = 0.0
 var min_combo_time : float = 0.5
 var current_combo_num : int = 0
 var current_combo_coins : int = 0
-var total_combo_coins : int = 0
+var total_combo_coins : int = 0 #remover?
 var max_run_combo : int = 0
 
 var cleaning_power : float = 4.0 #(times to clean spot, lower is better)
@@ -69,7 +70,7 @@ var water_bombs_per_frenesi : int = 0
 var windows_before_water_bomb_frenesi : int = 15
 var current_windows_before_water_bomb_frenesi : int = 20
 
-var cleaner_explotion_times : float = 10.0
+var cleaner_explotion_times : float = 8.0#10.0
 var cleaner_explotion_unlocked : bool = false
 var cleaner_explotion_range : float = 1.0 #actually a multiplier
 var cleaner_explotion_water_bomb_chance : float = 0.0
@@ -85,9 +86,14 @@ var persistent_pelicans_enabled = false
 
 var stun_resistance : float = 0.0
 
+var max_overtime_time : float = 20.0
+var overtime_time : float = 0.0
+var overtime_extra_coin_percentage : float = 10.0
+var on_overtime : bool = false
+
 #map stuff
 var current_map : int = 0
-var h_limit : Vector2 = Vector2(-1650.0,1650.0) #x left, y right
+var h_limit : Vector2
 const windows_amount : Array[Vector2i] = [Vector2i(10,20)] #x width, y height
 const window_size : Vector2i = Vector2i(496,832) #si se modifica hay que ver que sea divisible por los superpixelsperside en drawing
 var limits_calculated : bool = false #reset to false whenever we change map ah por que hablaba en ingles
@@ -122,6 +128,7 @@ func end_run() -> void:
 	add_run_coins_to_total()
 	total_runs += 1
 	InGameUi.update_run_windows_floors_and_combo(windows_cleaned, spots_cleaned, floors_cleaned if floor_value != 0.0 else -1, max_run_combo if initial_combo_value != 0.0 else -1)
+	run_coins = 0
 	floors_cleaned = 0
 	windows_cleaned = 0
 	spots_cleaned = 0
@@ -133,12 +140,16 @@ func end_run() -> void:
 	current_windows_before_water_bomb_frenesi = windows_before_water_bomb_frenesi
 	InGameUi.reset_combo_amount_text()
 	on_run_ended.emit()
+	on_overtime = false
+
+func on_overtime_start() -> void:
+	on_overtime = true
 
 func add_run_coins_to_total() -> void:
-	var coins_earned : int = int((windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins) * (1.0 + floors_cleaned * floor_value)) #aca se multiplicaria con el multiplicador
-	total_coins += coins_earned
-	InGameUi.update_run_coins_label(coins_earned)
-	on_coins_changed.emit(total_coins, coins_earned)
+	#var coins_earned : int = int((windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins) * (1.0 + floors_cleaned * floor_value)) #aca se multiplicaria con el multiplicador
+	total_coins += run_coins
+	InGameUi.update_run_coins_label(run_coins)
+	on_coins_changed.emit(total_coins, run_coins)
 
 func try_remove_coins_from_total(coins_to_remove : int) -> bool:
 	if coins_to_remove < total_coins:
@@ -162,12 +173,14 @@ func add_floor_cleaned(floor_cleaned : int) -> void:
 
 func add_window_cleaned() -> void:
 	windows_cleaned += 1
+	var coins_gained : int = window_value if !on_overtime else window_value * (1.0 + overtime_extra_coin_percentage / 100.0)
+	run_coins += coins_gained
 	if water_bomb_frenesi_enabled:
 		current_windows_before_water_bomb_frenesi -= 1
 		if current_windows_before_water_bomb_frenesi == 0:
 			on_water_bomb_frenesi_started.emit()
 	try_add_combo()
-	update_window_related_ui(window_value)
+	update_window_related_ui(coins_gained)
 	on_window_cleaned.emit(windows_cleaned)
 
 func try_add_combo() -> void:
@@ -197,21 +210,30 @@ func on_combo_finished() -> void:
 			max_run_combo = current_combo_num
 		current_combo_num = 0
 		InGameUi.reset_combo_amount_text()
-		total_combo_coins += current_combo_coins
+		run_coins += current_combo_coins
 		update_window_related_ui(current_combo_coins)
 		current_combo_coins = 0
 
 func check_height(player_height : float, last_player_height : float) -> void:
 	on_height_changed.emit(player_height, last_player_height)
 
-func add_dirty_spot_cleaned(spot : Node2D) -> void:
+func add_dirty_spot_cleaned(spot : Node2D) -> void: #remover parametro?
 	spots_cleaned += 1
-	update_window_related_ui(spot_value)
+	var coins_gained : int = spot_value if !on_overtime else spot_value * (1.0 + overtime_extra_coin_percentage / 100.0)
+	run_coins += coins_gained
+	update_window_related_ui(coins_gained)
 	on_spot_cleaned.emit(spots_cleaned)
-	
+
+func add_golden_spot_cleaned(golden_spot : Node2D) -> void: #remover parametro?
+	golden_spots_cleaned += 1
+	var coins_gained : int = golden_spot_value if !on_overtime else golden_spot_value * (1.0 + overtime_extra_coin_percentage / 100.0)
+	run_coins += coins_gained
+	update_window_related_ui(coins_gained)
+	#on_golden_spot_cleaned.emit(golden_spots_cleaned)
 
 func update_window_related_ui(last_value_added : float) -> void:
-	InGameUi.update_windows_label(windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins, last_value_added)
+	#InGameUi.update_windows_label(windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins, last_value_added)
+	InGameUi.update_windows_label(run_coins, last_value_added)
 
 func update_cleaning_power(new_cleaning_power : float) -> void:
 	cleaning_power = new_cleaning_power
@@ -320,6 +342,12 @@ func enable_persistent_pelicans() -> void:
 
 func enable_super_water_bomb() -> void:
 	super_water_bomb_enabled = true
+
+func raise_overtime_time(amount_to_raise : float) -> void:
+	overtime_time += amount_to_raise
+
+func raise_overtime_extra_coins_percentage(amount_to_raise : float) -> void:
+	overtime_extra_coin_percentage += amount_to_raise
 
 func get_strength_modifier() -> float:
 	return strength_modifier

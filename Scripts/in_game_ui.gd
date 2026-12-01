@@ -1,6 +1,6 @@
 extends Node
 
-@export var timer_label : Label
+@export var timer_label : RichTextLabel
 @export var combo_amount_label : Label
 @export var combo_circular_timer : TextureProgressBar
 @export var combo_timer_base_color : Color
@@ -26,10 +26,21 @@ var end_day_button_timer : float = 0.0
 signal on_day_end
 @export var combo_ui : Control
 @export var floors_ui : Control
+var minimap_window_prefab = preload("res://Scenes/minimap_window.tscn")
+@export var minimap_panel : Control
+var minimap_window_size : Vector2 = Vector2(50.0,75.0)
+var minimap_window_offset : float = 2.0
+var minimap_dist_between_windows : Vector2
+var minimap_windows : Array[TextureRect]
+var minimap_origin : Vector2
+var minimap_proportion_to_real_map : Vector2
+@export var minimap_scale : float
 
 func _ready() -> void:
-	final_floor_label.text = ""
-	final_combo_label.text = ""
+	#final_floor_label.text = ""
+	#final_combo_label.text = ""
+	minimap_dist_between_windows = minimap_window_size + Vector2.ONE * minimap_window_offset
+	minimap_origin = minimap_panel.position
 	end_stats_panel.visible = false
 	display_combo(false)
 	display_floors(false)
@@ -45,6 +56,7 @@ func set_timer_text(time_left_num : int) -> void:
 	timer_label.text = format_time(time_left_num)
 
 func set_combo_timer_text(time_left_num : int, time_left_ooo : float) -> void: #ooo = out of one
+	return
 	if time_left_ooo == 0.0:
 		combo_circular_timer.value = 1.0
 		combo_circular_timer.tint_progress = combo_timer_stoped_color
@@ -60,10 +72,12 @@ func set_combo_timer_text(time_left_num : int, time_left_ooo : float) -> void: #
 		combo_circular_timer.tint_progress = combo_timer_base_color
 
 func set_combo_amount_text(new_combo_amount : int) -> void:
+	return
 	new_combo_amount+=1
 	combo_amount_label.text = str(new_combo_amount)
 
 func reset_combo_amount_text() -> void:
+	return
 	combo_amount_label.text = str(0)
 
 func format_time(time_left_num : int) -> String:
@@ -97,6 +111,7 @@ func update_windows_label(new_windows_amount : int, windows_added : int) -> void
 	windows_rising_text_pool.release_array_element(str(windows_added))
 
 func update_floor_multiplier_label(new_floor_multiplier : float, multiplier_added : float) -> void:
+	return
 	floors_label.text = str(new_floor_multiplier, "x")
 	floors_rising_text_pool.release_array_element(str(multiplier_added, "x"))
 
@@ -104,6 +119,7 @@ func update_run_coins_label(run_coins : int) -> void:
 	final_coins_label.text = str(run_coins, " argentinian pesos!")
 
 func update_run_windows_floors_and_combo(windows : int, spots : int, floors : int, combo : int) -> void:
+	return
 	final_windows_label.text = str("- ", windows, " windows cleaned.")
 	final_spots_label.text = str("- ", spots, " spots cleaned.")
 	if floors != -1:
@@ -113,6 +129,7 @@ func update_run_windows_floors_and_combo(windows : int, spots : int, floors : in
 
 func reset_ui() -> void:
 	windows_label.text = str(0)
+	return
 	floors_label.text = str(1.0, "x")
 
 func show_run_stats() -> void:
@@ -124,7 +141,32 @@ func _on_end_day_button_pressed() -> void:
 	on_day_end.emit()
 
 func display_combo(display : bool) -> void:
+	return
 	combo_ui.visible = display
 
 func display_floors(display : bool) -> void:
+	return
 	floors_ui.visible = display
+
+func initialize_minimap(windows : Vector2i, player_inital_pos : Vector2) -> void:
+	minimap_panel.size = minimap_dist_between_windows * Vector2(windows)
+	var window_spawn_origin = Vector2 (0.0, minimap_panel.size.y - minimap_dist_between_windows.y)
+	for rows in windows.y:
+		for columns in windows.x:
+			var spawned_window : TextureRect = minimap_window_prefab.instantiate()
+			minimap_panel.add_child(spawned_window)
+			minimap_windows.append(spawned_window)
+			spawned_window.size = minimap_window_size
+			spawned_window.position = window_spawn_origin + Vector2 (minimap_dist_between_windows.x * columns, -minimap_dist_between_windows.y * rows)
+	minimap_panel.position = minimap_origin - Vector2(minimap_panel.size.x / 2.0, minimap_panel.size.y / 2.0)
+	minimap_panel.scale = Vector2.ONE * minimap_scale
+	minimap_panel.position.y -= minimap_panel.size.y / 2.0 * minimap_panel.scale.y
+	minimap_proportion_to_real_map = (Vector2(windows) * minimap_dist_between_windows) / Vector2(windows * Stats.window_size) * minimap_panel.scale
+	update_minimap_pos(player_inital_pos)
+
+func clean_minimap_window(window_num : int) -> void:
+	minimap_windows[window_num].self_modulate = Color.GREEN
+
+func update_minimap_pos(real_world_delta : Vector2) -> void:
+	minimap_panel.position -= real_world_delta * minimap_proportion_to_real_map
+	

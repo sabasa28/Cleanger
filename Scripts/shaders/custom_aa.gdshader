@@ -11,5 +11,5 @@ void fragment() {
 	MY_AA(p, UV, TEXTURE_PIXEL_SIZE);
 	
 	COLOR = texture(TEXTURE, p);
-	COLOR.a = a;
+	COLOR.a = a; //asi no se ignora el alfa del modulate pero igual si se ignora el color, habria que ver si es necesario que no se olvide
 }

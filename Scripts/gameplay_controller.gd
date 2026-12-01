@@ -12,7 +12,8 @@ var on_cleaning_phase : bool = false
 var current_objective
 @export var stage_spawner : Node2D
 @export var run_time : float
-var overtime_time : float = 25.0
+var overtime_time : float
+var max_overtime_time : float
 @export var player : Player
 @export var upgrades_ui : Node
 var min_time_between_pelican_spawn : float
@@ -41,6 +42,7 @@ var on_overtime : bool = false
 func _ready() -> void:
 	atmosphere_light_light_panel.color = Color.LIGHT_GOLDENROD
 	atmosphere_dark_light_panel.color = Color.MIDNIGHT_BLUE
+	max_overtime_time = Stats.max_overtime_time
 	var map_limits = Stats.get_map_h_limits()
 	left_limit = map_limits.x
 	right_limit = map_limits.y
@@ -51,11 +53,10 @@ func _ready() -> void:
 	collision_limit_Roof.global_position.y = map_height - collision_limits_offset
 	building_visual.size = Vector2(map_length + building_offset_to_windows * 2.0, -map_height + building_offset_to_windows)
 	building_visual.global_position = Vector2(-building_visual.size.x / 2.0, -building_visual.size.y)
-	stage_spawner.reset_windows()
+	stage_spawner.reset_windows(player.initial_pos)
 	InGameUi.on_day_end.connect(end_day)
 	Stats.gameplay_controller = self
 	Stats.set_initial_values()
-	timer_end = run_time + overtime_time
 	combo_timer_speed = Stats.combo_time_lowering_speed
 	upgrades_ui.on_upgrades_finished.connect(start_cleaning_phase)
 	start_cleaning_phase()
@@ -64,6 +65,9 @@ func _ready() -> void:
 
 func start_cleaning_phase() -> void:
 	water_pelican_chance = Stats.water_pelican_chance
+	overtime_time = Stats.overtime_time
+	timer_end = run_time + overtime_time
+	on_overtime = false
 	upgrades_ui.visible = false
 	on_cleaning_phase = true
 	player.reset()
@@ -73,7 +77,6 @@ func start_cleaning_phase() -> void:
 	current_timer = 0.0
 	atmosphere_dark_light_panel.color.a = initial_alpha
 	atmosphere_light_light_panel.color.a = 0.0
-	on_overtime = false
 	InGameUi.set_timer_text((int)(timer_end - current_timer))#por la conversion pierdo tiempo visualmente?
 	stop_combo_timer()
 	Stats.start_run()
@@ -106,10 +109,12 @@ func _process(delta: float) -> void:
 				else:
 					atmosphere_light_light_panel.color.a = lerpf(initial_alpha, 0.0, (current_timer - (run_time / 2.0)) / (run_time / 2.0))
 			elif !on_overtime:
-				on_overtime = true
-				atmosphere_dark_light_panel.color.a = lerpf(0.0, final_alpha, (current_timer - run_time) / overtime_time)
+				if overtime_time != 0.0: #we dont go into overtime if there's no overtime, next frame will end cleaning phase
+					on_overtime = true
+					Stats.on_overtime_start()
+					atmosphere_dark_light_panel.color.a = lerpf(0.0, final_alpha, (current_timer - run_time) / max_overtime_time)
 			else:
-				atmosphere_dark_light_panel.color.a = lerpf(0.0, final_alpha, (current_timer - run_time) / overtime_time)
+				atmosphere_dark_light_panel.color.a = lerpf(0.0, final_alpha, (current_timer - run_time) / max_overtime_time)
 			current_timer += delta
 			InGameUi.set_timer_text((int)(timer_end - current_timer))#por la conversion pierdo tiempo visualmente?
 		if running_combo_timer:
@@ -131,7 +136,6 @@ func _process(delta: float) -> void:
 			spawned_pelican.initialize(going_right, map_length + pelican_offset_to_limits, is_water_pelican, Stats.persistent_pelicans_enabled)
 			pelican_spawn_timer = 0.0
 			time_until_next_pelican_spawn = randf_range(min_time_between_pelican_spawn, max_time_between_pelican_spawn)
-
 
 func set_combo_timer(new_time : float) -> void:
 	running_combo_timer = true

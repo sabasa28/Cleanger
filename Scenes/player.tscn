@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://fqqwyclwovdg" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Script" uid="uid://drrj3740hitrm" path="res://Scripts/cleaner.gd" id="3_vgqql"]
 [ext_resource type="Shader" uid="uid://d4fbii6bdmx7j" path="res://Scripts/shaders/custom_aa.gdshader" id="3_x3wgy"]
-[ext_resource type="Texture2D" uid="uid://cav3oajmmfa27" path="res://Assets/Sprites/frog.png" id="4_fkybt"]
 [ext_resource type="Texture2D" uid="uid://duhj00ct0l6pd" path="res://Assets/Sprites/cleaner.png" id="4_vgqql"]
 [ext_resource type="Script" uid="uid://b4wtdvwvkranb" path="res://Scripts/reference_holder.gd" id="5_fkybt"]
+[ext_resource type="Texture2D" uid="uid://bnrpo488vbsek" path="res://Assets/Sprites/frog_separation_test3.png" id="5_x3wgy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
 radius = 63.03
@@ -211,7 +211,7 @@ texture_filter = 2
 material = SubResource("ShaderMaterial_x3wgy")
 position = Vector2(-107, 7.999995)
 scale = Vector2(4, 4)
-texture = ExtResource("4_fkybt")
+texture = ExtResource("5_x3wgy")
 centered = false
 offset = Vector2(-80, -56.592)
 region_enabled = true

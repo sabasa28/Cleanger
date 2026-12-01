@@ -24,6 +24,7 @@ var cleaner_cleaning_rot_speed_modifier : float
 var unpaused_timer : float
 @export var time_to_unpause : float
 var waiting_to_unpause : bool = false
+var last_pos : Vector2 
 
 @export var impulse_strength_modifier : float
 var time_impulsing : float = 0.0
@@ -64,6 +65,7 @@ func _ready() -> void:
 	Stats.on_water_bomb_frenesi_started.connect(on_water_bomb_frenesi_started)
 	cleaner_cleaning_rot_speed_modifier = Stats.rotation_speed
 	initial_pos = global_position
+	last_pos = initial_pos
 	last_checked_height = global_position.y
 	initial_gravity_scale = gravity_scale
 	Objectives.initiate_objective()
@@ -167,7 +169,9 @@ func _process(delta: float) -> void:
 		Stats.check_height(global_position.y, last_checked_height)
 		last_checked_height = global_position.y
 	
-	#camera.global_position = (global_position + camera_offest).round()
+	if global_position != last_pos:
+		InGameUi.update_minimap_pos(global_position - last_pos)
+		last_pos = global_position
 
 func start_cleaning_dirty_spot() -> void:
 	linear_velocity *= 0.7

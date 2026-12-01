@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bwxk80e5a50nv"]
+
+[ext_resource type="Texture2D" uid="uid://cr8cwpf0ourmf" path="res://Assets/Sprites/greySquare.png" id="1_kd8t4"]
+
+[node name="Node2D" type="TextureRect" unique_id=1422741970]
+self_modulate = Color(1, 0.16470589, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -270.0
+offset_right = -430.0
+offset_bottom = -195.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_kd8t4")
+expand_mode = 4

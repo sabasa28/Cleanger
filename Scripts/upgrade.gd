@@ -63,7 +63,8 @@ enum modifiable_stat
 	stun_resistance,
 	explotions_range_buff,
 	water_bombs_per_frenesi,
-	coins_per_windows_and_spots
+	coins_per_windows_and_spots,
+	overtime_time
 }
 
 func try_init(upgrade_num : int) -> void:
@@ -150,6 +151,9 @@ func apply_upgrade() -> bool:
 		modifiable_stat.coins_per_windows_and_spots:
 			Stats.raise_window_value(upgrade_main_amount)
 			Stats.raise_spot_value(upgrade_extra_amount)
+		modifiable_stat.overtime_time:
+			Stats.raise_overtime_time(upgrade_main_amount)
+			Stats.raise_overtime_extra_coins_percentage(upgrade_extra_amount)
 	current_level += 1
 	if current_level == 1:
 		button_node.on_bought()
