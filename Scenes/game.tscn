@@ -18,7 +18,7 @@ distance = -1.3
 
 [node name="Player" parent="." unique_id=1559178234 node_paths=PackedStringArray("camera") instance=ExtResource("1_ebmjs")]
 position = Vector2(0, -456)
-gravity_scale = 1.0
+gravity_scale = 2.0
 time_to_unpause = 2.0
 camera = NodePath("Camera2D")
 

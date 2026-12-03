@@ -28,12 +28,21 @@ signal on_day_end
 @export var floors_ui : Control
 var minimap_window_prefab = preload("res://Scenes/minimap_window.tscn")
 @export var minimap_panel : Control
+@export var minimap_holder : Control
+var minimap_enabled : bool = false
+@export var minimap_text_panel : Control
+@export var minimap_windows_text : RichTextLabel
+@export var minimap_altitude_text : RichTextLabel
+var minimap_text_enabled : bool = false
+@export var minimap_arrows : Control
+var minimap_arrow_enabled : bool = false
 var minimap_window_size : Vector2 = Vector2(50.0,75.0)
 var minimap_window_offset : float = 2.0
 var minimap_dist_between_windows : Vector2
 var minimap_windows : Array[TextureRect]
 var minimap_origin : Vector2
 var minimap_proportion_to_real_map : Vector2
+var minimap_total_windows : int
 @export var minimap_scale : float
 
 func _ready() -> void:
@@ -150,6 +159,7 @@ func display_floors(display : bool) -> void:
 
 func initialize_minimap(windows : Vector2i, player_inital_pos : Vector2) -> void:
 	minimap_panel.size = minimap_dist_between_windows * Vector2(windows)
+	minimap_total_windows = windows.x * windows.y
 	var window_spawn_origin = Vector2 (0.0, minimap_panel.size.y - minimap_dist_between_windows.y)
 	for rows in windows.y:
 		for columns in windows.x:
@@ -158,15 +168,56 @@ func initialize_minimap(windows : Vector2i, player_inital_pos : Vector2) -> void
 			minimap_windows.append(spawned_window)
 			spawned_window.size = minimap_window_size
 			spawned_window.position = window_spawn_origin + Vector2 (minimap_dist_between_windows.x * columns, -minimap_dist_between_windows.y * rows)
-	minimap_panel.position = minimap_origin - Vector2(minimap_panel.size.x / 2.0, minimap_panel.size.y / 2.0)
 	minimap_panel.scale = Vector2.ONE * minimap_scale
+	minimap_panel.position = minimap_origin - Vector2(minimap_panel.size.x / 2.0, minimap_panel.size.y / 2.0)
 	minimap_panel.position.y -= minimap_panel.size.y / 2.0 * minimap_panel.scale.y
 	minimap_proportion_to_real_map = (Vector2(windows) * minimap_dist_between_windows) / Vector2(windows * Stats.window_size) * minimap_panel.scale
-	update_minimap_pos(player_inital_pos)
+	update_minimap_pos(player_inital_pos, player_inital_pos.y)
 
 func clean_minimap_window(window_num : int) -> void:
 	minimap_windows[window_num].self_modulate = Color.GREEN
 
-func update_minimap_pos(real_world_delta : Vector2) -> void:
+func update_minimap_pos(real_world_delta : Vector2, real_world_altitude : float) -> void:
 	minimap_panel.position -= real_world_delta * minimap_proportion_to_real_map
-	
+	minimap_altitude_text.text = str("Altitude:\n", round(-real_world_altitude / Stats.pixels_in_a_meter),"mts")
+
+func reset_minimap_pos(player_initial_pos) -> void:
+	minimap_panel.position = minimap_origin - Vector2(minimap_panel.size.x / 2.0, minimap_panel.size.y / 2.0)
+	minimap_panel.position.y -= minimap_panel.size.y / 2.0 * minimap_panel.scale.y
+	update_minimap_pos(player_initial_pos, player_initial_pos.y)
+
+func enable_minimap() -> void:
+	minimap_holder.visible = true
+
+func enable_minimap_text() -> void:
+	minimap_text_panel.visible = true
+	minimap_windows_text.text = str("Windows:\n", "0/", minimap_total_windows)
+	Stats.on_window_cleaned.connect(update_minimap_windows_text)
+
+func update_minimap_windows_text(windows_cleaned : int) -> void:
+	minimap_windows_text.text = str("Windows:\n", windows_cleaned, "/", minimap_total_windows)
+
+func enable_minimap_arrows() -> void:
+	pass
+	#minimap_arrows.visible = true
+
+#append n
+#
+#for x = 1 ; x < cantidad que checkear inicialmente; x ++
+#{
+#l = x //esto no es nada, es para no perderme
+#f = x
+#
+#fvpp = x*vpp
+#
+#append n + x, n - x, n + fvpp, n - fvpp
+#
+#for i = 1 ; i < x ; i++
+#{
+		 #append n + fvpp + i,  n + fvpp - i, n - fvpp + i,  n - fvpp - i
+		 #ivpp = i*vpp
+		#append n + x + ivpp, n + x - ivpp, n - x + ivpp , n - x -  ivpp
+#}
+#
+#append n - x + fvpp, n - x - fvpp, n + x + fvpp, n + x - fvpp
+#}

@@ -170,7 +170,7 @@ func _process(delta: float) -> void:
 		last_checked_height = global_position.y
 	
 	if global_position != last_pos:
-		InGameUi.update_minimap_pos(global_position - last_pos)
+		InGameUi.update_minimap_pos(global_position - last_pos, global_position.y)
 		last_pos = global_position
 
 func start_cleaning_dirty_spot() -> void:
@@ -187,6 +187,7 @@ func reset() -> void:
 	on_water_bomb_frenesi = false
 	stunned = false
 	global_position = initial_pos
+	InGameUi.reset_minimap_pos(initial_pos)
 	gravity_scale = initial_gravity_scale
 	swipe_current_cooldown = 0.0
 	ready_to_swipe = true

@@ -91,12 +91,15 @@ var overtime_time : float = 0.0
 var overtime_extra_coin_percentage : float = 10.0
 var on_overtime : bool = false
 
+var minimap_lvl :  int = 0
+
 #map stuff
 var current_map : int = 0
 var h_limit : Vector2
 const windows_amount : Array[Vector2i] = [Vector2i(10,20)] #x width, y height
 const window_size : Vector2i = Vector2i(496,832) #si se modifica hay que ver que sea divisible por los superpixelsperside en drawing
 var limits_calculated : bool = false #reset to false whenever we change map ah por que hablaba en ingles
+const pixels_in_a_meter : float = 280.0
 
 #prefabs
 var water_bomb_prefab = preload("res://Scenes/water_bomb.tscn")
@@ -116,7 +119,6 @@ func set_initial_values() -> void:
 	on_rotation_speed_changed.emit(rotation_speed)
 	on_speed_modified.emit(speed_modifier, cleaner_speed_level)
 	on_width_modified.emit(cleaner_width_level)
-	
 
 func start_run() -> void:
 	on_run_started.emit()
@@ -348,6 +350,21 @@ func raise_overtime_time(amount_to_raise : float) -> void:
 
 func raise_overtime_extra_coins_percentage(amount_to_raise : float) -> void:
 	overtime_extra_coin_percentage += amount_to_raise
+
+func enable_minimap_v1() -> void:
+	if minimap_lvl < 1:
+		minimap_lvl = 1
+		InGameUi.enable_minimap()
+
+func enable_minimap_v2() -> void:
+	if minimap_lvl == 1:
+		minimap_lvl = 2
+		InGameUi.enable_minimap_text()
+
+func enable_minimap_v3() -> void:
+	if minimap_lvl == 2:
+		minimap_lvl = 3
+		InGameUi.enable_minimap_arrows()
 
 func get_strength_modifier() -> float:
 	return strength_modifier

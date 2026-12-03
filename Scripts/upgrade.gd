@@ -12,6 +12,7 @@ enum description_modifiers
 @export var name : String
 @export var initial_description : String ## & se reemplaza por Upgrade Main Amount y @ por Upgrade Extra Amount
 @export var description : String ## & se reemplaza por Upgrade Main Amount y @ por Upgrade Extra Amount
+@export var disabled : bool = false
 @export_group("Description modifier")
 var char_to_replace : String = "&"
 var extra_char_to_replace : String = "@"
@@ -64,7 +65,10 @@ enum modifiable_stat
 	explotions_range_buff,
 	water_bombs_per_frenesi,
 	coins_per_windows_and_spots,
-	overtime_time
+	overtime_time,
+	minimapaV1,
+	minimapaV2,
+	minimapaV3
 }
 
 func try_init(upgrade_num : int) -> void:
@@ -90,7 +94,7 @@ func update_available() -> void:
 		if i.dependency_upgrade.current_level < i.lvl_of_dependency:
 			turn_available = false
 	
-	if turn_available:
+	if turn_available && !disabled:
 		available = true
 		update_button_and_menu()
 
@@ -154,6 +158,12 @@ func apply_upgrade() -> bool:
 		modifiable_stat.overtime_time:
 			Stats.raise_overtime_time(upgrade_main_amount)
 			Stats.raise_overtime_extra_coins_percentage(upgrade_extra_amount)
+		modifiable_stat.minimapaV1:
+			Stats.enable_minimap_v1()
+		modifiable_stat.minimapaV2:
+			Stats.enable_minimap_v2()
+		modifiable_stat.minimapaV3:
+			Stats.enable_minimap_v3()
 	current_level += 1
 	if current_level == 1:
 		button_node.on_bought()
