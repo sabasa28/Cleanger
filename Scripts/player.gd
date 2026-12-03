@@ -48,6 +48,10 @@ var water_bomb_frenesi_timer : float
 var swipe_anim_cooldown : float
 var swipe_anim_timer : float = 0.0
 var playing_swipe_anim : bool = false
+
+@export var stun_anim : AnimationPlayer
+@export var stun_sprite : Sprite2D
+
 @export var camera : Camera2D
 var camera_offest : Vector2
 
@@ -55,6 +59,8 @@ var camera_offest : Vector2
 
 func _ready() -> void:
 	#camera_offest = camera.position
+	stun_sprite.visible = false
+	stun_anim.stop()
 	swipe_modified_cooldown = swipe_base_cooldown / Stats.speed_modifier
 	unpaused_timer = time_to_unpause
 	Stats.on_rotation_speed_changed.connect(update_rot_speed)
@@ -82,6 +88,7 @@ func _process(delta: float) -> void:
 			unpaused_timer -= delta
 			if unpaused_timer <= 0.0:
 				paused = false
+				gravity_scale = initial_gravity_scale
 				waiting_to_unpause = false
 		return
 	
@@ -95,6 +102,8 @@ func _process(delta: float) -> void:
 		if stun_timer <= 0.0:
 			stun_timer = 0.0
 			stunned = false
+			stun_sprite.visible = false
+			stun_anim.stop()
 	
 	var target_rot : float = cleanerPivot.get_angle_to(get_global_mouse_position())
 	var rot_speed : float = (cleaner_rot_speed_base * delta * cleaner_cleaning_rot_speed_modifier) if cleaner.cleaning else cleaner_rot_speed_base * delta
@@ -182,17 +191,19 @@ func pause() -> void:
 	linear_velocity = Vector2.ZERO
 
 func reset() -> void:
-	unpause()
 	stun_timer = 0.0
 	on_water_bomb_frenesi = false
 	stunned = false
+	stun_sprite.visible = false
+	stun_anim.stop()
 	global_position = initial_pos
+	last_pos = initial_pos
 	InGameUi.reset_minimap_pos(initial_pos)
-	gravity_scale = initial_gravity_scale
 	swipe_current_cooldown = 0.0
 	ready_to_swipe = true
 	strength_modifier = Stats.get_strength_modifier()
 	cleaner_swipes_left_before_explotion = Stats.cleaner_explotion_times as int
+	unpause()
 
 func update_rot_speed(new_rot_speed : float) -> void:
 	cleaner_cleaning_rot_speed_modifier = new_rot_speed
@@ -237,6 +248,9 @@ func stun(stun_time : float) -> void:
 	if stun_timer < stun_time:
 		stun_timer = stun_time
 		stunned = true
+		stun_sprite.visible = true
+		stun_sprite.flip_v = sprite.flip_v
+		stun_anim.play("StunAnim")
 
 func _on_stop_lunge_animation_finished(anim_name: StringName) -> void:
 	if anim_name == lunge_end_anim_name:

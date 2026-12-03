@@ -230,7 +230,7 @@ name = "Explosión de agua"
 initial_description = "Cada & impulsos con tu limpiador causa una explosión de agua que limpia a su alrededor."
 description = "Disminuye a & la cantidad de impulsos antes de la proxima explosion de agua."
 description_modifier = 2
-modifier_N = 11.0
+modifier_N = 9.0
 upgrade_price = Array[int]([200, 500, 800, 1100, 1400, 2000])
 upgrade_main_amount = 1.0
 stat_to_modify = 9
@@ -413,6 +413,64 @@ stat_to_modify = 24
 button = NodePath("MarginContainer/Control/HorasExtra")
 metadata/_custom_type_script = "uid://b13bbk8g4cak"
 
+[sub_resource type="Resource" id="Resource_n5k7h"]
+script = ExtResource("2_mnydp")
+name = "Limpieza de tierra"
+description = "Te permite limpiar manchas de tierra."
+upgrade_price = Array[int]([250])
+stat_to_modify = 28
+button = NodePath("MarginContainer/Control/Removedor de tierra")
+metadata/_custom_type_script = "uid://b13bbk8g4cak"
+
+[sub_resource type="Resource" id="Resource_yy23y"]
+script = ExtResource("3_im2lx")
+dependency_upgrade = SubResource("Resource_n5k7h")
+lvl_of_dependency = 1
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[sub_resource type="Resource" id="Resource_nh07m"]
+script = ExtResource("2_mnydp")
+name = "Limpieza de oro"
+description = "Te permite limpiar manchas de oro."
+upgrade_price = Array[int]([250])
+stat_to_modify = 29
+button = NodePath("MarginContainer/Control/Removedor de oro")
+dependencies = Array[ExtResource("3_im2lx")]([SubResource("Resource_yy23y")])
+metadata/_custom_type_script = "uid://b13bbk8g4cak"
+
+[sub_resource type="Resource" id="Resource_2nh7p"]
+script = ExtResource("3_im2lx")
+dependency_upgrade = SubResource("Resource_nh07m")
+lvl_of_dependency = 1
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[sub_resource type="Resource" id="Resource_8lo3x"]
+script = ExtResource("2_mnydp")
+name = "Limpieza de UV"
+description = "Te permite limpiar manchas de UV."
+upgrade_price = Array[int]([250])
+stat_to_modify = 30
+button = NodePath("MarginContainer/Control/Removedor de UV")
+dependencies = Array[ExtResource("3_im2lx")]([SubResource("Resource_2nh7p")])
+metadata/_custom_type_script = "uid://b13bbk8g4cak"
+
+[sub_resource type="Resource" id="Resource_45j3v"]
+script = ExtResource("3_im2lx")
+dependency_upgrade = SubResource("Resource_n5k7h")
+lvl_of_dependency = 1
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[sub_resource type="Resource" id="Resource_4aay1"]
+script = ExtResource("2_mnydp")
+name = "Limpieza profunda"
+description = "Las manchas se limpian en & pasadas menos"
+upgrade_price = Array[int]([1, 2, 3])
+upgrade_main_amount = 1.0
+stat_to_modify = 31
+button = NodePath("MarginContainer/Control/LimpiezaProfunda")
+dependencies = Array[ExtResource("3_im2lx")]([SubResource("Resource_45j3v")])
+metadata/_custom_type_script = "uid://b13bbk8g4cak"
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kwblu"]
 load_path = "res://.godot/imported/Circle16x16Transparent.png-5971a33b7675edbf39b7cd779e5a3a89.ctex"
 
@@ -527,7 +585,7 @@ load_path = "res://.godot/imported/Circle32x32.png-1875a1b407d3ca4e9c2193bbea12d
 
 [node name="upgrades_ui" type="CanvasLayer" unique_id=820732258 node_paths=PackedStringArray("coins_text")]
 script = ExtResource("1_r7ofa")
-all_upgrades = Array[ExtResource("2_mnydp")]([SubResource("Resource_ws6wd"), SubResource("Resource_mnydp"), SubResource("Resource_hn3xb"), SubResource("Resource_2uf0n"), SubResource("Resource_8o8co"), SubResource("Resource_5symo"), SubResource("Resource_y0t3v"), SubResource("Resource_im2lx"), SubResource("Resource_0t6cm"), SubResource("Resource_tyk1r"), SubResource("Resource_n72eg"), SubResource("Resource_dmca1"), SubResource("Resource_pcqwb"), SubResource("Resource_iec8w"), SubResource("Resource_gdbay"), SubResource("Resource_8sexr"), SubResource("Resource_3dryh"), SubResource("Resource_qt5nw"), SubResource("Resource_nvpwg"), SubResource("Resource_tirye"), SubResource("Resource_ujqth"), SubResource("Resource_mgmes"), SubResource("Resource_rwp63"), SubResource("Resource_ieqmh"), SubResource("Resource_tw2ol"), SubResource("Resource_kwblu"), SubResource("Resource_jfc4k")])
+all_upgrades = Array[ExtResource("2_mnydp")]([SubResource("Resource_ws6wd"), SubResource("Resource_mnydp"), SubResource("Resource_hn3xb"), SubResource("Resource_2uf0n"), SubResource("Resource_8o8co"), SubResource("Resource_5symo"), SubResource("Resource_y0t3v"), SubResource("Resource_im2lx"), SubResource("Resource_0t6cm"), SubResource("Resource_tyk1r"), SubResource("Resource_n72eg"), SubResource("Resource_dmca1"), SubResource("Resource_pcqwb"), SubResource("Resource_iec8w"), SubResource("Resource_gdbay"), SubResource("Resource_8sexr"), SubResource("Resource_3dryh"), SubResource("Resource_qt5nw"), SubResource("Resource_nvpwg"), SubResource("Resource_tirye"), SubResource("Resource_ujqth"), SubResource("Resource_mgmes"), SubResource("Resource_rwp63"), SubResource("Resource_ieqmh"), SubResource("Resource_tw2ol"), SubResource("Resource_kwblu"), SubResource("Resource_jfc4k"), SubResource("Resource_n5k7h"), SubResource("Resource_nh07m"), SubResource("Resource_8lo3x"), SubResource("Resource_4aay1")])
 coins_text = NodePath("MarginContainer/Control/Control/RichTextLabel Coins")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=91577738]
@@ -555,13 +613,13 @@ grow_vertical = 2
 texture = ExtResource("2_55cvm")
 expand_mode = 1
 
-[node name="ButtonUpgrade" type="TextureButton" parent="MarginContainer/Control" unique_id=2084160121]
+[node name="Removedor de tierra" type="TextureButton" parent="MarginContainer/Control" unique_id=2084160121]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 0
-offset_left = 379.0
-offset_top = 76.0
-offset_right = 507.0
-offset_bottom = 156.00076
+offset_left = 460.0
+offset_top = 77.0
+offset_right = 588.0
+offset_bottom = 157.00076
 scale = Vector2(2, 2)
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -570,7 +628,7 @@ texture_disabled = SubResource("AtlasTexture_di7eb")
 script = ExtResource("6_q746k")
 bought_texture = ExtResource("7_kwblu")
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/ButtonUpgrade" unique_id=1765562134 node_paths=PackedStringArray("upgrade_name_text", "upgrade_description_text", "upgrade_cost_text")]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/Removedor de tierra" unique_id=1765562134 node_paths=PackedStringArray("upgrade_name_text", "upgrade_description_text", "upgrade_cost_text")]
 visible = false
 z_index = 1
 layout_mode = 0
@@ -585,7 +643,7 @@ upgrade_name_text = NodePath("Control/RichTextLabel")
 upgrade_description_text = NodePath("Control/RichTextLabel2")
 upgrade_cost_text = NodePath("Control/RichTextLabel3")
 
-[node name="Control" type="Control" parent="MarginContainer/Control/ButtonUpgrade/TextureRect" unique_id=1681477067]
+[node name="Control" type="Control" parent="MarginContainer/Control/Removedor de tierra/TextureRect" unique_id=1681477067]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -593,7 +651,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Control/ButtonUpgrade/TextureRect/Control" unique_id=736512586]
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Control/Removedor de tierra/TextureRect/Control" unique_id=736512586]
 custom_minimum_size = Vector2(64.825, 0)
 custom_maximum_size = Vector2(800, -1)
 layout_mode = 1
@@ -617,7 +675,7 @@ autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/Control/ButtonUpgrade/TextureRect/Control" unique_id=607689164]
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/Control/Removedor de tierra/TextureRect/Control" unique_id=607689164]
 custom_minimum_size = Vector2(-1, 0)
 custom_maximum_size = Vector2(894.415, -1)
 layout_mode = 1
@@ -645,7 +703,351 @@ autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/ButtonUpgrade/TextureRect/Control" unique_id=1388648558]
+[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/Removedor de tierra/TextureRect/Control" unique_id=1388648558]
+custom_minimum_size = Vector2(-1, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -58.36499
+offset_right = 300.0
+offset_bottom = -1.8299866
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "Cost:"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Removedor de oro" type="TextureButton" parent="MarginContainer/Control" unique_id=843551873]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 508.0
+offset_top = 76.0
+offset_right = 636.0
+offset_bottom = 156.00076
+scale = Vector2(2, 2)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("CompressedTexture2D_kwblu")
+texture_disabled = SubResource("AtlasTexture_di7eb")
+script = ExtResource("6_q746k")
+bought_texture = ExtResource("7_kwblu")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/Removedor de oro" unique_id=467617075 node_paths=PackedStringArray("upgrade_name_text", "upgrade_description_text", "upgrade_cost_text")]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 18.400005
+offset_right = 918.4
+offset_bottom = 500.0
+scale = Vector2(0.1, 0.1)
+texture = SubResource("NoiseTexture2D_23g7n")
+expand_mode = 1
+script = ExtResource("4_tyk1r")
+upgrade_name_text = NodePath("Control/RichTextLabel")
+upgrade_description_text = NodePath("Control/RichTextLabel2")
+upgrade_cost_text = NodePath("Control/RichTextLabel3")
+
+[node name="Control" type="Control" parent="MarginContainer/Control/Removedor de oro/TextureRect" unique_id=627568686]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Control/Removedor de oro/TextureRect/Control" unique_id=300958120]
+custom_minimum_size = Vector2(64.825, 0)
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.0
+offset_top = 6.6666665
+offset_right = 144.0
+offset_bottom = 59.666668
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "Upgrade name?"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/Control/Removedor de oro/TextureRect/Control" unique_id=251959906]
+custom_minimum_size = Vector2(-1, 0)
+custom_maximum_size = Vector2(894.415, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.00003
+offset_top = -169.99998
+offset_right = 444.0
+offset_bottom = 172.21002
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "This is a test text for the upgrades if you see this I fucked up"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/Removedor de oro/TextureRect/Control" unique_id=2007215952]
+custom_minimum_size = Vector2(-1, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -58.36499
+offset_right = 300.0
+offset_bottom = -1.8299866
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "Cost:"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Removedor de UV" type="TextureButton" parent="MarginContainer/Control" unique_id=195067944]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 553.0
+offset_top = 75.0
+offset_right = 681.0
+offset_bottom = 155.00076
+scale = Vector2(2, 2)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("CompressedTexture2D_kwblu")
+texture_disabled = SubResource("AtlasTexture_di7eb")
+script = ExtResource("6_q746k")
+bought_texture = ExtResource("7_kwblu")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/Removedor de UV" unique_id=2062675069 node_paths=PackedStringArray("upgrade_name_text", "upgrade_description_text", "upgrade_cost_text")]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 18.399992
+offset_top = 1.5999985
+offset_right = 918.39996
+offset_bottom = 501.6
+scale = Vector2(0.1, 0.1)
+texture = SubResource("NoiseTexture2D_23g7n")
+expand_mode = 1
+script = ExtResource("4_tyk1r")
+upgrade_name_text = NodePath("Control/RichTextLabel")
+upgrade_description_text = NodePath("Control/RichTextLabel2")
+upgrade_cost_text = NodePath("Control/RichTextLabel3")
+
+[node name="Control" type="Control" parent="MarginContainer/Control/Removedor de UV/TextureRect" unique_id=688200922]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Control/Removedor de UV/TextureRect/Control" unique_id=1998081012]
+custom_minimum_size = Vector2(64.825, 0)
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.0
+offset_top = 6.6666665
+offset_right = 144.0
+offset_bottom = 59.666668
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "Upgrade name?"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/Control/Removedor de UV/TextureRect/Control" unique_id=2083013807]
+custom_minimum_size = Vector2(-1, 0)
+custom_maximum_size = Vector2(894.415, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.00003
+offset_top = -169.99998
+offset_right = 444.0
+offset_bottom = 172.21002
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "This is a test text for the upgrades if you see this I fucked up"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/Removedor de UV/TextureRect/Control" unique_id=2002690764]
+custom_minimum_size = Vector2(-1, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -58.36499
+offset_right = 300.0
+offset_bottom = -1.8299866
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "Cost:"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LimpiezaProfunda" type="TextureButton" parent="MarginContainer/Control" unique_id=1109908777]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 376.0
+offset_top = 71.0
+offset_right = 504.0
+offset_bottom = 151.00076
+scale = Vector2(2, 2)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("CompressedTexture2D_kwblu")
+texture_disabled = SubResource("AtlasTexture_di7eb")
+script = ExtResource("6_q746k")
+bought_texture = ExtResource("7_kwblu")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/LimpiezaProfunda" unique_id=1538751421 node_paths=PackedStringArray("upgrade_name_text", "upgrade_description_text", "upgrade_cost_text")]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 18.399992
+offset_top = 1.5999985
+offset_right = 918.39996
+offset_bottom = 501.6
+scale = Vector2(0.1, 0.1)
+texture = SubResource("NoiseTexture2D_23g7n")
+expand_mode = 1
+script = ExtResource("4_tyk1r")
+upgrade_name_text = NodePath("Control/RichTextLabel")
+upgrade_description_text = NodePath("Control/RichTextLabel2")
+upgrade_cost_text = NodePath("Control/RichTextLabel3")
+
+[node name="Control" type="Control" parent="MarginContainer/Control/LimpiezaProfunda/TextureRect" unique_id=180513471]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Control/LimpiezaProfunda/TextureRect/Control" unique_id=743917068]
+custom_minimum_size = Vector2(64.825, 0)
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.0
+offset_top = 6.6666665
+offset_right = 144.0
+offset_bottom = 59.666668
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "Upgrade name?"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/Control/LimpiezaProfunda/TextureRect/Control" unique_id=1340300840]
+custom_minimum_size = Vector2(-1, 0)
+custom_maximum_size = Vector2(894.415, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.00003
+offset_top = -169.99998
+offset_right = 444.0
+offset_bottom = 172.21002
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "This is a test text for the upgrades if you see this I fucked up"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/LimpiezaProfunda/TextureRect/Control" unique_id=345898949]
 custom_minimum_size = Vector2(-1, 0)
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 1
@@ -761,121 +1163,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/MasMejoresManchas/TextureRect/Control" unique_id=1259576362]
-custom_minimum_size = Vector2(-1, 0)
-custom_maximum_size = Vector2(400, -1)
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -58.36499
-offset_right = 300.0
-offset_bottom = -1.8299866
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-theme_override_fonts/normal_font = ExtResource("4_n72eg")
-theme_override_fonts/italics_font = ExtResource("5_8o8co")
-theme_override_font_sizes/normal_font_size = 50
-theme_override_font_sizes/italics_font_size = 50
-bbcode_enabled = true
-text = "Cost:"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ButtonUpgrade3" type="TextureButton" parent="MarginContainer/Control" unique_id=195067944]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 0
-offset_left = 470.0
-offset_top = 78.0
-offset_right = 598.0
-offset_bottom = 158.00076
-scale = Vector2(2, 2)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture_normal = SubResource("CompressedTexture2D_kwblu")
-texture_disabled = SubResource("AtlasTexture_di7eb")
-script = ExtResource("6_q746k")
-bought_texture = ExtResource("7_kwblu")
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/ButtonUpgrade3" unique_id=2062675069 node_paths=PackedStringArray("upgrade_name_text", "upgrade_description_text", "upgrade_cost_text")]
-visible = false
-z_index = 1
-layout_mode = 0
-offset_left = 18.399992
-offset_top = 1.5999985
-offset_right = 918.39996
-offset_bottom = 501.6
-scale = Vector2(0.1, 0.1)
-texture = SubResource("NoiseTexture2D_23g7n")
-expand_mode = 1
-script = ExtResource("4_tyk1r")
-upgrade_name_text = NodePath("Control/RichTextLabel")
-upgrade_description_text = NodePath("Control/RichTextLabel2")
-upgrade_cost_text = NodePath("Control/RichTextLabel3")
-
-[node name="Control" type="Control" parent="MarginContainer/Control/ButtonUpgrade3/TextureRect" unique_id=688200922]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Control/ButtonUpgrade3/TextureRect/Control" unique_id=1998081012]
-custom_minimum_size = Vector2(64.825, 0)
-custom_maximum_size = Vector2(800, -1)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -144.0
-offset_top = 6.6666665
-offset_right = 144.0
-offset_bottom = 59.666668
-grow_horizontal = 2
-theme_override_fonts/normal_font = ExtResource("4_n72eg")
-theme_override_fonts/italics_font = ExtResource("5_8o8co")
-theme_override_font_sizes/normal_font_size = 50
-theme_override_font_sizes/italics_font_size = 50
-bbcode_enabled = true
-text = "Upgrade name?"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/Control/ButtonUpgrade3/TextureRect/Control" unique_id=2083013807]
-custom_minimum_size = Vector2(-1, 0)
-custom_maximum_size = Vector2(894.415, -1)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -450.00003
-offset_top = -169.99998
-offset_right = 444.0
-offset_bottom = 172.21002
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0, 0.5)
-theme_override_fonts/normal_font = ExtResource("4_n72eg")
-theme_override_fonts/italics_font = ExtResource("5_8o8co")
-theme_override_font_sizes/normal_font_size = 50
-theme_override_font_sizes/italics_font_size = 50
-bbcode_enabled = true
-text = "This is a test text for the upgrades if you see this I fucked up"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/ButtonUpgrade3/TextureRect/Control" unique_id=2002690764]
 custom_minimum_size = Vector2(-1, 0)
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 1
@@ -3908,9 +4195,10 @@ bought_texture = SubResource("CompressedTexture2D_4kwkh")
 visible = false
 z_index = 1
 layout_mode = 0
-offset_top = 16.800007
-offset_right = 900.0
-offset_bottom = 516.8
+offset_left = -31.499998
+offset_top = 17.000004
+offset_right = 868.5
+offset_bottom = 517.0
 scale = Vector2(0.1, 0.1)
 texture = SubResource("NoiseTexture2D_23g7n")
 expand_mode = 1

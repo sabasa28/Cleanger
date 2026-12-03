@@ -3,7 +3,8 @@ extends Node
 signal on_coins_changed(coins_total, coins_just_earned)
 signal on_height_changed(current_height, last_height)
 signal on_floor_cleaned(floor_cleaned, total_floors_cleaned)
-signal on_window_cleaned(run_windows_cleaned)
+signal on_window_cleaned(current_run_windows_cleaned)
+signal on_total_windows_updated(current_total_windows_cleaned)
 signal on_spot_cleaned
 signal on_run_started
 signal on_run_ended
@@ -21,7 +22,8 @@ var total_coins : int = 1000000000000000
 var run_coins : int = 0
 var floors_cleaned : int
 var current_floor : int
-var windows_cleaned : int
+var run_windows_cleaned : int
+var total_windows_cleaned : int
 var total_runs : int
 var spots_cleaned : int
 var golden_spots_cleaned : int
@@ -44,6 +46,11 @@ var total_combo_coins : int = 0 #remover?
 var max_run_combo : int = 0
 
 var cleaning_power : float = 4.0 #(times to clean spot, lower is better)
+var has_dirt_spot_remover : bool = false
+var has_gold_spot_remover : bool = false
+var has_uv_spot_remover : bool = false
+var spot_removal_power : float = 1.0
+
 var rotation_speed : float = 0.3 #actually a multiplier
 var strength_modifier : float = 1.0
 var cleaner_width_modifier : float = 1.0
@@ -70,7 +77,7 @@ var water_bombs_per_frenesi : int = 0
 var windows_before_water_bomb_frenesi : int = 15
 var current_windows_before_water_bomb_frenesi : int = 20
 
-var cleaner_explotion_times : float = 8.0#10.0
+var cleaner_explotion_times : float = 8.0
 var cleaner_explotion_unlocked : bool = false
 var cleaner_explotion_range : float = 1.0 #actually a multiplier
 var cleaner_explotion_water_bomb_chance : float = 0.0
@@ -114,6 +121,13 @@ enum explotion_origin
 	super_water_bomb,
 	regular_explotion
 }
+enum spot_type
+{
+	dirt,
+	gold,
+	uv,
+	rainbow
+}
 
 func set_initial_values() -> void:
 	on_rotation_speed_changed.emit(rotation_speed)
@@ -129,10 +143,10 @@ func start_run() -> void:
 func end_run() -> void:
 	add_run_coins_to_total()
 	total_runs += 1
-	InGameUi.update_run_windows_floors_and_combo(windows_cleaned, spots_cleaned, floors_cleaned if floor_value != 0.0 else -1, max_run_combo if initial_combo_value != 0.0 else -1)
+	InGameUi.update_run_windows_floors_and_combo(run_windows_cleaned, spots_cleaned, floors_cleaned if floor_value != 0.0 else -1, max_run_combo if initial_combo_value != 0.0 else -1)
 	run_coins = 0
 	floors_cleaned = 0
-	windows_cleaned = 0
+	run_windows_cleaned = 0
 	spots_cleaned = 0
 	golden_spots_cleaned = 0
 	total_combo_coins = 0
@@ -148,7 +162,7 @@ func on_overtime_start() -> void:
 	on_overtime = true
 
 func add_run_coins_to_total() -> void:
-	#var coins_earned : int = int((windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins) * (1.0 + floors_cleaned * floor_value)) #aca se multiplicaria con el multiplicador
+	#var coins_earned : int = int((run_windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins) * (1.0 + floors_cleaned * floor_value)) #aca se multiplicaria con el multiplicador
 	total_coins += run_coins
 	InGameUi.update_run_coins_label(run_coins)
 	on_coins_changed.emit(total_coins, run_coins)
@@ -174,7 +188,9 @@ func add_floor_cleaned(floor_cleaned : int) -> void:
 		on_floor_cleaned.emit(floor_cleaned, floors_cleaned)
 
 func add_window_cleaned() -> void:
-	windows_cleaned += 1
+	run_windows_cleaned += 1
+	total_windows_cleaned += 1
+	on_total_windows_updated.emit(total_windows_cleaned)
 	var coins_gained : int = window_value if !on_overtime else window_value * (1.0 + overtime_extra_coin_percentage / 100.0)
 	run_coins += coins_gained
 	if water_bomb_frenesi_enabled:
@@ -183,7 +199,7 @@ func add_window_cleaned() -> void:
 			on_water_bomb_frenesi_started.emit()
 	try_add_combo()
 	update_window_related_ui(coins_gained)
-	on_window_cleaned.emit(windows_cleaned)
+	on_window_cleaned.emit(run_windows_cleaned)
 
 func try_add_combo() -> void:
 	if initial_combo_value == 0.0: #this means we didn't unlock combo yet
@@ -234,11 +250,23 @@ func add_golden_spot_cleaned(golden_spot : Node2D) -> void: #remover parametro?
 	#on_golden_spot_cleaned.emit(golden_spots_cleaned)
 
 func update_window_related_ui(last_value_added : float) -> void:
-	#InGameUi.update_windows_label(windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins, last_value_added)
+	#InGameUi.update_windows_label(run_windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins, last_value_added)
 	InGameUi.update_windows_label(run_coins, last_value_added)
 
 func update_cleaning_power(new_cleaning_power : float) -> void:
 	cleaning_power = new_cleaning_power
+
+func raise_spot_removal_power(resistance_to_lower) -> void:
+	spot_removal_power += resistance_to_lower
+
+func enable_dirt_spot_remover() -> void:
+	has_dirt_spot_remover = true
+
+func enable_gold_spot_remover() -> void:
+	has_gold_spot_remover = true
+
+func enable_uv_spot_remover() -> void:
+	has_uv_spot_remover = true
 
 func get_cleaning_power() -> float:
 	return cleaning_power

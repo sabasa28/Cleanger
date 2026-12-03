@@ -8,7 +8,10 @@ var cleaner_ref
 var window_ref
 @export var sprite : Node2D
 
+var type : Stats.spot_type
+
 func _ready() -> void:
+	cleaning_resistance += 1 #me dio paja pensar una solucion, basicamente asi el cleaning resistance == cantida de veces que tenes que limpiarlo
 	dirt_left = cleaning_resistance
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
@@ -29,11 +32,25 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 		cleaner_ref = area # por si acaso
 		cleaner_ref.stop_colliding_with_dirty_spot(self)
 
+func initialize(new_type : Stats.spot_type) -> void:
+	type = new_type
+
 func start_cleaning(new_cleaning_power : float) -> void:
 	being_cleaned_by_cleaner = true
 	clean_once(new_cleaning_power)
 
 func clean_once(cleaning_power : float) -> void:
+	match type:
+		Stats.spot_type.dirt: 
+			if !Stats.has_dirt_spot_remover: #optimizable, se pueden setear en una variables aca tanto el hasremover como el removalpower cuando sea que se compra un upgrade y cuando se crea un nuevo stage
+				return
+		Stats.spot_type.gold: 
+			if !Stats.has_gold_spot_remover:
+				return
+		Stats.spot_type.uv: 
+			if !Stats.has_uv_spot_remover: 
+				return
+	
 	if dirt_left == cleaning_resistance: ##si es la primera vez que la limpiamos
 		if Stats.spots_trigger_explotion_unlocked:
 			if randf() < Stats.spots_explotion_chance:
@@ -43,10 +60,9 @@ func clean_once(cleaning_power : float) -> void:
 				add_sibling(spawned_explotion)
 				dirt_left = 0.0
 	if dirt_left > 0.0:
-		dirt_left = dirt_left - (cleaning_resistance / cleaning_power)
-		sprite.scale = Vector2.ONE * (dirt_left / cleaning_resistance)
-		print("Cleaned once")
-	if dirt_left <= 0:
+		dirt_left = dirt_left - 1.0
+		sprite.scale = Vector2.ONE * ((dirt_left - Stats.spot_removal_power) / cleaning_resistance)
+	if dirt_left <= Stats.spot_removal_power:
 		window_ref.on_spot_cleaned()
 		Stats.add_dirty_spot_cleaned(self)
 		if cleaner_ref != null:

@@ -68,7 +68,11 @@ enum modifiable_stat
 	overtime_time,
 	minimapaV1,
 	minimapaV2,
-	minimapaV3
+	minimapaV3,
+	dirt_remover,
+	gold_remover,
+	uv_remover,
+	spots_removal_power
 }
 
 func try_init(upgrade_num : int) -> void:
@@ -164,6 +168,15 @@ func apply_upgrade() -> bool:
 			Stats.enable_minimap_v2()
 		modifiable_stat.minimapaV3:
 			Stats.enable_minimap_v3()
+		modifiable_stat.dirt_remover:
+			Stats.enable_dirt_spot_remover()
+		modifiable_stat.gold_remover:
+			Stats.enable_gold_spot_remover()
+		modifiable_stat.uv_remover:
+			Stats.enable_uv_spot_remover()
+		modifiable_stat.spots_removal_power:
+			Stats.raise_spot_removal_power(upgrade_main_amount)
+	
 	current_level += 1
 	if current_level == 1:
 		button_node.on_bought()

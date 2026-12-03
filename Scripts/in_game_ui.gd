@@ -179,7 +179,7 @@ func clean_minimap_window(window_num : int) -> void:
 
 func update_minimap_pos(real_world_delta : Vector2, real_world_altitude : float) -> void:
 	minimap_panel.position -= real_world_delta * minimap_proportion_to_real_map
-	minimap_altitude_text.text = str("Altitude:\n", round(-real_world_altitude / Stats.pixels_in_a_meter),"mts")
+	minimap_altitude_text.text = str("Altitude:\n", int(round(-real_world_altitude / Stats.pixels_in_a_meter)),"mts")
 
 func reset_minimap_pos(player_initial_pos) -> void:
 	minimap_panel.position = minimap_origin - Vector2(minimap_panel.size.x / 2.0, minimap_panel.size.y / 2.0)
@@ -192,10 +192,10 @@ func enable_minimap() -> void:
 func enable_minimap_text() -> void:
 	minimap_text_panel.visible = true
 	minimap_windows_text.text = str("Windows:\n", "0/", minimap_total_windows)
-	Stats.on_window_cleaned.connect(update_minimap_windows_text)
+	Stats.on_total_windows_updated.connect(update_minimap_windows_text)
 
-func update_minimap_windows_text(windows_cleaned : int) -> void:
-	minimap_windows_text.text = str("Windows:\n", windows_cleaned, "/", minimap_total_windows)
+func update_minimap_windows_text(run_windows_cleaned : int) -> void:
+	minimap_windows_text.text = str("Windows:\n", run_windows_cleaned, "/", minimap_total_windows)
 
 func enable_minimap_arrows() -> void:
 	pass

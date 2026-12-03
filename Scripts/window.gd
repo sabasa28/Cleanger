@@ -24,6 +24,7 @@ func _ready() -> void:
 		var spot_vector_offset = Vector2(versorX, versorY) * spot_pos_offset
 		spot.global_position = global_position + spot_vector_offset
 		spot.window_ref = self
+		spot.initialize(Stats.spot_type.dirt)
 		add_sibling(spot)
 
 func _process(delta: float) -> void:

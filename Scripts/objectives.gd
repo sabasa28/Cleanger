@@ -34,7 +34,7 @@ var minor_objs_completed = 0
 var window_spawn_y : float
 var window_height : float
 var first_3_floors_clean_state : Array[bool]
-var windows_cleaned_since_mission : int
+var run_windows_cleaned_since_mission : int
 var spots_cleaned_since_mission : int
 var golden_spots_cleaned_since_mission : int
 var coins_earned_since_mission : int
@@ -268,28 +268,28 @@ func check_clean_first_3_floors_today(last_floor_cleaned : int, total_floors_cle
 	if mission_floors_cleaned:
 		on_objective_completed(check_clean_first_3_floors_today)
 
-func check_clean_windows_1(windows_cleaned) -> void:
-	windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
-	if windows_cleaned_since_mission >= 15:
+func check_clean_windows_1(run_windows_cleaned) -> void:
+	run_windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
+	if run_windows_cleaned_since_mission >= 15:
 		on_objective_completed(check_clean_windows_1)
 
-func check_clean_windows_2(windows_cleaned) -> void:
-	windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
-	if windows_cleaned_since_mission >= 40:
+func check_clean_windows_2(run_windows_cleaned) -> void:
+	run_windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
+	if run_windows_cleaned_since_mission >= 40:
 		on_objective_completed(check_clean_windows_2)
 
-func check_clean_windows_3(windows_cleaned) -> void:
-	windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
-	if windows_cleaned_since_mission >= 80:
+func check_clean_windows_3(run_windows_cleaned) -> void:
+	run_windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
+	if run_windows_cleaned_since_mission >= 80:
 		on_objective_completed(check_clean_windows_3)
 
-func check_clean_windows_4(windows_cleaned) -> void:
-	windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
-	if windows_cleaned_since_mission >= 200:
+func check_clean_windows_4(run_windows_cleaned) -> void:
+	run_windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
+	if run_windows_cleaned_since_mission >= 200:
 		on_objective_completed(check_clean_windows_4)
 
-func check_clean_windows_today_1(windows_cleaned) -> void:
-	if windows_cleaned >= 10:
+func check_clean_windows_today_1(run_windows_cleaned) -> void:
+	if run_windows_cleaned >= 10:
 		on_objective_completed(check_clean_windows_today_1)
 
 func check_clean_spots_1(spots_cleaned) -> void:

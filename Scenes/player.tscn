@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://duhj00ct0l6pd" path="res://Assets/Sprites/cleaner.png" id="4_vgqql"]
 [ext_resource type="Script" uid="uid://b4wtdvwvkranb" path="res://Scripts/reference_holder.gd" id="5_fkybt"]
 [ext_resource type="Texture2D" uid="uid://bnrpo488vbsek" path="res://Assets/Sprites/frog_separation_test3.png" id="5_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://dwllfw48h4n8t" path="res://Assets/Sprites/stun_anim.png" id="7_f1ek2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
 radius = 63.03
@@ -136,14 +137,36 @@ _data = {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3smsa"]
 shader = ExtResource("3_x3wgy")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3wgy"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tx1dd"]
 shader = ExtResource("3_x3wgy")
+
+[sub_resource type="Animation" id="Animation_pu2lt"]
+resource_name = "StunAnim"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ukyrk"]
+_data = {
+&"StunAnim": SubResource("Animation_pu2lt")
+}
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dmca1"]
 radius = 101.53
 height = 487.97
 
-[node name="Player" type="RigidBody2D" unique_id=1559178234 node_paths=PackedStringArray("cleanerPivot", "cleaner", "cleaner_anim", "sprite") groups=["Player"]]
+[node name="Player" type="RigidBody2D" unique_id=1559178234 node_paths=PackedStringArray("cleanerPivot", "cleaner", "cleaner_anim", "stun_anim", "stun_sprite", "sprite") groups=["Player"]]
 gravity_scale = 7.0
 lock_rotation = true
 linear_damp = 5.0
@@ -157,6 +180,8 @@ time_for_max_impulse = 2.0
 impulse_cd = 2.0
 cleaner_anim = NodePath("CleanerPivot/Area2D2/AnimationPlayer")
 lunge_end_anim_name = &"StopLunge"
+stun_anim = NodePath("CleanerPivot/FrogSprite/StunnedSprite/StunAnimationPlayer")
+stun_sprite = NodePath("CleanerPivot/FrogSprite/StunnedSprite")
 sprite = NodePath("CleanerPivot/FrogSprite")
 metadata/_edit_vertical_guides_ = [-290.0]
 
@@ -208,7 +233,7 @@ position = Vector2(374, 0)
 [node name="FrogSprite" type="Sprite2D" parent="CleanerPivot" unique_id=1095897705]
 z_index = 10
 texture_filter = 2
-material = SubResource("ShaderMaterial_x3wgy")
+material = SubResource("ShaderMaterial_tx1dd")
 position = Vector2(-107, 7.999995)
 scale = Vector2(4, 4)
 texture = ExtResource("5_x3wgy")
@@ -216,6 +241,19 @@ centered = false
 offset = Vector2(-80, -56.592)
 region_enabled = true
 region_rect = Rect2(0, -3, 160, 110)
+
+[node name="StunnedSprite" type="Sprite2D" parent="CleanerPivot/FrogSprite" unique_id=1121531608]
+texture_filter = 1
+position = Vector2(22.75, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("7_f1ek2")
+flip_h = true
+hframes = 3
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 69.5)
+
+[node name="StunAnimationPlayer" type="AnimationPlayer" parent="CleanerPivot/FrogSprite/StunnedSprite" unique_id=611585621]
+libraries/ = SubResource("AnimationLibrary_ukyrk")
 
 [node name="Area2D" type="Area2D" parent="CleanerPivot" unique_id=739239480 node_paths=PackedStringArray("reference") groups=["Player"]]
 position = Vector2(-1.1452384e-05, 262)
