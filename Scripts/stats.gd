@@ -49,7 +49,7 @@ var cleaning_power : float = 4.0 #(times to clean spot, lower is better)
 var has_dirt_spot_remover : bool = false
 var has_gold_spot_remover : bool = false
 var has_uv_spot_remover : bool = false
-var spot_removal_power : float = 1.0
+var spot_removal_power : float = 0.0
 
 var rotation_speed : float = 0.3 #actually a multiplier
 var strength_modifier : float = 1.0
@@ -256,8 +256,8 @@ func update_window_related_ui(last_value_added : float) -> void:
 func update_cleaning_power(new_cleaning_power : float) -> void:
 	cleaning_power = new_cleaning_power
 
-func raise_spot_removal_power(resistance_to_lower) -> void:
-	spot_removal_power += resistance_to_lower
+func raise_spot_removal_power(amount_ro_raise) -> void:
+	spot_removal_power += amount_ro_raise
 
 func enable_dirt_spot_remover() -> void:
 	has_dirt_spot_remover = true

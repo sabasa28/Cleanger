@@ -11,7 +11,6 @@ var window_ref
 var type : Stats.spot_type
 
 func _ready() -> void:
-	cleaning_resistance += 1 #me dio paja pensar una solucion, basicamente asi el cleaning resistance == cantida de veces que tenes que limpiarlo
 	dirt_left = cleaning_resistance
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
@@ -60,9 +59,13 @@ func clean_once(cleaning_power : float) -> void:
 				add_sibling(spawned_explotion)
 				dirt_left = 0.0
 	if dirt_left > 0.0:
-		dirt_left = dirt_left - 1.0
-		sprite.scale = Vector2.ONE * ((dirt_left - Stats.spot_removal_power) / cleaning_resistance)
-	if dirt_left <= Stats.spot_removal_power:
+		var divisor_dirt_to_remove : float = (cleaning_resistance - Stats.spot_removal_power)
+		if divisor_dirt_to_remove > 1.0:
+			dirt_left = dirt_left - (cleaning_resistance / divisor_dirt_to_remove)
+		else:
+			dirt_left = 0.0
+		sprite.scale = Vector2.ONE * (dirt_left / cleaning_resistance)
+	if dirt_left <= 0:
 		window_ref.on_spot_cleaned()
 		Stats.add_dirty_spot_cleaned(self)
 		if cleaner_ref != null:
