@@ -25,6 +25,8 @@ class mediatrix_data:
 @export var sprite : Sprite2D
 @export var cleaners : Array[Rect2]
 @export var cleaner_width_type_distance : float
+@export var splash_sprite_pivot : Node2D
+var splash_pivot_initial_scale : float
 var current_speed_type : int = 0
 var current_width_type : int = 0
 const cleaner_speed_region_offset : float = 64.0
@@ -41,9 +43,11 @@ var player_dir : Vector2
 var mediatrix_data_updated : bool
 var spots_colliding : Array[Node]
 signal on_stuck_on_spot
+@export var explosive_cone : Explosive_cone
 
 func _ready() -> void:
 	initial_pos = position
+	splash_pivot_initial_scale = splash_sprite_pivot.scale.x
 	collider = get_node("CollisionShape2D")
 	cleaner_base_width = collider.shape.size.x
 	set_cleaner_type()
@@ -62,7 +66,7 @@ func get_mediatrix_data() -> mediatrix_data:
 	if mediatrix_data_updated:
 		return current_mediatrix_data
 	var forward_vec = Vector2(global_transform.y).normalized() #eventualmente
-	var up_vec = Vector2(forward_vec.y, -forward_vec.x) 	#arreglar
+	var up_vec = Vector2(forward_vec.y, -forward_vec.x) #arreglar
 	
 	current_mediatrix_data.last_cornerH1V1 = current_mediatrix_data.cornerH1V1
 	current_mediatrix_data.last_cornerH1V2 = current_mediatrix_data.cornerH1V2
@@ -158,5 +162,8 @@ func set_cleaner_type() -> void:
 	rect_to_use.position.y += cleaner_speed_region_offset * current_speed_type
 	sprite.region_rect = rect_to_use
 	var width_multiplier = rect_to_use.size.x / cleaners[0].size.x
+	var last_width : float = collider.shape.size.x
 	collider.shape.size.x = cleaner_base_width * width_multiplier
+	explosive_cone.update_width((collider.shape.size.x * global_scale.x - last_width * global_scale.x))
+	splash_sprite_pivot.scale = Vector2.ONE * splash_pivot_initial_scale * width_multiplier
 	position.x = initial_pos.x + cleaner_width_type_distance * current_width_type

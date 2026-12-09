@@ -52,10 +52,14 @@ var playing_swipe_anim : bool = false
 @export var stun_anim : AnimationPlayer
 @export var stun_sprite : Sprite2D
 
+@export var splash_anim : AnimationPlayer
+
 @export var camera : Camera2D
 var camera_offest : Vector2
 
 @export var sprite : Sprite2D
+
+@export var explosive_cone : Explosive_cone
 
 func _ready() -> void:
 	#camera_offest = camera.position
@@ -136,15 +140,19 @@ func _process(delta: float) -> void:
 		if swipe_anim_timer <= 0:
 			if !cleaner.cleaning:
 				cleaner.start_cleaning()
+				splash_anim.play("Splash")
 			#no cambiar de lugar con lo de arriba
 			apply_force((cleanerPivot.global_position - cleaner.global_position).normalized() * BASE_strength * strength_modifier)
 			if cleaner_explotions_unlocked:
 				cleaner_swipes_left_before_explotion -= 1
 				if cleaner_swipes_left_before_explotion <= 0:
-					var spawned_explotion = Stats.explotion_prefab.instantiate()
-					spawned_explotion.global_position = cleaner.global_position
-					add_sibling(spawned_explotion)
-					spawned_explotion.set_data(Stats.explotion_origin.regular_explotion)
+					explosive_cone.reparent(get_parent())
+					explosive_cone.start_animation()
+					
+					#var spawned_explotion = Stats.explotion_prefab.instantiate()
+					#spawned_explotion.global_position = cleaner.global_position
+					#add_sibling(spawned_explotion)
+					#spawned_explotion.set_data(Stats.explotion_origin.regular_explotion)
 					cleaner_swipes_left_before_explotion = Stats.cleaner_explotion_times as int
 			playing_swipe_anim = false
 			cleaning_timer = 0.0

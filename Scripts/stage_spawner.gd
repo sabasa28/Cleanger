@@ -8,11 +8,16 @@ var windows_state : Array[bool]
 var floors_state : Array[bool]
 @export var weird_window_sprites : Array[Texture2D]
 @export var very_weird_window_sprite : Texture2D
+var window_super_pixels_per_side : Vector2i = Vector2i(31,52)
+var window_min_super_pixels_to_clear : int
 
+signal on_necessary_cleanlyness_modified(window_super_pixels_per_side)
 signal on_reset_windows
 
 func _ready() -> void:
+	Stats.on_run_started.connect(recalculate_window_min_super_pixels_to_clear)
 	window_interval = Stats.window_size
+	window_min_super_pixels_to_clear = (window_super_pixels_per_side.x * window_super_pixels_per_side.y) * Stats.necessary_cleanlyness
 	Objectives.window_height = window_interval.y
 	Objectives.window_spawn_y = window_spawn_origin.y
 
@@ -53,12 +58,20 @@ func reset_windows(player_inital_pos : Vector2) -> void:
 			spawned_window.has_spot = randi() % 2
 			spawned_window.global_position = window_spawn_origin + Vector2 (window_interval.x * columns + window_interval.x / 2.0, -window_interval.y * rows)
 			spawned_window.stage_manager = self
+			on_necessary_cleanlyness_modified.connect(spawned_window.update_min_super_pixels_to_clear)
+			spawned_window.initialize(window_super_pixels_per_side, window_min_super_pixels_to_clear)
 			if columns == weird_window_column_1 || columns == weird_window_column_2:
 				spawned_window.change_clean_sprite(get_weird_window_sprite())
 			var current_window_num = rows * columns_and_rows.x + columns
 			spawned_window.window_num = current_window_num
 			windows_state[current_window_num] = false
 			add_child(spawned_window)
+
+func recalculate_window_min_super_pixels_to_clear() -> void:
+	var new_window_min_super_pixels_to_clear : int = (window_super_pixels_per_side.x * window_super_pixels_per_side.y) * Stats.necessary_cleanlyness
+	if window_min_super_pixels_to_clear != new_window_min_super_pixels_to_clear:
+		window_min_super_pixels_to_clear = new_window_min_super_pixels_to_clear
+		on_necessary_cleanlyness_modified.emit(window_min_super_pixels_to_clear)
 
 func get_weird_window_sprite() -> Texture2D:
 	if randf() <= 0.01:

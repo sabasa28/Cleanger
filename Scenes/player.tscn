@@ -1,19 +1,22 @@
 [gd_scene format=3 uid="uid://dnjup7k62u75i"]
 
 [ext_resource type="Script" uid="uid://fqqwyclwovdg" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://ddpd41ml7v5ha" path="res://Scripts/cone.gd" id="3_f1ek2"]
 [ext_resource type="Script" uid="uid://drrj3740hitrm" path="res://Scripts/cleaner.gd" id="3_vgqql"]
 [ext_resource type="Shader" uid="uid://d4fbii6bdmx7j" path="res://Scripts/shaders/custom_aa.gdshader" id="3_x3wgy"]
-[ext_resource type="Texture2D" uid="uid://duhj00ct0l6pd" path="res://Assets/Sprites/cleaner.png" id="4_vgqql"]
+[ext_resource type="Texture2D" uid="uid://dj7iyh1vqx0b" path="res://Assets/Sprites/cleanerupdated.png" id="4_3smsa"]
 [ext_resource type="Script" uid="uid://b4wtdvwvkranb" path="res://Scripts/reference_holder.gd" id="5_fkybt"]
 [ext_resource type="Texture2D" uid="uid://bnrpo488vbsek" path="res://Assets/Sprites/frog_separation_test3.png" id="5_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://cd4d5yqev7qgt" path="res://Assets/Sprites/cleaner_water_anim2.png" id="6_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://dwllfw48h4n8t" path="res://Assets/Sprites/stun_anim.png" id="7_f1ek2"]
+[ext_resource type="Texture2D" uid="uid://csiax56tl0wao" path="res://Assets/Sprites/bombitas.png" id="7_tx1dd"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
 radius = 63.03
 height = 250.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(20, 13.177631)
+size = Vector2(12.308, 13.178)
 
 [sub_resource type="Animation" id="Animation_x3wgy"]
 resource_name = "Lunge"
@@ -137,6 +140,55 @@ _data = {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3smsa"]
 shader = ExtResource("3_x3wgy")
 
+[sub_resource type="Animation" id="Animation_f1ek2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SplashPivot/SplashSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
+[sub_resource type="Animation" id="Animation_tx1dd"]
+resource_name = "Splash"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SplashPivot/SplashSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SplashPivot/SplashSprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gymyn"]
+_data = {
+&"RESET": SubResource("Animation_f1ek2"),
+&"Splash": SubResource("Animation_tx1dd")
+}
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tx1dd"]
 shader = ExtResource("3_x3wgy")
 
@@ -166,7 +218,7 @@ _data = {
 radius = 101.53
 height = 487.97
 
-[node name="Player" type="RigidBody2D" unique_id=1559178234 node_paths=PackedStringArray("cleanerPivot", "cleaner", "cleaner_anim", "stun_anim", "stun_sprite", "sprite") groups=["Player"]]
+[node name="Player" type="RigidBody2D" unique_id=1559178234 node_paths=PackedStringArray("cleanerPivot", "cleaner", "cleaner_anim", "stun_anim", "stun_sprite", "splash_anim", "sprite", "explosive_cone") groups=["Player"]]
 gravity_scale = 7.0
 lock_rotation = true
 linear_damp = 5.0
@@ -182,8 +234,10 @@ cleaner_anim = NodePath("CleanerPivot/Area2D2/AnimationPlayer")
 lunge_end_anim_name = &"StopLunge"
 stun_anim = NodePath("CleanerPivot/FrogSprite/StunnedSprite/StunAnimationPlayer")
 stun_sprite = NodePath("CleanerPivot/FrogSprite/StunnedSprite")
+splash_anim = NodePath("CleanerPivot/Area2D2/Sprite2D/SplashAnimationPlayer")
 sprite = NodePath("CleanerPivot/FrogSprite")
-metadata/_edit_vertical_guides_ = [-290.0]
+explosive_cone = NodePath("CleanerPivot/ConeExplotion")
+metadata/_edit_vertical_guides_ = [-495.0]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1334053351]
 position = Vector2(-2, 2.5)
@@ -193,7 +247,7 @@ shape = SubResource("CapsuleShape2D_cvnsp")
 position = Vector2(0, -154)
 rotation = -1.5707964
 
-[node name="Area2D2" type="Area2D" parent="CleanerPivot" unique_id=1642259077 node_paths=PackedStringArray("sprite") groups=["Cleaner"]]
+[node name="Area2D2" type="Area2D" parent="CleanerPivot" unique_id=1642259077 node_paths=PackedStringArray("sprite", "splash_sprite_pivot", "explosive_cone") groups=["Cleaner"]]
 process_priority = 5
 z_index = 1
 position = Vector2(379.075, 0)
@@ -201,8 +255,10 @@ rotation = -1.5707964
 scale = Vector2(14.922, 8.496901)
 script = ExtResource("3_vgqql")
 sprite = NodePath("Sprite2D")
-cleaners = Array[Rect2]([Rect2(0, 2, 26, 62), Rect2(28, 2, 32, 62), Rect2(62, 2, 38, 62), Rect2(102, 2, 44, 62), Rect2(148, 2, 50, 62), Rect2(200, 2, 56, 62), Rect2(258, 2, 62, 62)])
+cleaners = Array[Rect2]([Rect2(327, 2, 16, 62), Rect2(0, 2, 26, 62), Rect2(28, 2, 32, 62), Rect2(62, 2, 38, 62), Rect2(102, 2, 44, 62), Rect2(148, 2, 50, 62), Rect2(200, 2, 56, 62), Rect2(258, 2, 62, 62)])
 cleaner_width_type_distance = 13.0
+splash_sprite_pivot = NodePath("Sprite2D/SplashPivot")
+explosive_cone = NodePath("../ConeExplotion")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CleanerPivot/Area2D2" unique_id=1472793818]
 position = Vector2(-1.288449e-07, 1.765348)
@@ -223,12 +279,49 @@ texture_filter = 2
 material = SubResource("ShaderMaterial_3smsa")
 position = Vector2(6.356639e-07, -25.538723)
 scale = Vector2(0.7649778, 0.7649848)
-texture = ExtResource("4_vgqql")
+texture = ExtResource("4_3smsa")
 region_enabled = true
-region_rect = Rect2(0, 2, 26, 62)
+region_rect = Rect2(327, 2, 16, 62)
 
-[node name="Node2D" type="Node2D" parent="CleanerPivot" unique_id=1124885383]
-position = Vector2(374, 0)
+[node name="SplashAnimationPlayer" type="AnimationPlayer" parent="CleanerPivot/Area2D2/Sprite2D" unique_id=2010590550]
+libraries/ = SubResource("AnimationLibrary_gymyn")
+
+[node name="SplashPivot" type="Node2D" parent="CleanerPivot/Area2D2/Sprite2D" unique_id=519650287]
+position = Vector2(-2.167094e-06, 31.065384)
+scale = Vector2(0.575, 0.575)
+
+[node name="SplashSprite" type="Sprite2D" parent="CleanerPivot/Area2D2/Sprite2D/SplashPivot" unique_id=1133205272]
+visible = false
+texture_filter = 1
+position = Vector2(0, 16)
+scale = Vector2(1, 0.99999994)
+texture = ExtResource("6_f1ek2")
+hframes = 8
+frame = 7
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="ConeExplotion" type="Area2D" parent="CleanerPivot" unique_id=304924688 node_paths=PackedStringArray("collider", "sprite_polygon") groups=["ConeExplotion"]]
+position = Vector2(364, 1.5910946e-05)
+rotation = -1.5707964
+script = ExtResource("3_f1ek2")
+collider = NodePath("CollisionPolygon2D")
+sprite_polygon = NodePath("CollisionPolygon2D/Polygon2D")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CleanerPivot/ConeExplotion" unique_id=208337431]
+polygon = PackedVector2Array(90, 0, -90, 0, -450, 400, 450, 400)
+disabled = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="CleanerPivot/ConeExplotion/CollisionPolygon2D" unique_id=1507236066]
+position = Vector2(21.629242, -0.43375272)
+rotation = -1.5707964
+scale = Vector2(14.921999, 8.4969)
+
+[node name="Polygon2D" type="Polygon2D" parent="CleanerPivot/ConeExplotion/CollisionPolygon2D" unique_id=311986645]
+z_index = 2
+texture = ExtResource("7_tx1dd")
+texture_scale = Vector2(0.125, 0.125)
+polygon = PackedVector2Array(90, 0, -90, 0, -450, 400, 450, 400)
+uv = PackedVector2Array(926.90063, 18.885864, 849.08813, 18.885864, 786.8384, 234.16658, 994.3379, 234.16658)
 
 [node name="FrogSprite" type="Sprite2D" parent="CleanerPivot" unique_id=1095897705]
 z_index = 10
@@ -243,6 +336,7 @@ region_enabled = true
 region_rect = Rect2(0, -3, 160, 110)
 
 [node name="StunnedSprite" type="Sprite2D" parent="CleanerPivot/FrogSprite" unique_id=1121531608]
+z_index = 10
 texture_filter = 1
 position = Vector2(22.75, 0)
 scale = Vector2(2, 2)

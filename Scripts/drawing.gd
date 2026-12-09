@@ -10,12 +10,13 @@ var imageToPutOver : Image
 var imageToPutOverMask : Image
 var super_pixels_interval : Vector2i 
 var super_pixels_state : Array[bool]
-var super_pixels_cleaned : int
+var super_pixels_cleaned : int = 0
 var min_super_pixels_to_clear : int
 @export var amount_of_window_before_fullclean : float
-var super_pixels_per_side : Vector2i = Vector2i(31,52)
+var super_pixels_per_side : Vector2i
 var cleaned = false
 @export var window : WindowParent
+var has_spot_on : bool = false
 
 class limit:
 	var pos : Vector2
@@ -29,7 +30,6 @@ func _ready() -> void:
 	for i in aux_limits.size():
 		aux_limits[i] = limit.new()
 	super_pixels_cleaned = 0
-	min_super_pixels_to_clear = (super_pixels_per_side.x * super_pixels_per_side.y) * Stats.necessary_cleanlyness #optimizable, puede estar en stats en vez de en cada ventana
 	super_pixels_state.resize(super_pixels_per_side.x * super_pixels_per_side.y)
 	super_pixels_interval = image_size / super_pixels_per_side
 	texture = ImageTexture.create_from_image(Image.create_empty(image_size.x,image_size.y,false, Image.FORMAT_RGBA8))
@@ -39,12 +39,18 @@ func _ready() -> void:
 	image.blend_rect(imageToPutOver, Rect2i(0,0,image_size.x,image_size.y),Vector2i(0,0))
 	#image.fill(Color.SADDLE_BROWN)
 	texture.set_image(image)
-
 	collision.scale = Vector2(image_size.x / 20.0, image_size.y /20.0)
+
+func initialize(new_super_pixels_per_side : Vector2i, new_min_super_pixels_to_clear : int) -> void:
+	super_pixels_per_side = new_super_pixels_per_side
+	set_min_super_pixels_to_clear(new_min_super_pixels_to_clear)
+
+func set_min_super_pixels_to_clear(new_min_super_pixels_to_clear : int) -> void:
+	min_super_pixels_to_clear = new_min_super_pixels_to_clear
 
 func _paint_texture(pos: Vector2, body : Node2D) -> void:
 	var mediatrix_data : Cleaner.mediatrix_data = body.get_mediatrix_data()
-	var up = Vector2 (mediatrix_data.up.x, mediatrix_data.up.y)
+	var up = Vector2 (mediatrix_data.up.x, mediatrix_data.up.y) #? porque los rearmo
 	var down = Vector2 (mediatrix_data.down.x, mediatrix_data.down.y)
 	var right = Vector2 (mediatrix_data.right.x, mediatrix_data.right.y)
 	var left = Vector2 (mediatrix_data.left.x, mediatrix_data.left.y)
@@ -55,7 +61,6 @@ func _paint_texture(pos: Vector2, body : Node2D) -> void:
 	var left_limit = pos - left / 2.0
 	#ESTO PODRIA SER 2 ESQUINAS EN VEZ DE 4 LADOS
 	
-	var body_globalpos = body.global_position
 	var pos_test : Vector2 = body.curr_pos - global_position - offset + get_rect().size/2.0
 	var poss_test : Vector2 = body.global_position - global_position - offset + get_rect().size/2.0
 	var last_pos : Vector2 = body.last_pos - global_position - offset + get_rect().size/2.0 #puede ponerse en una variable en el cleaner probly
@@ -172,7 +177,7 @@ func _paint_texture(pos: Vector2, body : Node2D) -> void:
 				super_pixels_state.set(super_pixel_num, true)
 				super_pixels_cleaned += 1
 				if try_clean_window():
-					break
+					return
 				continue
 			
 			if body.first_frame_cleaning or pos == last_pos:
@@ -187,23 +192,25 @@ func _paint_texture(pos: Vector2, body : Node2D) -> void:
 					super_pixels_state.set(super_pixel_num, true)
 					super_pixels_cleaned += 1
 					if try_clean_window():
-						break
-		if cleaned:
-			break
-		
-	texture.update(image)
+						return
+	texture.update(image)#cambiar para que sea una vez por frame?
 
 func is_point_in_front(point : Vector2, dir : Vector2, orig : Vector2) -> bool:
 	return dir.dot((point - orig).normalized()) > 0
 
 func try_clean_window() -> bool:
-	if super_pixels_cleaned > min_super_pixels_to_clear:
+	if !has_spot_on && super_pixels_cleaned > min_super_pixels_to_clear:
 		image.fill(Color.TRANSPARENT)
 		cleaned = true
-		window.on_base_cleaned()
+		window.on_window_cleaned()
+		texture.update(image)
 		return true
 	else:
 		return false
+
+func on_spot_removed() -> void:
+	has_spot_on = false
+	try_clean_window()
 
 func clean_from_distance(point : Vector2, range : float) -> void:
 	var pos : Vector2
@@ -221,12 +228,53 @@ func clean_from_distance(point : Vector2, range : float) -> void:
 					break
 	texture.update(image) #cambiar para que sea una vez por frame?
 
+func clean_truncated_cone(pos: Vector2, mediatrix_data : Explosive_cone.cone_mediatrix_data) -> void:
+	
+	var up = mediatrix_data.up
+	var down = mediatrix_data.down
+	var right = mediatrix_data.right
+	var left = mediatrix_data.left
+	
+	var up_limit = pos + up
+	var down_limit = pos + down
+	var right_limit = pos + right + up
+	var left_limit = pos + left + up
+	
+	print("Rotated diagonal_dir", mediatrix_data.right_diagonal_dir)
+	print("right", mediatrix_data.right)
+	print("left", mediatrix_data.left)
+	print("up", mediatrix_data.up)
+	print("down", mediatrix_data.down)
+	print("right_limit", right_limit)
+	print("left_limit", left_limit)
+	print("up_limit", up_limit)
+	print("down_limit", down_limit)
+	
+	for columna in super_pixels_per_side.y:
+		for fila in super_pixels_per_side.x:
+			var super_pixel_num = columna * super_pixels_per_side.x + fila
+			if super_pixels_state[super_pixel_num] == true:
+				continue
+			if is_point_in_front(Vector2(fila * super_pixels_interval.x, columna * super_pixels_interval.y),down, left_limit) && \
+			is_point_in_front(Vector2(fila * super_pixels_interval.x, columna * super_pixels_interval.y),up, down_limit) && \
+			is_point_in_front(Vector2(fila * super_pixels_interval.x, columna * super_pixels_interval.y), mediatrix_data.right_diagonal_dir, right_limit) && \
+			is_point_in_front(Vector2(fila * super_pixels_interval.x, columna * super_pixels_interval.y), mediatrix_data.left_diagonal_dir, left_limit):
+				image.fill_rect(Rect2i(fila * super_pixels_interval.x, columna * super_pixels_interval.y,super_pixels_interval.x,super_pixels_interval.y), Color.TRANSPARENT)
+				super_pixels_state.set(super_pixel_num, true)
+				super_pixels_cleaned += 1
+				if try_clean_window():
+					break
+		if cleaned:
+			break
+		
+	texture.update(image)#cambiar para que sea una vez por frame?
+
 func _process(delta: float) -> void:
 	if cleaned:
 		return
 	for i in body_inside:
 		if i.cleaning == true:
-			var pos = i.global_position - global_position - offset + get_rect().size/2.0
+			var pos = i.global_position - global_position - offset + get_rect().size/2.0 #usar center position en vez de i.globalposition
 			_paint_texture(pos, i)
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
@@ -236,6 +284,9 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		body_inside.append(area)
 	if area.is_in_group("Explotion"):
 		clean_from_distance(area.global_position - global_position - offset + get_rect().size/2.0, area.get_range())
+	if area.is_in_group("ConeExplotion"):
+		if area.collider.disabled != true:
+			clean_truncated_cone(area.get_center_pos() - global_position - offset + get_rect().size/2.0, area.get_mediatrix_data())
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	if cleaned:

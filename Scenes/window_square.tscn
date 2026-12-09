@@ -16,9 +16,9 @@ shader = ExtResource("3_v5mwd")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_okk06"]
 
-[node name="WindowSquare" type="Node2D" unique_id=1723022974 node_paths=PackedStringArray("window_ref", "clean_sprite", "clean_anim_sprite")]
+[node name="WindowSquare" type="Node2D" unique_id=1723022974 node_paths=PackedStringArray("drawing_ref", "clean_sprite", "clean_anim_sprite")]
 script = ExtResource("1_a0uui")
-window_ref = NodePath("Drawing")
+drawing_ref = NodePath("Drawing")
 clean_sprite = NodePath("Drawing/Sprite2D")
 clean_anim_sprite = NodePath("Drawing/Sprite2DAnimation")
 clean_anim_time = 1.0
