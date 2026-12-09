@@ -19,7 +19,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			fully_clean()
 		else:
 			clean_once(Stats.get_cleaning_power())
-	
+	if area.is_in_group("ConeExplotion"):
+		clean_once(Stats.get_cleaning_power())
 	if !being_cleaned_by_cleaner && area.is_in_group("Cleaner"):
 		cleaner_ref = area
 		var new_cleaning_power : float = cleaner_ref.collide_with_dirty_spot(self)

@@ -12,17 +12,20 @@ class cone_mediatrix_data:
 var mediatrix_data_updated : bool = false
 var current_mediatrix_data : cone_mediatrix_data 
 @export var collider : CollisionPolygon2D
-@export var sprite_polygon : Polygon2D
+@export var sprite_polygon : Polygon2D #BORRAR, DEJO PARA VISUALISAR RANGO MEJOR POR TESTING
 var bounds_rect : Rect2
 var base_diagonal_dir : Vector2
 var initial_parent : Node2D
 var initial_pos : Vector2
 var initial_rot : float
-var time_before_despawn : float = 0.5
+@export var time_before_despawn : float = 0.5
 var timer : float = 0.0
 var one_physics_frame_passed = false
 var animating = false
+@export var sprite_scale_pivot : Node2D
+@export var animation_player : AnimationPlayer
 var base_range : float
+var base_size : Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	Stats.on_run_started.connect(update_range)
@@ -64,21 +67,27 @@ func update_range() -> void:
 func calculate_size() -> void:
 	bounds_rect.position = Vector2.ZERO
 	bounds_rect.size = Vector2(collider.polygon[3].x - collider.polygon[2].x, collider.polygon[2].y - collider.polygon[1].y)
+	if base_size == Vector2.ZERO:
+		base_size = bounds_rect.size
+	else:
+		sprite_scale_pivot.scale = Vector2.ONE * (bounds_rect.size / base_size)
 
 func start_animation() -> void:
-	visible = true
 	animating = true
+	visible = true
+	animation_player.play("Cone_Splash")
 
 func enable_collision_one_frame() -> void:
 	collider.disabled = false
 
-func disable_collision_and_sprite() -> void:
+func disable_collision() -> void:
 	collider.disabled = true
+
+func reattatch_to_player() -> void:
 	visible = false
 	reparent(initial_parent)
 	position = initial_pos
 	rotation = initial_rot
-	
 
 func _physics_process(delta: float) -> void:
 	if !collider.disabled:
@@ -86,8 +95,7 @@ func _physics_process(delta: float) -> void:
 			one_physics_frame_passed = true
 		else:
 			one_physics_frame_passed = false
-			disable_collision_and_sprite()
-		
+			disable_collision()
 
 func get_mediatrix_data() -> cone_mediatrix_data: 
 	if mediatrix_data_updated: 
@@ -123,4 +131,4 @@ func _process(delta: float) -> void:
 		if timer >= time_before_despawn:
 			timer = 0.0
 			animating = false
-			enable_collision_one_frame()
+			reattatch_to_player()

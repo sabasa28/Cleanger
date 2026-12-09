@@ -115,14 +115,14 @@ func cross_out_minor_objective(obj_num : int) -> void:
 		_:
 			objective_label3.text = "[i]" + objective_label3.text + "[/i]"
 
-func update_windows_label(new_windows_amount : int, windows_added : int) -> void:
+func update_windows_label(new_windows_amount : int, windows_added : int, pos_for_rising_text : Vector2) -> void:
 	windows_label.text = str(new_windows_amount)
-	windows_rising_text_pool.release_array_element(str(windows_added))
+	#windows_rising_text_pool.release_array_element(str(windows_added), pos_for_rising_text)
 
 func update_floor_multiplier_label(new_floor_multiplier : float, multiplier_added : float) -> void:
 	return
-	floors_label.text = str(new_floor_multiplier, "x")
-	floors_rising_text_pool.release_array_element(str(multiplier_added, "x"))
+	#floors_label.text = str(new_floor_multiplier, "x")
+	#floors_rising_text_pool.release_array_element(str(multiplier_added, "x"))
 
 func update_run_coins_label(run_coins : int) -> void:
 	final_coins_label.text = str(run_coins, " argentinian pesos!")

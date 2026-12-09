@@ -38,6 +38,7 @@ var map_length : float
 @export var initial_alpha : float
 @export var final_alpha : float
 var on_overtime : bool = false
+@export var windows_rising_text_pool : RisingTextPool
 
 func _ready() -> void:
 	atmosphere_light_light_panel.color = Color.LIGHT_GOLDENROD
@@ -146,3 +147,6 @@ func stop_combo_timer() -> void:
 	running_combo_timer = false
 	combo_timer = 0.0
 	InGameUi.set_combo_timer_text(0, 0.0)
+
+func release_floating_numbers(number : int, pos : Vector2) -> void:
+	windows_rising_text_pool.release_array_element(str(number), pos)

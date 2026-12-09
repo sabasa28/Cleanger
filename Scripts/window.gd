@@ -49,7 +49,7 @@ func on_spot_cleaned() -> void:
 	drawing_ref.on_spot_removed()
 
 func on_window_cleaned() -> void:
-	stage_manager.on_window_cleaned(window_num)
+	stage_manager.on_window_cleaned(window_num, global_position)
 	playing_clean_anim = true
 	clean_anim_sprite.visible = true
 	# HERE WE PLAY SATISFYING CLEAN GLASS -ANIMATION- + SOUND

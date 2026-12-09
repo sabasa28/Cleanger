@@ -21,10 +21,10 @@ func _ready() -> void:
 	Objectives.window_height = window_interval.y
 	Objectives.window_spawn_y = window_spawn_origin.y
 
-func on_window_cleaned(window_num : int) -> void:
+func on_window_cleaned(window_num : int, window_pos : Vector2) -> void:
 	InGameUi.clean_minimap_window(window_num)
 	windows_state[window_num] = true
-	Stats.add_window_cleaned()
+	Stats.add_window_cleaned(window_pos)
 	var floor : int = window_num / columns_and_rows.x
 	var floor_cleaned = true
 	for i in range(floor * columns_and_rows.x, floor * columns_and_rows.x + columns_and_rows.x):

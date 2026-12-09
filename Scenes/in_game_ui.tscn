@@ -341,6 +341,7 @@ script = ExtResource("5_2ovgp")
 
 [node name="WindowsCleaned" type="RichTextLabel" parent="GameplayUI/SideUI/VBoxContainer/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=523936947]
 visible = false
+z_index = 190
 custom_minimum_size = Vector2(19.92, 42.045)
 clip_contents = false
 layout_mode = 1
@@ -375,6 +376,7 @@ rising_distance = 40.0
 
 [node name="WindowsCleaned2" type="RichTextLabel" parent="GameplayUI/SideUI/VBoxContainer/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=639474355]
 visible = false
+z_index = 190
 custom_minimum_size = Vector2(17.925, 42.045)
 clip_contents = false
 layout_mode = 1
@@ -409,6 +411,7 @@ rising_distance = 40.0
 
 [node name="WindowsCleaned3" type="RichTextLabel" parent="GameplayUI/SideUI/VBoxContainer/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=1281057904]
 visible = false
+z_index = 190
 custom_minimum_size = Vector2(17.925, 42.045)
 clip_contents = false
 layout_mode = 1
@@ -443,6 +446,7 @@ rising_distance = 40.0
 
 [node name="WindowsCleaned4" type="RichTextLabel" parent="GameplayUI/SideUI/VBoxContainer/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=1403149464]
 visible = false
+z_index = 190
 custom_minimum_size = Vector2(17.925, 42.045)
 clip_contents = false
 layout_mode = 1
@@ -477,6 +481,7 @@ rising_distance = 40.0
 
 [node name="WindowsCleaned5" type="RichTextLabel" parent="GameplayUI/SideUI/VBoxContainer/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=879742995]
 visible = false
+z_index = 190
 custom_minimum_size = Vector2(17.925, 42.045)
 clip_contents = false
 layout_mode = 1
@@ -511,6 +516,7 @@ rising_distance = 40.0
 
 [node name="WindowsCleaned6" type="RichTextLabel" parent="GameplayUI/SideUI/VBoxContainer/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=2064603043]
 visible = false
+z_index = 190
 custom_minimum_size = Vector2(17.925, 42.045)
 clip_contents = false
 layout_mode = 1

@@ -187,7 +187,7 @@ func add_floor_cleaned(floor_cleaned : int) -> void:
 		InGameUi.update_floor_multiplier_label(1.0 + floors_cleaned * floor_value, floor_value)
 		on_floor_cleaned.emit(floor_cleaned, floors_cleaned)
 
-func add_window_cleaned() -> void:
+func add_window_cleaned(window_pos : Vector2) -> void:
 	run_windows_cleaned += 1
 	total_windows_cleaned += 1
 	on_total_windows_updated.emit(total_windows_cleaned)
@@ -198,7 +198,7 @@ func add_window_cleaned() -> void:
 		if current_windows_before_water_bomb_frenesi == 0:
 			on_water_bomb_frenesi_started.emit()
 	try_add_combo()
-	update_window_related_ui(coins_gained)
+	update_window_related_ui(coins_gained, window_pos)
 	on_window_cleaned.emit(run_windows_cleaned)
 
 func try_add_combo() -> void:
@@ -229,7 +229,7 @@ func on_combo_finished() -> void:
 		current_combo_num = 0
 		InGameUi.reset_combo_amount_text()
 		run_coins += current_combo_coins
-		update_window_related_ui(current_combo_coins)
+		#update_window_related_ui(current_combo_coins)
 		current_combo_coins = 0
 
 func check_height(player_height : float, last_player_height : float) -> void:
@@ -239,19 +239,20 @@ func add_dirty_spot_cleaned(spot : Node2D) -> void: #remover parametro?
 	spots_cleaned += 1
 	var coins_gained : int = spot_value if !on_overtime else spot_value * (1.0 + overtime_extra_coin_percentage / 100.0)
 	run_coins += coins_gained
-	update_window_related_ui(coins_gained)
+	update_window_related_ui(coins_gained, spot.global_position)
 	on_spot_cleaned.emit(spots_cleaned)
 
 func add_golden_spot_cleaned(golden_spot : Node2D) -> void: #remover parametro?
 	golden_spots_cleaned += 1
 	var coins_gained : int = golden_spot_value if !on_overtime else golden_spot_value * (1.0 + overtime_extra_coin_percentage / 100.0)
 	run_coins += coins_gained
-	update_window_related_ui(coins_gained)
+	update_window_related_ui(coins_gained, golden_spot.global_position)
 	#on_golden_spot_cleaned.emit(golden_spots_cleaned)
 
-func update_window_related_ui(last_value_added : float) -> void:
+func update_window_related_ui(last_value_added : float, pos : Vector2) -> void:
 	#InGameUi.update_windows_label(run_windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins, last_value_added)
-	InGameUi.update_windows_label(run_coins, last_value_added)
+	InGameUi.update_windows_label(run_coins, last_value_added, pos)
+	gameplay_controller.release_floating_numbers(last_value_added, pos)
 
 func update_cleaning_power(new_cleaning_power : float) -> void:
 	cleaning_power = new_cleaning_power

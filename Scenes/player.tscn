@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cd4d5yqev7qgt" path="res://Assets/Sprites/cleaner_water_anim2.png" id="6_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://dwllfw48h4n8t" path="res://Assets/Sprites/stun_anim.png" id="7_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://csiax56tl0wao" path="res://Assets/Sprites/bombitas.png" id="7_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://y0wtpik3xl8f" path="res://Assets/Sprites/cone_animation.png" id="8_gymyn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cvnsp"]
 radius = 63.03
@@ -189,6 +190,60 @@ _data = {
 &"Splash": SubResource("Animation_tx1dd")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dmca1"]
+shader = ExtResource("3_x3wgy")
+
+[sub_resource type="Animation" id="Animation_gymyn"]
+resource_name = "Cone_Splash"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ConeAnimSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"enable_collision_one_frame"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ukyrk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ConeAnimSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7dp3o"]
+_data = {
+&"Cone_Splash": SubResource("Animation_gymyn"),
+&"RESET": SubResource("Animation_ukyrk")
+}
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tx1dd"]
 shader = ExtResource("3_x3wgy")
 
@@ -300,28 +355,44 @@ hframes = 8
 frame = 7
 region_rect = Rect2(0, 0, 32, 32)
 
-[node name="ConeExplotion" type="Area2D" parent="CleanerPivot" unique_id=304924688 node_paths=PackedStringArray("collider", "sprite_polygon") groups=["ConeExplotion"]]
+[node name="ConeExplotion" type="Area2D" parent="CleanerPivot" unique_id=304924688 node_paths=PackedStringArray("collider", "sprite_polygon", "sprite_scale_pivot", "animation_player") groups=["ConeExplotion"]]
+visible = false
 position = Vector2(364, 1.5910946e-05)
 rotation = -1.5707964
 script = ExtResource("3_f1ek2")
 collider = NodePath("CollisionPolygon2D")
 sprite_polygon = NodePath("CollisionPolygon2D/Polygon2D")
+time_before_despawn = 0.7
+sprite_scale_pivot = NodePath("CollisionPolygon2D/ScalePivot")
+animation_player = NodePath("CollisionPolygon2D/ScalePivot/AnimationPlayer")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CleanerPivot/ConeExplotion" unique_id=208337431]
-polygon = PackedVector2Array(90, 0, -90, 0, -450, 400, 450, 400)
+polygon = PackedVector2Array(90, 0, -90, 0, -400, 500, 400, 500)
 disabled = true
 
-[node name="Sprite2D2" type="Sprite2D" parent="CleanerPivot/ConeExplotion/CollisionPolygon2D" unique_id=1507236066]
-position = Vector2(21.629242, -0.43375272)
-rotation = -1.5707964
-scale = Vector2(14.921999, 8.4969)
-
 [node name="Polygon2D" type="Polygon2D" parent="CleanerPivot/ConeExplotion/CollisionPolygon2D" unique_id=311986645]
+visible = false
 z_index = 2
 texture = ExtResource("7_tx1dd")
 texture_scale = Vector2(0.125, 0.125)
-polygon = PackedVector2Array(90, 0, -90, 0, -450, 400, 450, 400)
+polygon = PackedVector2Array(90, 0, -90, 0, -400, 500, 400, 500)
 uv = PackedVector2Array(926.90063, 18.885864, 849.08813, 18.885864, 786.8384, 234.16658, 994.3379, 234.16658)
+
+[node name="ScalePivot" type="Node2D" parent="CleanerPivot/ConeExplotion/CollisionPolygon2D" unique_id=1157344712]
+
+[node name="ConeAnimSprite" type="Sprite2D" parent="CleanerPivot/ConeExplotion/CollisionPolygon2D/ScalePivot" unique_id=586598545]
+z_index = 3
+texture_filter = 2
+material = SubResource("ShaderMaterial_dmca1")
+position = Vector2(-1.0000354, 405)
+rotation = 1.5707964
+scale = Vector2(12.54, 12.54)
+texture = ExtResource("8_gymyn")
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CleanerPivot/ConeExplotion/CollisionPolygon2D/ScalePivot" unique_id=1481142833]
+libraries/ = SubResource("AnimationLibrary_7dp3o")
+speed_scale = 8.0
 
 [node name="FrogSprite" type="Sprite2D" parent="CleanerPivot" unique_id=1095897705]
 z_index = 10

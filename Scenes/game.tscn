@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://62fe08mfdnso" path="res://Assets/Sprites/pelican.png" id="5_wowpa"]
 [ext_resource type="Texture2D" uid="uid://cr8cwpf0ourmf" path="res://Assets/Sprites/greySquare.png" id="6_i6g32"]
 [ext_resource type="Shader" uid="uid://d4fbii6bdmx7j" path="res://Scripts/shaders/custom_aa.gdshader" id="7_1l0tm"]
+[ext_resource type="Script" uid="uid://27ksdeu3xvxk" path="res://Scripts/rising_text_pool.gd" id="8_o5yvi"]
+[ext_resource type="FontFile" uid="uid://3p7hsboevt12" path="res://Fonts/bptypewrite.italic.otf" id="9_rku1e"]
+[ext_resource type="FontFile" uid="uid://c1u302hkj1on4" path="res://Fonts/bptypewrite.strikethrough-italic.ttf" id="10_rfjv2"]
+[ext_resource type="Script" uid="uid://0cwkukjtbrr8" path="res://Scripts/rising_fading_text.gd" id="11_1phco"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h4fw4"]
 shader = ExtResource("7_1l0tm")
@@ -90,7 +94,7 @@ shape = SubResource("WorldBoundaryShape2D_ebmjs")
 
 [node name="stage_spawner" parent="." unique_id=1041670152 instance=ExtResource("3_wrm1d")]
 
-[node name="GameplayController" parent="." unique_id=216072137 node_paths=PackedStringArray("stage_spawner", "player", "upgrades_ui", "collision_limit_L", "collision_limit_R", "collision_limit_Roof", "building_visual", "atmosphere_light_light_panel", "atmosphere_dark_light_panel") instance=ExtResource("4_3dryh")]
+[node name="GameplayController" parent="." unique_id=216072137 node_paths=PackedStringArray("stage_spawner", "player", "upgrades_ui", "collision_limit_L", "collision_limit_R", "collision_limit_Roof", "building_visual", "atmosphere_light_light_panel", "atmosphere_dark_light_panel", "windows_rising_text_pool") instance=ExtResource("4_3dryh")]
 stage_spawner = NodePath("../stage_spawner")
 run_time = 35.0
 player = NodePath("../Player")
@@ -105,6 +109,7 @@ atmosphere_light_light_panel = NodePath("../Player/Camera2D/LightLight")
 atmosphere_dark_light_panel = NodePath("../Player/Camera2D/DarkLight")
 initial_alpha = 0.2
 final_alpha = 0.5
+windows_rising_text_pool = NodePath("../RisingTextPool")
 
 [node name="upgrades_ui" parent="." unique_id=820732258 instance=ExtResource("4_wowpa")]
 visible = false
@@ -181,3 +186,241 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_i6g32")
 stretch_mode = 1
+
+[node name="RisingTextPool" type="Control" parent="." unique_id=900041965]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 479.0
+offset_top = -938.0
+offset_right = 629.0
+offset_bottom = -788.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_o5yvi")
+
+[node name="WindowsCleaned" type="RichTextLabel" parent="RisingTextPool" unique_id=1550987001]
+visible = false
+z_index = 88
+custom_minimum_size = Vector2(19.92, 42.045)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -144.97751
+offset_right = 80.07501
+offset_bottom = 147.02249
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.81960785, 0.8039216, 0.09803922, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("9_rku1e")
+theme_override_fonts/italics_font = ExtResource("10_rfjv2")
+theme_override_font_sizes/normal_font_size = 146
+bbcode_enabled = true
+text = "0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_1phco")
+time_rising = 3.0
+random_offset_limit = 20.0
+rising_distance = 40.0
+
+[node name="WindowsCleaned2" type="RichTextLabel" parent="RisingTextPool" unique_id=500364012]
+visible = false
+z_index = 88
+custom_minimum_size = Vector2(17.925, 42.045)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 80.075
+offset_bottom = 22.044998
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.81960785, 0.8039216, 0.09803922, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("9_rku1e")
+theme_override_fonts/italics_font = ExtResource("10_rfjv2")
+theme_override_font_sizes/normal_font_size = 146
+bbcode_enabled = true
+text = "0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_1phco")
+time_rising = 3.0
+random_offset_limit = 20.0
+rising_distance = 40.0
+
+[node name="WindowsCleaned3" type="RichTextLabel" parent="RisingTextPool" unique_id=791805009]
+visible = false
+z_index = 88
+custom_minimum_size = Vector2(17.925, 42.045)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 80.075
+offset_bottom = 22.044998
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.81960785, 0.8039216, 0.09803922, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("9_rku1e")
+theme_override_fonts/italics_font = ExtResource("10_rfjv2")
+theme_override_font_sizes/normal_font_size = 146
+bbcode_enabled = true
+text = "0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_1phco")
+time_rising = 3.0
+random_offset_limit = 20.0
+rising_distance = 40.0
+
+[node name="WindowsCleaned4" type="RichTextLabel" parent="RisingTextPool" unique_id=1926142364]
+visible = false
+z_index = 88
+custom_minimum_size = Vector2(17.925, 42.045)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 80.075
+offset_bottom = 22.044998
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.81960785, 0.8039216, 0.09803922, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("9_rku1e")
+theme_override_fonts/italics_font = ExtResource("10_rfjv2")
+theme_override_font_sizes/normal_font_size = 146
+bbcode_enabled = true
+text = "0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_1phco")
+time_rising = 3.0
+random_offset_limit = 20.0
+rising_distance = 40.0
+
+[node name="WindowsCleaned5" type="RichTextLabel" parent="RisingTextPool" unique_id=341211302]
+visible = false
+z_index = 88
+custom_minimum_size = Vector2(17.925, 42.045)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 80.075
+offset_bottom = 22.044998
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.81960785, 0.8039216, 0.09803922, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("9_rku1e")
+theme_override_fonts/italics_font = ExtResource("10_rfjv2")
+theme_override_font_sizes/normal_font_size = 146
+bbcode_enabled = true
+text = "0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_1phco")
+time_rising = 3.0
+random_offset_limit = 20.0
+rising_distance = 40.0
+
+[node name="WindowsCleaned6" type="RichTextLabel" parent="RisingTextPool" unique_id=758569390]
+visible = false
+z_index = 88
+custom_minimum_size = Vector2(17.925, 42.045)
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -71.9775
+offset_right = 80.07501
+offset_bottom = 74.02249
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0.81960785, 0.8039216, 0.09803922, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("9_rku1e")
+theme_override_fonts/italics_font = ExtResource("10_rfjv2")
+theme_override_font_sizes/normal_font_size = 146
+bbcode_enabled = true
+text = "0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_1phco")
+time_rising = 3.0
+random_offset_limit = 20.0
+rising_distance = 40.0
