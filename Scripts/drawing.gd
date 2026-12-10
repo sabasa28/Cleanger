@@ -225,7 +225,7 @@ func clean_from_distance(point : Vector2, range : float) -> void:
 				super_pixels_state.set(super_pixel_num, true)
 				super_pixels_cleaned += 1
 				if try_clean_window():
-					break
+					return
 	texture.update(image) #cambiar para que sea una vez por frame?
 
 func clean_truncated_cone(pos: Vector2, mediatrix_data : Explosive_cone.cone_mediatrix_data) -> void:
@@ -263,7 +263,7 @@ func clean_truncated_cone(pos: Vector2, mediatrix_data : Explosive_cone.cone_med
 				super_pixels_state.set(super_pixel_num, true)
 				super_pixels_cleaned += 1
 				if try_clean_window():
-					break
+					return
 		if cleaned:
 			break
 		

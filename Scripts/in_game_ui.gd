@@ -14,8 +14,6 @@ extends Node
 @export var floors_label : RichTextLabel
 @export var final_windows_label : Label
 @export var final_spots_label : Label
-@export var final_floor_label : Label
-@export var final_combo_label : Label
 @export var final_coins_label : Label
 @export var windows_rising_text_pool : RisingTextPool
 @export var floors_rising_text_pool : RisingTextPool
@@ -46,8 +44,6 @@ var minimap_total_windows : int
 @export var minimap_scale : float
 
 func _ready() -> void:
-	#final_floor_label.text = ""
-	#final_combo_label.text = ""
 	minimap_dist_between_windows = minimap_window_size + Vector2.ONE * minimap_window_offset
 	minimap_origin = minimap_panel.position
 	end_stats_panel.visible = false
@@ -127,14 +123,9 @@ func update_floor_multiplier_label(new_floor_multiplier : float, multiplier_adde
 func update_run_coins_label(run_coins : int) -> void:
 	final_coins_label.text = str(run_coins, " argentinian pesos!")
 
-func update_run_windows_floors_and_combo(windows : int, spots : int, floors : int, combo : int) -> void:
-	return
+func update_run_windows_floors_and_combo(windows : int, spots : int) -> void:
 	final_windows_label.text = str("- ", windows, " windows cleaned.")
 	final_spots_label.text = str("- ", spots, " spots cleaned.")
-	if floors != -1:
-		final_floor_label.text = str("- ", floors, " floors cleaned.")
-	if combo != -1:
-		final_combo_label.text = str("- ", combo + 1, " max combo achieved.")
 
 func reset_ui() -> void:
 	windows_label.text = str(0)

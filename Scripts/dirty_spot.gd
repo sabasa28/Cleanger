@@ -62,11 +62,11 @@ func clean_once(cleaning_power : float) -> void:
 	if dirt_left > 0.0:
 		var divisor_dirt_to_remove : float = (cleaning_resistance - Stats.spot_removal_power)
 		if divisor_dirt_to_remove > 1.0:
-			dirt_left = dirt_left - (cleaning_resistance / divisor_dirt_to_remove)
+			dirt_left -= (cleaning_resistance / divisor_dirt_to_remove)
 		else:
 			dirt_left = 0.0
 		sprite.scale = Vector2.ONE * (dirt_left / cleaning_resistance)
-	if dirt_left <= 0:
+	if dirt_left <= 0.00001: #in case we rounded the division so it doesn't
 		window_ref.on_spot_cleaned()
 		Stats.add_dirty_spot_cleaned(self)
 		if cleaner_ref != null:

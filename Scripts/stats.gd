@@ -143,7 +143,7 @@ func start_run() -> void:
 func end_run() -> void:
 	add_run_coins_to_total()
 	total_runs += 1
-	InGameUi.update_run_windows_floors_and_combo(run_windows_cleaned, spots_cleaned, floors_cleaned if floor_value != 0.0 else -1, max_run_combo if initial_combo_value != 0.0 else -1)
+	InGameUi.update_run_windows_floors_and_combo(run_windows_cleaned, spots_cleaned)
 	run_coins = 0
 	floors_cleaned = 0
 	run_windows_cleaned = 0
