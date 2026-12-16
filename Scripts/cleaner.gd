@@ -54,7 +54,7 @@ func _ready() -> void:
 	current_mediatrix_data = mediatrix_data.new()
 	get_mediatrix_data()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	mediatrix_data_updated = false
 	last_pos = global_position
 	curr_pos = global_position
@@ -133,12 +133,12 @@ func stop_cleaning() -> void:
 	cleaning = false
 	stop_cleaning_dirty_spot()
 
-func collide_with_dirty_spot(dirty_spot : Node) -> float:
+func collide_with_dirty_spot(dirty_spot : Node) -> bool:
 	spots_colliding.append(dirty_spot)
 	if !cleaning:
-		return -1.0
+		return false
 	on_stuck_on_spot.emit()
-	return Stats.get_cleaning_power()
+	return true
 
 func stop_colliding_with_dirty_spot(dirty_spot : Node) -> void:
 	dirty_spot.pause_cleaning()

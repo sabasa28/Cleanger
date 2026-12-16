@@ -10,7 +10,7 @@ var running_combo_timer : bool = false
 var combo_timer_speed : float = 1.0
 var on_cleaning_phase : bool = false
 var current_objective
-@export var stage_spawner : Node2D
+@export var stage_spawner : Stage_spawner
 @export var run_time : float
 var overtime_time : float
 var max_overtime_time : float
@@ -89,6 +89,7 @@ func end_cleaning_phase() -> void:
 	player.pause()
 	stop_combo_timer()
 	show_run_stats()
+	print("show combo timer")
 
 func show_run_stats() -> void:
 	InGameUi.show_run_stats()
@@ -150,3 +151,6 @@ func stop_combo_timer() -> void:
 
 func release_floating_numbers(number : int, pos : Vector2) -> void:
 	windows_rising_text_pool.release_array_element(str(number), pos)
+
+func update_map() -> void:
+	stage_spawner.reset_windows(player.initial_pos)

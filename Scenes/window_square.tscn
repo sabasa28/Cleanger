@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://h1asw5c5is2j" path="res://Scripts/window.gd" id="1_a0uui"]
 [ext_resource type="PackedScene" uid="uid://jfghx83mtrou" path="res://Scenes/drawing.tscn" id="1_mrasg"]
 [ext_resource type="Texture2D" uid="uid://dej2q60pxukgx" path="res://Assets/Sprites/window_1.png" id="3_a0uui"]
+[ext_resource type="Texture2D" uid="uid://cetd4s5ifv1rw" path="res://Assets/Sprites/dirt_1_resized_nearest.png" id="3_o6n2p"]
 [ext_resource type="Shader" uid="uid://d4fbii6bdmx7j" path="res://Scripts/shaders/custom_aa.gdshader" id="3_v5mwd"]
-[ext_resource type="Texture2D" uid="uid://ct1ji7owao41e" path="res://Assets/Sprites/dirt_1.png" id="4_a0uui"]
 [ext_resource type="Shader" uid="uid://bn7wrkmbkcmng" path="res://Scripts/shaders/no_jitter_pixelart.gdshader" id="4_o6n2p"]
 [ext_resource type="Texture2D" uid="uid://c4v8etg45c8vd" path="res://Assets/Sprites/window_anim.png" id="5_xknmi"]
 
@@ -25,9 +25,8 @@ clean_anim_time = 1.0
 
 [node name="Drawing" parent="." unique_id=609080944 node_paths=PackedStringArray("collision", "window") instance=ExtResource("1_mrasg")]
 z_index = 1
+texture = ExtResource("3_o6n2p")
 collision = NodePath("../Area2D/CollisionShape2D")
-textureForMask = ExtResource("4_a0uui")
-amount_of_window_before_fullclean = 0.9
 window = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="Drawing" unique_id=2093804713]

@@ -103,7 +103,7 @@ var minimap_lvl :  int = 0
 #map stuff
 var current_map : int = 0
 var h_limit : Vector2
-const windows_amount : Array[Vector2i] = [Vector2i(10,20)] #x width, y height
+const windows_amount : Array[Vector2i] = [Vector2i(10,20), Vector2i(15,80), Vector2i(20,200)] #x width, y height
 const window_size : Vector2i = Vector2i(496,832) #si se modifica hay que ver que sea divisible por los superpixelsperside en drawing
 var limits_calculated : bool = false #reset to false whenever we change map ah por que hablaba en ingles
 const pixels_in_a_meter : float = 280.0
@@ -157,6 +157,7 @@ func end_run() -> void:
 	InGameUi.reset_combo_amount_text()
 	on_run_ended.emit()
 	on_overtime = false
+	#raise_current_map_num()
 
 func on_overtime_start() -> void:
 	on_overtime = true
@@ -237,9 +238,6 @@ func check_height(player_height : float, last_player_height : float) -> void:
 
 func add_dirty_spot_cleaned(spot : Node2D) -> void: #remover parametro?
 	spots_cleaned += 1
-	var coins_gained : int = spot_value if !on_overtime else spot_value * (1.0 + overtime_extra_coin_percentage / 100.0)
-	run_coins += coins_gained
-	update_window_related_ui(coins_gained, spot.global_position)
 	on_spot_cleaned.emit(spots_cleaned)
 
 func add_golden_spot_cleaned(golden_spot : Node2D) -> void: #remover parametro?
@@ -413,3 +411,7 @@ func get_map_highest_point() -> float:
 
 func get_map_windows_amount() -> Vector2i:
 	return windows_amount[current_map]
+
+func raise_current_map_num() -> void:
+	current_map += 1
+	gameplay_controller.update_map()

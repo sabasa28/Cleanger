@@ -2,7 +2,7 @@ class_name WindowParent #si le ponia window escondia otra clase
 extends Node2D
 
 var stage_manager
-var window_num
+var window_num : int
 var has_spot : bool = false
 @export var drawing_ref : Node2D
 @export var clean_sprite : Sprite2D
@@ -12,24 +12,21 @@ var clean_anim_timer : float = 0.0
 var playing_clean_anim : bool = false
 var spot : Node2D
 var spot_pos_offset : Vector2
-
 var cleaned : bool = false
 
-func _ready() -> void:
-	if has_spot:
-		spot_pos_offset = drawing_ref.image_size / 4.0
-		drawing_ref.has_spot_on = true
-		spot = Stats.spot_prefab.instantiate()
-		var versorX = 1.0 if randi() % 2 else -1.0
-		var versorY = 1.0 if randi() % 2 else -1.0
-		var spot_vector_offset = Vector2(versorX, versorY) * spot_pos_offset
-		spot.global_position = global_position + spot_vector_offset
-		spot.window_ref = self
-		spot.initialize(Stats.spot_type.dirt)
-		add_sibling(spot)
-
-func initialize(new_super_pixels_per_side : Vector2i, new_min_super_pixels_to_clear : int) -> void:
-	drawing_ref.initialize(new_super_pixels_per_side, new_min_super_pixels_to_clear)
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_UNPAUSED:
+		if has_spot:
+			spot_pos_offset = drawing_ref.image_size / 4.0
+			drawing_ref.has_spot_on = true
+			spot = Stats.spot_prefab.instantiate()
+			var versorX = 1.0 if randi() % 2 else -1.0 #ES NECESARIO? POR AHI PUEDE IR ROTANDO SIMPLEMENTE ENTRE ESQUINAS
+			var versorY = 1.0 if randi() % 2 else -1.0
+			var spot_vector_offset = Vector2(versorX, versorY) * spot_pos_offset
+			spot.global_position = global_position + spot_vector_offset
+			spot.window_ref = self
+			spot.initialize(Stats.spot_type.dirt)
+			add_sibling.call_deferred(spot)
 
 func update_min_super_pixels_to_clear(new_min_super_pixels_to_clear : int) -> void:
 	drawing_ref.set_min_super_pixels_to_clear(new_min_super_pixels_to_clear)

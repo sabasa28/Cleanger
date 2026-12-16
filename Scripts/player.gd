@@ -36,7 +36,7 @@ var stunned : bool = false
 var stun_timer : float = 0.0
 
 var cleaner_explotions_unlocked : bool = false
-var cleaner_swipes_left_before_explotion : int = 0.0
+var cleaner_swipes_left_before_explotion : int = 0
 
 var pasive_water_bomb_unlocked : bool = false
 var pasive_water_bomb_timer : float = 0.0

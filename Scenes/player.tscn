@@ -292,7 +292,6 @@ stun_sprite = NodePath("CleanerPivot/FrogSprite/StunnedSprite")
 splash_anim = NodePath("CleanerPivot/Area2D2/Sprite2D/SplashAnimationPlayer")
 sprite = NodePath("CleanerPivot/FrogSprite")
 explosive_cone = NodePath("CleanerPivot/ConeExplotion")
-metadata/_edit_vertical_guides_ = [-495.0]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1334053351]
 position = Vector2(-2, 2.5)

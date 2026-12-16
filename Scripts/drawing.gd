@@ -5,14 +5,12 @@ var image_size : Vector2i
 var body_inside : Array[Node2D]
 var image : Image
 var initialImage : Image
-@export var textureForMask : Texture2D
 var imageToPutOver : Image
 var imageToPutOverMask : Image
 var super_pixels_interval : Vector2i 
 var super_pixels_state : Array[bool]
 var super_pixels_cleaned : int = 0
 var min_super_pixels_to_clear : int
-@export var amount_of_window_before_fullclean : float
 var super_pixels_per_side : Vector2i
 var cleaned = false
 @export var window : WindowParent
@@ -24,26 +22,21 @@ class limit:
 
 var aux_limits : Array[limit]
 
-func _ready() -> void:
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_UNPAUSED:
+		false_ready()
+
+func false_ready() -> void:
 	image_size = Stats.window_size
 	aux_limits.resize(4)
 	for i in aux_limits.size():
 		aux_limits[i] = limit.new()
-	super_pixels_cleaned = 0
 	super_pixels_state.resize(super_pixels_per_side.x * super_pixels_per_side.y)
+	@warning_ignore("integer_division")
 	super_pixels_interval = image_size / super_pixels_per_side
-	texture = ImageTexture.create_from_image(Image.create_empty(image_size.x,image_size.y,false, Image.FORMAT_RGBA8))
-	imageToPutOver = textureForMask.get_image()
-	imageToPutOver.resize(image_size.x, image_size.y, 0) #usar 0 interpolation porque sino se destruye la calidad
 	image = texture.get_image()
-	image.blend_rect(imageToPutOver, Rect2i(0,0,image_size.x,image_size.y),Vector2i(0,0))
-	#image.fill(Color.SADDLE_BROWN)
-	texture.set_image(image)
-	collision.scale = Vector2(image_size.x / 20.0, image_size.y /20.0)
-
-func initialize(new_super_pixels_per_side : Vector2i, new_min_super_pixels_to_clear : int) -> void:
-	super_pixels_per_side = new_super_pixels_per_side
-	set_min_super_pixels_to_clear(new_min_super_pixels_to_clear)
+	texture = ImageTexture.create_from_image(image)
+	collision.shape.size = Vector2(image_size.x, image_size.y)
 
 func set_min_super_pixels_to_clear(new_min_super_pixels_to_clear : int) -> void:
 	min_super_pixels_to_clear = new_min_super_pixels_to_clear
@@ -60,9 +53,7 @@ func _paint_texture(pos: Vector2, body : Node2D) -> void:
 	var right_limit = pos - right / 2.0
 	var left_limit = pos - left / 2.0
 	#ESTO PODRIA SER 2 ESQUINAS EN VEZ DE 4 LADOS
-	
-	var pos_test : Vector2 = body.curr_pos - global_position - offset + get_rect().size/2.0
-	var poss_test : Vector2 = body.global_position - global_position - offset + get_rect().size/2.0
+
 	var last_pos : Vector2 = body.last_pos - global_position - offset + get_rect().size/2.0 #puede ponerse en una variable en el cleaner probly
 	var pos_frame_delta = (pos - last_pos).normalized()
 	
@@ -79,11 +70,6 @@ func _paint_texture(pos: Vector2, body : Node2D) -> void:
 	var dir3 : Vector2
 	var dir4 : Vector2
 	
-	var curr_mediatrix0 : Vector2
-	var curr_mediatrix1 : Vector2
-	var curr_mediatrix2 : Vector2
-	var curr_mediatrix3 : Vector2
-	
 	
 	if !body.first_frame_cleaning and pos != last_pos:
 		var side_checker_dir = (pos - last_pos).normalized()
@@ -93,10 +79,6 @@ func _paint_texture(pos: Vector2, body : Node2D) -> void:
 		aux_limits[1].pos = pos + mediatrix_data.cornerH1V2
 		aux_limits[2].pos = pos + mediatrix_data.cornerH2V1
 		aux_limits[3].pos = pos + mediatrix_data.cornerH2V2
-		curr_mediatrix0 = aux_limits[0].pos
-		curr_mediatrix1 = aux_limits[1].pos
-		curr_mediatrix2 = aux_limits[2].pos
-		curr_mediatrix3 = aux_limits[3].pos
 		
 		
 		#image.fill_rect(Rect2i(aux_limits[0].pos, super_pixels_interval), Color.DEEP_PINK)
@@ -212,7 +194,7 @@ func on_spot_removed() -> void:
 	has_spot_on = false
 	try_clean_window()
 
-func clean_from_distance(point : Vector2, range : float) -> void:
+func clean_from_distance(point : Vector2, radius : float) -> void:
 	var pos : Vector2
 	for columna in super_pixels_per_side.y:
 		for fila in super_pixels_per_side.x:
@@ -220,7 +202,7 @@ func clean_from_distance(point : Vector2, range : float) -> void:
 			if super_pixels_state[super_pixel_num] == true:
 				continue
 			pos = Vector2(fila * super_pixels_interval.x, columna * super_pixels_interval.y)
-			if (pos - point).length() < range:
+			if (pos - point).length() < radius:
 				image.fill_rect(Rect2i(fila * super_pixels_interval.x, columna * super_pixels_interval.y,super_pixels_interval.x,super_pixels_interval.y), Color.TRANSPARENT)
 				super_pixels_state.set(super_pixel_num, true)
 				super_pixels_cleaned += 1
@@ -269,7 +251,7 @@ func clean_truncated_cone(pos: Vector2, mediatrix_data : Explosive_cone.cone_med
 		
 	texture.update(image)#cambiar para que sea una vez por frame?
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if cleaned:
 		return
 	for i in body_inside:

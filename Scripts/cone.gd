@@ -55,11 +55,11 @@ func update_width(x_delta : float) -> void:
 func update_range() -> void:
 	var polygon_modified = collider.polygon
 	var range_multiplier : float = Stats.cleaner_explotion_range + Stats.all_explotions_range_buff
-	var range : float = base_range * range_multiplier
+	var final_range : float = base_range * range_multiplier
 	var last_range : float = polygon_modified[2].y
-	var x_offset_to_keep_diagonal = (base_diagonal_dir.y / base_diagonal_dir.x) * (range - last_range)
-	polygon_modified[2] = Vector2(polygon_modified[2].x - x_offset_to_keep_diagonal, range)
-	polygon_modified[3] = Vector2(polygon_modified[3].x + x_offset_to_keep_diagonal, range)
+	var x_offset_to_keep_diagonal = (base_diagonal_dir.y / base_diagonal_dir.x) * (final_range - last_range)
+	polygon_modified[2] = Vector2(polygon_modified[2].x - x_offset_to_keep_diagonal, final_range)
+	polygon_modified[3] = Vector2(polygon_modified[3].x + x_offset_to_keep_diagonal, final_range)
 	collider.polygon = polygon_modified
 	sprite_polygon.polygon = collider.polygon
 	calculate_size()
@@ -89,7 +89,7 @@ func reattatch_to_player() -> void:
 	position = initial_pos
 	rotation = initial_rot
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if !collider.disabled:
 		if !one_physics_frame_passed:
 			one_physics_frame_passed = true

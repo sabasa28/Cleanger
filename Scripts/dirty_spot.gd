@@ -18,14 +18,14 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		if area.instacleans:
 			fully_clean()
 		else:
-			clean_once(Stats.get_cleaning_power())
+			clean_once()
 	if area.is_in_group("ConeExplotion"):
-		clean_once(Stats.get_cleaning_power())
+		clean_once()
 	if !being_cleaned_by_cleaner && area.is_in_group("Cleaner"):
 		cleaner_ref = area
-		var new_cleaning_power : float = cleaner_ref.collide_with_dirty_spot(self)
-		if new_cleaning_power != -1.0:
-			start_cleaning(new_cleaning_power)
+		var is_cleaning : bool = cleaner_ref.collide_with_dirty_spot(self)
+		if is_cleaning:
+			start_cleaning()
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Cleaner"):
@@ -35,11 +35,11 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 func initialize(new_type : Stats.spot_type) -> void:
 	type = new_type
 
-func start_cleaning(new_cleaning_power : float) -> void:
+func start_cleaning() -> void:
 	being_cleaned_by_cleaner = true
-	clean_once(new_cleaning_power)
+	clean_once()
 
-func clean_once(cleaning_power : float) -> void:
+func clean_once() -> void:
 	match type:
 		Stats.spot_type.dirt: 
 			if !Stats.has_dirt_spot_remover: #optimizable, se pueden setear en una variables aca tanto el hasremover como el removalpower cuando sea que se compra un upgrade y cuando se crea un nuevo stage

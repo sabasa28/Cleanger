@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://s1giahhsg5hp"]
+
+[ext_resource type="Script" uid="uid://bv3qb41qfgg66" path="res://Scripts/tool_drawing.gd" id="1_vutt0"]
+[ext_resource type="Texture2D" uid="uid://ct1ji7owao41e" path="res://Assets/Sprites/dirt_1.png" id="2_x7i3t"]
+
+[node name="tool_drawing" type="Sprite2D" unique_id=305085209]
+script = ExtResource("1_vutt0")
+textureForBlend = ExtResource("2_x7i3t")
+window_spawn_origin = Vector2(0, -512)
