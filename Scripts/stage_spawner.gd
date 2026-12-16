@@ -39,8 +39,8 @@ func reset_windows(player_inital_pos : Vector2) -> void:
 	if Stats.current_map - 1 >= 0:
 		maps[Stats.current_map - 1].process_mode = Node.PROCESS_MODE_DISABLED
 		maps[Stats.current_map - 1].visible = false
-	map_loading_thread.start(thread_test.bind())
-	#generate_windows()
+	#map_loading_thread.start(thread_test.bind())
+	generate_windows()
 	print("se calleo deferred")
 
 func thread_test() -> void:
