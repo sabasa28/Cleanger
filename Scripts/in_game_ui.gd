@@ -1,4 +1,4 @@
-extends Node
+extends CanvasLayer
 
 @export var timer_label : RichTextLabel
 @export var combo_amount_label : Label
@@ -15,8 +15,6 @@ extends Node
 @export var final_windows_label : Label
 @export var final_spots_label : Label
 @export var final_coins_label : Label
-@export var windows_rising_text_pool : RisingTextPool
-@export var floors_rising_text_pool : RisingTextPool
 @export var end_stats_panel : Control
 @export var end_day_button : Button
 @export var end_day_button_grace_period : float
@@ -44,6 +42,7 @@ var minimap_total_windows : int
 @export var minimap_scale : float
 
 func _ready() -> void:
+	visible = false
 	minimap_dist_between_windows = minimap_window_size + Vector2.ONE * minimap_window_offset
 	minimap_origin = minimap_panel.position
 	end_stats_panel.visible = false
@@ -86,6 +85,7 @@ func reset_combo_amount_text() -> void:
 	combo_amount_label.text = str(0)
 
 func format_time(time_left_num : int) -> String:
+	@warning_ignore("integer_division")
 	var mins = time_left_num / 60
 	var secs = time_left_num % 60
 	if secs < 10:
@@ -111,14 +111,8 @@ func cross_out_minor_objective(obj_num : int) -> void:
 		_:
 			objective_label3.text = "[i]" + objective_label3.text + "[/i]"
 
-func update_windows_label(new_windows_amount : int, windows_added : int, pos_for_rising_text : Vector2) -> void:
+func update_windows_label(new_windows_amount : int) -> void:
 	windows_label.text = str(new_windows_amount)
-	#windows_rising_text_pool.release_array_element(str(windows_added), pos_for_rising_text)
-
-func update_floor_multiplier_label(new_floor_multiplier : float, multiplier_added : float) -> void:
-	return
-	#floors_label.text = str(new_floor_multiplier, "x")
-	#floors_rising_text_pool.release_array_element(str(multiplier_added, "x"))
 
 func update_run_coins_label(run_coins : int) -> void:
 	final_coins_label.text = str(run_coins, " argentinian pesos!")

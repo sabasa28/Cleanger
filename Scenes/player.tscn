@@ -140,6 +140,7 @@ _data = {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3smsa"]
 shader = ExtResource("3_x3wgy")
+shader_parameter/modulate_color = Vector4(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_f1ek2"]
 length = 0.001
@@ -192,6 +193,7 @@ _data = {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dmca1"]
 shader = ExtResource("3_x3wgy")
+shader_parameter/modulate_color = Vector4(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_gymyn"]
 resource_name = "Cone_Splash"
@@ -246,6 +248,7 @@ _data = {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tx1dd"]
 shader = ExtResource("3_x3wgy")
+shader_parameter/modulate_color = Vector4(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_pu2lt"]
 resource_name = "StunAnim"

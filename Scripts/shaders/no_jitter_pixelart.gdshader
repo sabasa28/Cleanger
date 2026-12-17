@@ -1,5 +1,5 @@
 shader_type canvas_item;
-
+uniform vec4 modulate_color = vec4(1.0,1.0,1.0,1.0);
 
 vec4 texturePointSmooth(sampler2D tex, vec2 uv) {
 	vec2 size = vec2(textureSize(tex, 0));

@@ -124,7 +124,7 @@ func start_cleaning() -> void:
 	first_frame_cleaning = true
 	if !spots_colliding.is_empty():
 		for i in spots_colliding:
-			i.start_cleaning(Stats.get_cleaning_power())
+			i.start_cleaning()
 		on_stuck_on_spot.emit()
 	#set_cleaner_dir()
 	get_mediatrix_data() #??

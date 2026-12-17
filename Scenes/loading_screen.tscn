@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://cc8kkrm16ngcm"]
+
+[ext_resource type="Texture2D" uid="uid://cr8cwpf0ourmf" path="res://Assets/Sprites/greySquare.png" id="1_fayou"]
+[ext_resource type="Script" uid="uid://d3gv0f1e6ao57" path="res://Scripts/loading_screen.gd" id="1_yisgd"]
+[ext_resource type="FontFile" uid="uid://3p7hsboevt12" path="res://Fonts/bptypewrite.italic.otf" id="2_1godw"]
+[ext_resource type="Shader" uid="uid://d4fbii6bdmx7j" path="res://Scripts/shaders/custom_aa.gdshader" id="3_yisgd"]
+[ext_resource type="Texture2D" uid="uid://bnrpo488vbsek" path="res://Assets/Sprites/frog_separation_test3.png" id="4_gegoj"]
+[ext_resource type="Texture2D" uid="uid://dwllfw48h4n8t" path="res://Assets/Sprites/stun_anim.png" id="6_gegoj"]
+
+[sub_resource type="Animation" id="Animation_m2hk5"]
+resource_name = "LoadingAnimation"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FrogPivot/FrogSprite:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 180.0, 180.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FrogPivot/FrogSprite/StunSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.53333336, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 0, 1, 2, 0, 1, 2, 0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"randomize_frogs_pos_and_rot"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FrogPivot/FrogSprite/StunSprite:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FrogPivot/FrogSprite:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4.9666667),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1opfs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FrogPivot/FrogSprite:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FrogPivot/FrogSprite/StunSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FrogPivot/FrogSprite/StunSprite:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FrogPivot/FrogSprite:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xbrhi"]
+_data = {
+&"FrogSneaks": SubResource("Animation_m2hk5"),
+&"RESET": SubResource("Animation_1opfs")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yisgd"]
+shader = ExtResource("3_yisgd")
+shader_parameter/modulate_color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dmca1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m8yxx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_23g7n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3evbw"]
+
+[sub_resource type="Animation" id="Animation_yisgd"]
+resource_name = "LoadingText"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect/RichTextLabel:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Loading", "Loading.", "Loading..", "Loading..."]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gegoj"]
+_data = {
+&"LoadingText": SubResource("Animation_yisgd")
+}
+
+[node name="LoadingScreen" type="Control" unique_id=434986634 node_paths=PackedStringArray("frog_pivot", "frog_animator", "text_animator", "frog_stun_sprite", "frog_sprite")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yisgd")
+min_pos = Vector2(150, 150)
+max_pos = Vector2(810, 390)
+outside_min_pos = Vector2(-100, -100)
+outside_max_pos = Vector2(1060, 640)
+frog_pivot = NodePath("FrogPivot")
+frog_animator = NodePath("FrogAnimationPlayer")
+text_animator = NodePath("TextAnimationPlayer")
+frog_stun_sprite = NodePath("FrogPivot/FrogSprite/StunSprite")
+frog_sprite = NodePath("FrogPivot/FrogSprite")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=334895754]
+self_modulate = Color(0, 0.47843137, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fayou")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextureRect" unique_id=1704682889]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.83252
+offset_top = -24.8125
+offset_right = 157.83252
+offset_bottom = 24.8125
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/normal_font = ExtResource("2_1godw")
+theme_override_font_sizes/normal_font_size = 48
+text = "Loading"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="FrogAnimationPlayer" type="AnimationPlayer" parent="." unique_id=657312248]
+libraries/ = SubResource("AnimationLibrary_xbrhi")
+speed_scale = 3.5
+
+[node name="FrogPivot" type="Node2D" parent="." unique_id=669326262]
+z_index = 576
+
+[node name="FrogSprite" type="Sprite2D" parent="FrogPivot" unique_id=1732113669]
+texture_filter = 2
+material = SubResource("ShaderMaterial_yisgd")
+scale = Vector2(2, 2)
+texture = ExtResource("4_gegoj")
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 112)
+
+[node name="StunSprite" type="Sprite2D" parent="FrogPivot/FrogSprite" unique_id=1837321212]
+visible = false
+texture_filter = 1
+position = Vector2(16.5, -1.5000002)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_gegoj")
+flip_h = true
+hframes = 3
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 72.06)
+
+[node name="Button" type="Button" parent="FrogPivot/FrogSprite" unique_id=572839108]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -47.5
+offset_right = -111.350006
+offset_bottom = -74.585
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dmca1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_m8yxx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_23g7n")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3evbw")
+
+[node name="TextAnimationPlayer" type="AnimationPlayer" parent="." unique_id=2002184449]
+libraries/ = SubResource("AnimationLibrary_gegoj")
+speed_scale = 2.0
+
+[connection signal="pressed" from="FrogPivot/FrogSprite/Button" to="." method="_on_frog_pressed"]

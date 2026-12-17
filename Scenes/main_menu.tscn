@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://cxw3hg6tpcbxy"]
 
 [ext_resource type="Texture2D" uid="uid://cr8cwpf0ourmf" path="res://Assets/Sprites/greySquare.png" id="1_1ehe0"]
+[ext_resource type="Script" uid="uid://b3tdmm267r4pt" path="res://Scripts/main_menu_ui.gd" id="1_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://cwf33lv4k2vne" path="res://Assets/Sprites/one frog alone.png" id="2_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://cw3cb6agskpum" path="res://Assets/Sprites/gorrito 1.png" id="3_n45e2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m8yxx"]
 
-[node name="Control" type="Control" unique_id=314845859]
+[node name="MainMenu" type="Control" unique_id=314845859]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ce3w2")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=830090087]
 self_modulate = Color(0, 0.47648424, 0, 1)
@@ -39,7 +41,7 @@ theme_override_constants/margin_bottom = 36
 [node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/MarginContainer" unique_id=1467629106]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=1624992886]
+[node name="PlayButton" type="Button" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=1624992886]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.5686275, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.7137255, 0.5686275, 0, 1)
@@ -51,7 +53,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_m8yxx")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_m8yxx")
 text = "Play"
 
-[node name="Button2" type="Button" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=1304760965]
+[node name="OptionsButton" type="Button" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=1304760965]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.5686275, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.7137255, 0.5686275, 0, 1)
@@ -63,7 +65,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_m8yxx")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_m8yxx")
 text = "Options"
 
-[node name="Button3" type="Button" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=1954462810]
+[node name="CreditsButton" type="Button" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=1954462810]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.5686275, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.7137255, 0.5686275, 0, 1)
@@ -75,7 +77,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_m8yxx")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_m8yxx")
 text = "Credits"
 
-[node name="Button4" type="Button" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=475131507]
+[node name="ExitButton" type="Button" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=475131507]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.5686275, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.7137255, 0.5686275, 0, 1)
@@ -115,3 +117,8 @@ offset_right = 360.99506
 offset_bottom = 75.26999
 rotation = -0.50258887
 texture = ExtResource("3_n45e2")
+
+[connection signal="pressed" from="TextureRect/MarginContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="TextureRect/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="TextureRect/MarginContainer/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="TextureRect/MarginContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

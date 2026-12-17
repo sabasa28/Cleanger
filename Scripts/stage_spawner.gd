@@ -39,11 +39,12 @@ func reset_windows(player_inital_pos : Vector2) -> void:
 	if Stats.current_map - 1 >= 0:
 		maps[Stats.current_map - 1].process_mode = Node.PROCESS_MODE_DISABLED
 		maps[Stats.current_map - 1].visible = false
-	#map_loading_thread.start(thread_test.bind())
-	generate_windows()
+	map_loading_thread.start(thread_test.bind())
+	#generate_windows()
 	print("se calleo deferred")
 
 func thread_test() -> void:
+	Thread.set_thread_safety_checks_enabled(false)
 	print("SOY UN THREAD!!!")
 	generate_windows()
 	thread_stop.call_deferred()
@@ -51,6 +52,8 @@ func thread_test() -> void:
 func thread_stop() -> void:
 	map_loading_thread.wait_to_finish()
 	print("YA NO SOY UN THREAD!!!")
+	maps[Stats.current_map].process_mode = Node.PROCESS_MODE_INHERIT
+	maps[Stats.current_map].visible = true
 
 func generate_windows() -> void:
 	var spawned_window : Node2D
@@ -92,7 +95,7 @@ func generate_windows() -> void:
 			spawned_window.drawing_ref.super_pixels_state.resize(super_pixels_in_window)
 			spawned_window.drawing_ref.super_pixels_interval = super_pixels_interval
 			spawned_window.drawing_ref.collision.shape.size = Stats.window_size
-			
+			spawned_window.drawing_ref.false_ready()
 			if columns == weird_window_column_1 || columns == weird_window_column_2:
 				spawned_window.change_clean_sprite(get_weird_window_sprite())
 	if spot_amount <  min_spots_required:
@@ -101,10 +104,7 @@ func generate_windows() -> void:
 			print("tus pecados llegaron a buscarte hijo de puta")
 			#ACA HACER QUE BORRE LAS MANCHAS Y RESETEE BARIABLES
 		generate_windows()
-	else:
-		new_map.process_mode = Node.PROCESS_MODE_INHERIT
-		new_map.visible = true
-		print("DONE WITH ALL ", columns_and_rows.x * columns_and_rows.y, " WINDOWS")
+	print("DONE WITH ALL ", columns_and_rows.x * columns_and_rows.y, " WINDOWS")
 
 func recalculate_window_min_super_pixels_to_clear() -> void:
 	var new_window_min_super_pixels_to_clear : int = int((window_super_pixels_per_side.x * window_super_pixels_per_side.y) * Stats.necessary_cleanlyness)

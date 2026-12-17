@@ -157,7 +157,6 @@ func end_run() -> void:
 	InGameUi.reset_combo_amount_text()
 	on_run_ended.emit()
 	on_overtime = false
-	#raise_current_map_num()
 
 func on_overtime_start() -> void:
 	on_overtime = true
@@ -185,7 +184,6 @@ func add_floor_cleaned(floor_cleaned : int) -> void:
 		player.add_sibling(spawned_bomb)
 		spawned_bomb.initialize(false, true)
 	if floor_value != 0.0:
-		InGameUi.update_floor_multiplier_label(1.0 + floors_cleaned * floor_value, floor_value)
 		on_floor_cleaned.emit(floor_cleaned, floors_cleaned)
 
 func add_window_cleaned(window_pos : Vector2) -> void:
@@ -249,8 +247,8 @@ func add_golden_spot_cleaned(golden_spot : Node2D) -> void: #remover parametro?
 
 func update_window_related_ui(last_value_added : float, pos : Vector2) -> void:
 	#InGameUi.update_windows_label(run_windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins, last_value_added)
-	InGameUi.update_windows_label(run_coins, last_value_added, pos)
-	gameplay_controller.release_floating_numbers(last_value_added, pos)
+	InGameUi.update_windows_label(run_coins)
+	gameplay_controller.release_floating_numbers(int(last_value_added), pos)
 
 func update_cleaning_power(new_cleaning_power : float) -> void:
 	cleaning_power = new_cleaning_power

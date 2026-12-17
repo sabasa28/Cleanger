@@ -5,6 +5,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d38ss"]
 shader = ExtResource("1_p42fn")
+shader_parameter/modulate_color = Vector4(1, 1, 1, 1)
 
 [node name="Drawing" type="Sprite2D" unique_id=609080944]
 texture_filter = 2

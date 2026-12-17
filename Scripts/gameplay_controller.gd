@@ -41,6 +41,7 @@ var on_overtime : bool = false
 @export var windows_rising_text_pool : RisingTextPool
 
 func _ready() -> void:
+	InGameUi.visible = true
 	atmosphere_light_light_panel.color = Color.LIGHT_GOLDENROD
 	atmosphere_dark_light_panel.color = Color.MIDNIGHT_BLUE
 	max_overtime_time = Stats.max_overtime_time

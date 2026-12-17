@@ -24,7 +24,7 @@ var aux_limits : Array[limit]
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_UNPAUSED:
-		false_ready()
+		pass#false_ready()
 
 func false_ready() -> void:
 	image_size = Stats.window_size

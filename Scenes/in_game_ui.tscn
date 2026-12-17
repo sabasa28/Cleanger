@@ -6,8 +6,6 @@
 [ext_resource type="FontFile" uid="uid://c1u302hkj1on4" path="res://Fonts/bptypewrite.strikethrough-italic.ttf" id="3_t3gp5"]
 [ext_resource type="Texture2D" uid="uid://b2kr3l7b0h6u0" path="res://Assets/Sprites/Circle64x64.png" id="4_dfbn1"]
 [ext_resource type="FontFile" uid="uid://3p7hsboevt12" path="res://Fonts/bptypewrite.italic.otf" id="4_orthm"]
-[ext_resource type="Script" uid="uid://27ksdeu3xvxk" path="res://Scripts/rising_text_pool.gd" id="5_2ovgp"]
-[ext_resource type="Script" uid="uid://0cwkukjtbrr8" path="res://Scripts/rising_fading_text.gd" id="5_orthm"]
 [ext_resource type="Texture2D" uid="uid://bnrpo488vbsek" path="res://Assets/Sprites/frog_separation_test3.png" id="10_6ra50"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dmca1"]
@@ -24,7 +22,7 @@ font_color = Color(0, 0, 0, 1)
 atlas = ExtResource("10_6ra50")
 region = Rect2(80, 28, 48, 41)
 
-[node name="InGameUI" type="CanvasLayer" unique_id=1606358968 node_paths=PackedStringArray("timer_label", "combo_amount_label", "combo_circular_timer", "objective_label1", "objective_label2", "objective_label3", "windows_label", "final_windows_label", "final_spots_label", "final_coins_label", "windows_rising_text_pool", "end_stats_panel", "end_day_button", "combo_ui", "minimap_panel", "minimap_holder", "minimap_text_panel", "minimap_windows_text", "minimap_altitude_text")]
+[node name="InGameUI" type="CanvasLayer" unique_id=1606358968 node_paths=PackedStringArray("timer_label", "combo_amount_label", "combo_circular_timer", "objective_label1", "objective_label2", "objective_label3", "windows_label", "final_windows_label", "final_spots_label", "final_coins_label", "end_stats_panel", "end_day_button", "combo_ui", "minimap_panel", "minimap_holder", "minimap_text_panel", "minimap_windows_text", "minimap_altitude_text")]
 script = ExtResource("1_ey7ub")
 timer_label = NodePath("GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned")
 combo_amount_label = NodePath("GameplayUI/Minimap/Minimap/Combo_UI(borrar)/Control/TextureProgressBar/ComboAmountLabel")
@@ -40,7 +38,6 @@ windows_label = NodePath("GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_
 final_windows_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Final_Windows_Label")
 final_spots_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Final_Spots_Label")
 final_coins_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/Final_Coins_Label")
-windows_rising_text_pool = NodePath("GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool")
 end_stats_panel = NodePath("GameplayUI/RunStatsUI")
 end_day_button = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/Button")
 end_day_button_grace_period = 1.0
@@ -192,231 +189,6 @@ scroll_active = false
 autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="RisingTextPool" type="Control" parent="GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned" unique_id=1225182789]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -23.962502
-offset_top = -56.38751
-offset_right = 16.037498
-offset_bottom = -16.387508
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("5_2ovgp")
-
-[node name="WindowsCleaned" type="RichTextLabel" parent="GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=523936947]
-visible = false
-z_index = 190
-custom_minimum_size = Vector2(19.92, 42.045)
-clip_contents = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 80.075
-offset_bottom = 22.044998
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/default_color = Color(0.40784314, 0, 0.42352942, 1)
-theme_override_fonts/normal_font = ExtResource("4_orthm")
-theme_override_fonts/italics_font = ExtResource("3_t3gp5")
-theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/italics_font_size = 20
-bbcode_enabled = true
-text = "0"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-vertical_alignment = 1
-script = ExtResource("5_orthm")
-time_rising = 3.0
-random_offset_limit = 20.0
-rising_distance = 40.0
-
-[node name="WindowsCleaned2" type="RichTextLabel" parent="GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=639474355]
-visible = false
-z_index = 190
-custom_minimum_size = Vector2(17.925, 42.045)
-clip_contents = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 80.075
-offset_bottom = 22.044998
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/default_color = Color(0.40784314, 0, 0.42352942, 1)
-theme_override_fonts/normal_font = ExtResource("4_orthm")
-theme_override_fonts/italics_font = ExtResource("3_t3gp5")
-theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/italics_font_size = 20
-bbcode_enabled = true
-text = "0"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-vertical_alignment = 1
-script = ExtResource("5_orthm")
-time_rising = 3.0
-random_offset_limit = 20.0
-rising_distance = 40.0
-
-[node name="WindowsCleaned3" type="RichTextLabel" parent="GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=1281057904]
-visible = false
-z_index = 190
-custom_minimum_size = Vector2(17.925, 42.045)
-clip_contents = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 80.075
-offset_bottom = 22.044998
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/default_color = Color(0.40784314, 0, 0.42352942, 1)
-theme_override_fonts/normal_font = ExtResource("4_orthm")
-theme_override_fonts/italics_font = ExtResource("3_t3gp5")
-theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/italics_font_size = 20
-bbcode_enabled = true
-text = "0"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-vertical_alignment = 1
-script = ExtResource("5_orthm")
-time_rising = 3.0
-random_offset_limit = 20.0
-rising_distance = 40.0
-
-[node name="WindowsCleaned4" type="RichTextLabel" parent="GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=1403149464]
-visible = false
-z_index = 190
-custom_minimum_size = Vector2(17.925, 42.045)
-clip_contents = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 80.075
-offset_bottom = 22.044998
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/default_color = Color(0.40784314, 0, 0.42352942, 1)
-theme_override_fonts/normal_font = ExtResource("4_orthm")
-theme_override_fonts/italics_font = ExtResource("3_t3gp5")
-theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/italics_font_size = 20
-bbcode_enabled = true
-text = "0"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-vertical_alignment = 1
-script = ExtResource("5_orthm")
-time_rising = 3.0
-random_offset_limit = 20.0
-rising_distance = 40.0
-
-[node name="WindowsCleaned5" type="RichTextLabel" parent="GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=879742995]
-visible = false
-z_index = 190
-custom_minimum_size = Vector2(17.925, 42.045)
-clip_contents = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 80.075
-offset_bottom = 22.044998
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/default_color = Color(0.40784314, 0, 0.42352942, 1)
-theme_override_fonts/normal_font = ExtResource("4_orthm")
-theme_override_fonts/italics_font = ExtResource("3_t3gp5")
-theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/italics_font_size = 20
-bbcode_enabled = true
-text = "0"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-vertical_alignment = 1
-script = ExtResource("5_orthm")
-time_rising = 3.0
-random_offset_limit = 20.0
-rising_distance = 40.0
-
-[node name="WindowsCleaned6" type="RichTextLabel" parent="GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned/RisingTextPool" unique_id=2064603043]
-visible = false
-z_index = 190
-custom_minimum_size = Vector2(17.925, 42.045)
-clip_contents = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 80.075
-offset_bottom = 22.044998
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/default_color = Color(0.40784314, 0, 0.42352942, 1)
-theme_override_fonts/normal_font = ExtResource("4_orthm")
-theme_override_fonts/italics_font = ExtResource("3_t3gp5")
-theme_override_font_sizes/normal_font_size = 20
-theme_override_font_sizes/italics_font_size = 20
-bbcode_enabled = true
-text = "0"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-vertical_alignment = 1
-script = ExtResource("5_orthm")
-time_rising = 3.0
-random_offset_limit = 20.0
-rising_distance = 40.0
 
 [node name="Objectives" type="MarginContainer" parent="GameplayUI" unique_id=1159370695]
 layout_mode = 2
