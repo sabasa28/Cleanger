@@ -6,4 +6,5 @@
 script = ExtResource("1_oxki2")
 text = "Clean 8 spots in a day"
 condition = 5
+upgrade_to_unlock = "Minimap, Overtime"
 metadata/_custom_type_script = "uid://h15t1q12cytw"

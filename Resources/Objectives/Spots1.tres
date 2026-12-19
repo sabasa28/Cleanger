@@ -6,4 +6,5 @@
 script = ExtResource("1_13mrb")
 text = "Clean 20 spots"
 condition = 2
+coins_to_award = 300
 metadata/_custom_type_script = "uid://h15t1q12cytw"

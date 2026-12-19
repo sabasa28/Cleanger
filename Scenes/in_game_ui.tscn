@@ -22,7 +22,7 @@ font_color = Color(0, 0, 0, 1)
 atlas = ExtResource("10_6ra50")
 region = Rect2(80, 28, 48, 41)
 
-[node name="InGameUI" type="CanvasLayer" unique_id=1606358968 node_paths=PackedStringArray("timer_label", "combo_amount_label", "combo_circular_timer", "objective_label1", "objective_label2", "windows_label", "final_windows_label", "final_spots_label", "final_coins_label", "end_stats_panel", "end_day_button", "combo_ui", "minimap_panel", "minimap_holder", "minimap_text_panel", "minimap_windows_text", "minimap_altitude_text")]
+[node name="InGameUI" type="CanvasLayer" unique_id=1606358968 node_paths=PackedStringArray("timer_label", "combo_amount_label", "combo_circular_timer", "objective_label1", "objective_label2", "windows_label", "final_windows_label", "final_spots_label", "final_coins_label", "objectives_results_panel", "objective_coins_label", "upgrades_unlocked_label", "end_stats_panel", "end_day_button", "combo_ui", "minimap_panel", "minimap_holder", "minimap_text_panel", "minimap_windows_text", "minimap_altitude_text")]
 script = ExtResource("1_ey7ub")
 timer_label = NodePath("GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned")
 combo_amount_label = NodePath("GameplayUI/Minimap/Minimap/Combo_UI(borrar)/Control/TextureProgressBar/ComboAmountLabel")
@@ -31,12 +31,15 @@ combo_timer_base_color = Color(0, 0.74509805, 0, 1)
 combo_timer_half_color = Color(0.7921569, 0.69411767, 0, 1)
 combo_timer_low_color = Color(1, 0, 0, 1)
 combo_timer_stoped_color = Color(0.446777, 0.44677705, 0.4467771, 1)
-objective_label1 = NodePath("GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect/LabelObjective")
-objective_label2 = NodePath("GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect2/LabelObjective2")
+objective_label1 = NodePath("GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect/MarginContainer/LabelObjective")
+objective_label2 = NodePath("GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect2/MarginContainer/LabelObjective2")
 windows_label = NodePath("GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned")
-final_windows_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Final_Windows_Label")
-final_spots_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Final_Spots_Label")
+final_windows_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/WindowsAndSpots/Final_Windows_Label")
+final_spots_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/WindowsAndSpots/Final_Spots_Label")
 final_coins_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/Final_Coins_Label")
+objectives_results_panel = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/ObjectiveResults")
+objective_coins_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/ObjectiveResults/Coins")
+upgrades_unlocked_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/ObjectiveResults/Upgrades")
 end_stats_panel = NodePath("GameplayUI/RunStatsUI")
 end_day_button = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/Button")
 end_day_button_grace_period = 1.0
@@ -56,15 +59,6 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-
-[node name="SideUI" type="MarginContainer" parent="GameplayUI" unique_id=101436442]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="GameplayUI/SideUI" unique_id=918763193]
-layout_mode = 2
-theme_override_constants/separation = 2
 
 [node name="CoinsAndTime" type="MarginContainer" parent="GameplayUI" unique_id=1450089143]
 layout_mode = 2
@@ -249,14 +243,34 @@ metadata/_edit_use_anchors_ = true
 custom_minimum_size = Vector2(189.745, 40)
 layout_mode = 2
 
-[node name="LabelObjective" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect" unique_id=132683095]
-custom_minimum_size = Vector2(100.605, -1)
+[node name="RichTextLabel" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect" unique_id=245435162]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "$"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect" unique_id=675840855]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 40
+
+[node name="LabelObjective" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect/MarginContainer" unique_id=132683095]
+custom_minimum_size = Vector2(151.905, 39.3)
+layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -265,7 +279,7 @@ theme_override_fonts/italics_font = ExtResource("3_t3gp5")
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/italics_font_size = 12
 bbcode_enabled = true
-text = "objective"
+text = "..."
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
@@ -277,14 +291,34 @@ custom_minimum_size = Vector2(189.745, 40)
 layout_mode = 2
 color = Color(1, 1, 0.6156863, 1)
 
-[node name="LabelObjective2" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect2" unique_id=1982886260]
-custom_minimum_size = Vector2(17.925, 22.785)
+[node name="RichTextLabel" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect2" unique_id=947693548]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "?"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect2" unique_id=1947070678]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 40
+
+[node name="LabelObjective2" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect2/MarginContainer" unique_id=1982886260]
+custom_minimum_size = Vector2(151.905, 39.3)
+layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -293,7 +327,7 @@ theme_override_fonts/italics_font = ExtResource("3_t3gp5")
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/italics_font_size = 12
 bbcode_enabled = true
-text = "objective"
+text = "..."
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
@@ -499,10 +533,10 @@ theme_override_constants/margin_bottom = 71
 [node name="VBoxContainer2" type="VBoxContainer" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer" unique_id=179357594]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2" unique_id=334415822]
+[node name="WindowsAndSpots" type="VBoxContainer" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2" unique_id=334415822]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1084992571]
+[node name="Label" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/WindowsAndSpots" unique_id=1084992571]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_orthm")
@@ -510,7 +544,7 @@ theme_override_font_sizes/font_size = 19
 text = "Another good day at work! Look at everything you acomplished:"
 autowrap_mode = 2
 
-[node name="Final_Windows_Label" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1826552388]
+[node name="Final_Windows_Label" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/WindowsAndSpots" unique_id=1826552388]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_orthm")
@@ -518,12 +552,39 @@ theme_override_font_sizes/font_size = 19
 text = "- x Windows cleaned"
 autowrap_mode = 2
 
-[node name="Final_Spots_Label" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=996329682]
+[node name="Final_Spots_Label" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/WindowsAndSpots" unique_id=996329682]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_orthm")
 theme_override_font_sizes/font_size = 19
 text = "- x Spots cleaned"
+autowrap_mode = 2
+
+[node name="ObjectiveResults" type="VBoxContainer" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2" unique_id=1122952183]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/ObjectiveResults" unique_id=1895662077]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_orthm")
+theme_override_font_sizes/font_size = 19
+text = "You also worked on your to-do list i see, here's your reward:"
+autowrap_mode = 2
+
+[node name="Coins" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/ObjectiveResults" unique_id=1016429749]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_orthm")
+theme_override_font_sizes/font_size = 19
+text = "- x pesos"
+autowrap_mode = 2
+
+[node name="Upgrades" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/ObjectiveResults" unique_id=1771864626]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_orthm")
+theme_override_font_sizes/font_size = 19
+text = "- Upgrades unlocked: upgrade x, upgrade y"
 autowrap_mode = 2
 
 [node name="Label5" type="Label" parent="GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2" unique_id=1227326399]

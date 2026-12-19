@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_esl4x")
 text = "Clean the first floor"
+coins_to_award = 100
 metadata/_custom_type_script = "uid://h15t1q12cytw"

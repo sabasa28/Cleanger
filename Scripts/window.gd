@@ -33,8 +33,8 @@ func update_min_super_pixels_to_clear(new_min_super_pixels_to_clear : int) -> vo
 
 func _process(delta: float) -> void:
 	if playing_clean_anim:
+		clean_anim_timer += delta
 		if clean_anim_timer < clean_anim_time:
-			clean_anim_timer += delta
 			var anim_frame_time = clean_anim_time / 8.0 # i like my numbers like i like my mikes
 			clean_anim_sprite.frame = int(clean_anim_timer / anim_frame_time)
 		else:

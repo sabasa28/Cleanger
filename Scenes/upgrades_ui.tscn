@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="3_im2lx"]
 [ext_resource type="Texture2D" uid="uid://cr8cwpf0ourmf" path="res://Assets/Sprites/greySquare.png" id="4_8o8co"]
 [ext_resource type="FontFile" uid="uid://3p7hsboevt12" path="res://Fonts/bptypewrite.italic.otf" id="4_n72eg"]
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="4_pxa0e"]
 [ext_resource type="Script" uid="uid://bqe4ra5vv8fw6" path="res://Scripts/upgrade_menu_ui.gd" id="4_tyk1r"]
 [ext_resource type="FontFile" uid="uid://c1u302hkj1on4" path="res://Fonts/bptypewrite.strikethrough-italic.ttf" id="5_8o8co"]
+[ext_resource type="Resource" uid="uid://c4sdsm0ngyn66" path="res://Resources/Objectives/WindowsToday1.tres" id="5_77ywq"]
 [ext_resource type="Texture2D" uid="uid://syfb4wvhx6f1" path="res://Assets/Sprites/room_assets.png" id="5_ws6wd"]
 [ext_resource type="Script" uid="uid://dlj805srkerp8" path="res://Scenes/upgrade_button.gd" id="6_q746k"]
 [ext_resource type="Texture2D" uid="uid://ck7okvrjtpu53" path="res://Assets/Sprites/Circle16x16.png" id="7_8sexr"]
@@ -17,7 +19,6 @@
 [sub_resource type="Resource" id="Resource_ws6wd"]
 script = ExtResource("2_mnydp")
 name = "Más ancho"
-initial_description = null
 description = "Aumenta el ancho del limpiador"
 disabled = null
 description_modifier = null
@@ -36,7 +37,6 @@ metadata/_custom_type_script = "uid://b13bbk8g4cak"
 [sub_resource type="Resource" id="Resource_mnydp"]
 script = ExtResource("2_mnydp")
 name = "Más monedas"
-initial_description = null
 description = "Gana & monedas extra por limpiar una ventana"
 disabled = null
 description_modifier = null
@@ -334,8 +334,7 @@ upgrade_main_amount = 1.0
 upgrade_extra_amount = null
 stat_to_modify = 9
 button = NodePath("MarginContainer/Control/ExplosionDeAgua")
-dependencies = null
-objective_dependencies = null
+objective_dependencies = Array[ExtResource("4_pxa0e")]([ExtResource("5_77ywq")])
 metadata/_custom_type_script = "uid://b13bbk8g4cak"
 
 [sub_resource type="Resource" id="Resource_k4gvb"]

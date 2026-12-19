@@ -14,6 +14,9 @@ extends CanvasLayer
 @export var final_windows_label : Label
 @export var final_spots_label : Label
 @export var final_coins_label : Label
+@export var objectives_results_panel : Control
+@export var objective_coins_label : Label
+@export var upgrades_unlocked_label : Label
 @export var end_stats_panel : Control
 @export var end_day_button : Button
 @export var end_day_button_grace_period : float
@@ -91,13 +94,43 @@ func format_time(time_left_num : int) -> String:
 		secs = "0" + str(secs)
 	return str(mins, ":", secs)
 
-func update_minor_objective_text(objective_text : String) -> void:
-	objective_label1.text = objective_text
+func update_objectives_text(minor_objective_text : String, mayor_objective_text : String) -> void:
+	fade_out_text_change_obj_fade_in(minor_objective_text, mayor_objective_text)
 
-func update_mayor_objective_text(objective_text : String) -> void:
-	objective_label2.text = objective_text
+func fade_out_text_change_obj_fade_in(minor_objective_text : String, mayor_objective_text : String) -> void:
+	var initial_color_1 : Color = objective_label1.get("theme_override_colors/default_color")
+	var initial_color_2 : Color = objective_label2.get("theme_override_colors/default_color")
+	var fade_time : float = 1.0 #total time is this doubled because of fade in and out
+	var timer : float = 0.0
+	
+	while timer < fade_time:
+		timer += get_process_delta_time()
+		objective_label1.set("theme_override_colors/default_color", lerp(initial_color_1,Color.TRANSPARENT, timer / fade_time))
+		objective_label2.set("theme_override_colors/default_color", lerp(initial_color_2,Color.TRANSPARENT, timer / fade_time))
+		await get_tree().process_frame
+	
+	objective_label1.set("theme_override_colors/default_color", Color.TRANSPARENT)
+	objective_label2.set("theme_override_colors/default_color", Color.TRANSPARENT)
+	objective_label1.text = minor_objective_text
+	objective_label2.text = mayor_objective_text
+	timer = 0.0
+	
+	while timer < fade_time:
+		timer += get_process_delta_time()
+		objective_label1.set("theme_override_colors/default_color", lerp(Color.TRANSPARENT, initial_color_1, timer / fade_time))
+		objective_label2.set("theme_override_colors/default_color", lerp(Color.TRANSPARENT, initial_color_2, timer / fade_time))
+		await get_tree().process_frame
+	
+	objective_label1.set("theme_override_colors/default_color", initial_color_1)
+	objective_label2.set("theme_override_colors/default_color", initial_color_2)
 
-func cross_out_minor_objective(obj_num : int) -> void:
+func cross_out_minor_objective() -> void:
+	cross_out_objective(0)
+
+func cross_out_mayor_objective() -> void:
+	cross_out_objective(1)
+
+func cross_out_objective(obj_num : int) -> void:
 	match obj_num:
 		0:
 			objective_label1.text = "[i]" + objective_label1.text + "[/i]"#o se puede usar [s][/s]
@@ -110,6 +143,23 @@ func update_windows_label(new_windows_amount : int) -> void:
 func update_run_coins_label(run_coins : int) -> void:
 	final_coins_label.text = str(run_coins, " argentinian pesos!")
 
+func update_objective_run_coins_label(run_objective_coins : int) -> void:
+	if run_objective_coins > 0:
+		objective_coins_label.text = str("- ", run_objective_coins ," pesos")
+		objective_coins_label.visible = true
+	else:
+		objective_coins_label.visible = false
+
+func update_upgrades_unlocked_label(run_upgrades_unlocked : String) -> void:
+	if run_upgrades_unlocked != "":
+		upgrades_unlocked_label.text = str("- Upgrades unlocked: ", run_upgrades_unlocked)
+		upgrades_unlocked_label.visible = true
+	else:
+		upgrades_unlocked_label.visible = false
+
+func update_objective_results_visibility() -> void:
+	objectives_results_panel.visible = objective_coins_label.visible || upgrades_unlocked_label.visible
+
 func update_run_windows_floors_and_combo(windows : int, spots : int) -> void:
 	final_windows_label.text = str("- ", windows, " windows cleaned.")
 	final_spots_label.text = str("- ", spots, " spots cleaned.")
@@ -121,6 +171,7 @@ func reset_ui() -> void:
 
 func show_run_stats() -> void:
 	end_day_button.disabled = true
+	update_objective_results_visibility()
 	end_stats_panel.visible = true
 
 func _on_end_day_button_pressed() -> void:

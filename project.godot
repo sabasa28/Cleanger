@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CleangerProj"
-run/main_scene="uid://bde6dgx3iqq1m"
+run/main_scene="uid://1vlym8swnmy0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

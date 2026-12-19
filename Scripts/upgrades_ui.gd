@@ -34,7 +34,7 @@ func prepare_and_set_visible() -> void:
 		all_upgrades[i].update_available()
 	visible = true
 
-func update_coins_text(coins_total, coins_just_earned) -> void:
+func update_coins_text(coins_total, _run_coins, _coins_just_earned) -> void:
 	coins_text.text = str(coins_total)
 
 func _display_description(description_displayer : NodePath) -> void:

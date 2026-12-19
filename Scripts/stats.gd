@@ -1,11 +1,11 @@
 extends Node
 
-signal on_coins_changed(coins_total, coins_just_earned)
+signal on_coins_changed(coins_total, coins_this_run, coins_just_earned)
 signal on_height_changed(current_height, last_height)
 signal on_floor_cleaned(floor_cleaned, total_floors_cleaned)
 signal on_window_cleaned(current_run_windows_cleaned)
 signal on_total_windows_updated(current_total_windows_cleaned)
-signal on_spot_cleaned
+signal on_spot_cleaned(spots_cleaned_run)
 signal on_run_started
 signal on_run_ended
 signal on_rotation_speed_changed(current_rot_speed)
@@ -20,12 +20,14 @@ var gameplay_controller : GameplayController
 
 var total_coins : int = 1000000000000000
 var run_coins : int = 0
+var run_coins_for_objectives : int = 0
+var run_upgrades_unlocked : String = ""
 var floors_cleaned : int
 var current_floor : int
 var run_windows_cleaned : int
 var total_windows_cleaned : int
 var total_runs : int
-var spots_cleaned : int
+var run_spots_cleaned : int
 var golden_spots_cleaned : int
 var window_value : float = 10.0
 var floor_value : float = 0.0
@@ -143,11 +145,18 @@ func start_run() -> void:
 func end_run() -> void:
 	add_run_coins_to_total()
 	total_runs += 1
-	InGameUi.update_run_windows_floors_and_combo(run_windows_cleaned, spots_cleaned)
+	InGameUi.update_run_windows_floors_and_combo(run_windows_cleaned, run_spots_cleaned)
 	run_coins = 0
+	InGameUi.update_objective_run_coins_label(run_coins_for_objectives)
+	if run_coins_for_objectives > 0:
+		total_coins += run_coins_for_objectives
+		on_coins_changed.emit(total_coins, run_coins, 0)
+	run_coins_for_objectives = 0
+	InGameUi.update_upgrades_unlocked_label(run_upgrades_unlocked)
+	run_upgrades_unlocked = ""
 	floors_cleaned = 0
 	run_windows_cleaned = 0
-	spots_cleaned = 0
+	run_spots_cleaned = 0
 	golden_spots_cleaned = 0
 	total_combo_coins = 0
 	current_combo_coins = 0
@@ -161,37 +170,49 @@ func end_run() -> void:
 func on_overtime_start() -> void:
 	on_overtime = true
 
+func add_coins_to_run_coins(coins_to_add : int) -> void:
+	run_coins += coins_to_add
+	on_coins_changed.emit(total_coins, run_coins, coins_to_add)
+
+func add_objective_coins_to_total(objective_coins : int) -> void:
+	run_coins_for_objectives += objective_coins
+
+func add_run_upgrade_unlocked_name(new_upgrades_unlocked_name) -> void:
+	if run_upgrades_unlocked == "":
+		run_upgrades_unlocked += new_upgrades_unlocked_name
+	else:
+		run_upgrades_unlocked += str(", ", new_upgrades_unlocked_name)
+
 func add_run_coins_to_total() -> void:
 	#var coins_earned : int = int((run_windows_cleaned * window_value + spots_cleaned * spot_value + golden_spots_cleaned * golden_spot_value + total_combo_coins) * (1.0 + floors_cleaned * floor_value)) #aca se multiplicaria con el multiplicador
 	total_coins += run_coins
 	InGameUi.update_run_coins_label(run_coins)
-	on_coins_changed.emit(total_coins, run_coins)
+	on_coins_changed.emit(total_coins, run_coins, 0)
 
 func try_remove_coins_from_total(coins_to_remove : int) -> bool:
 	if coins_to_remove < total_coins:
 		total_coins -= coins_to_remove
-		on_coins_changed.emit(total_coins, 0)
+		on_coins_changed.emit(total_coins, 0, 0)
 		return true
 	else:
 		return false
 
 func add_floor_cleaned(floor_cleaned : int) -> void:
-	floors_cleaned += 1
-	if super_water_bomb_enabled:
-		var spawned_bomb = Stats.water_bomb_prefab.instantiate()
-		var player : Node = gameplay_controller.player
-		spawned_bomb.global_position = player.global_position
-		player.add_sibling(spawned_bomb)
-		spawned_bomb.initialize(false, true)
-	if floor_value != 0.0:
-		on_floor_cleaned.emit(floor_cleaned, floors_cleaned)
+	floors_cleaned += 1 #necessary??
+	#if super_water_bomb_enabled:
+		#var spawned_bomb = Stats.water_bomb_prefab.instantiate()
+		#var player : Node = gameplay_controller.player
+		#spawned_bomb.global_position = player.global_position
+		#player.add_sibling(spawned_bomb)
+		#spawned_bomb.initialize(false, true)
+	on_floor_cleaned.emit(floor_cleaned, floors_cleaned)
 
 func add_window_cleaned(window_pos : Vector2) -> void:
 	run_windows_cleaned += 1
 	total_windows_cleaned += 1
 	on_total_windows_updated.emit(total_windows_cleaned)
 	var coins_gained : int = window_value if !on_overtime else window_value * (1.0 + overtime_extra_coin_percentage / 100.0)
-	run_coins += coins_gained
+	add_coins_to_run_coins(coins_gained)
 	if water_bomb_frenesi_enabled:
 		current_windows_before_water_bomb_frenesi -= 1
 		if current_windows_before_water_bomb_frenesi == 0:
@@ -227,7 +248,7 @@ func on_combo_finished() -> void:
 			max_run_combo = current_combo_num
 		current_combo_num = 0
 		InGameUi.reset_combo_amount_text()
-		run_coins += current_combo_coins
+		add_coins_to_run_coins(current_combo_coins)
 		#update_window_related_ui(current_combo_coins)
 		current_combo_coins = 0
 
@@ -235,13 +256,13 @@ func check_height(player_height : float, last_player_height : float) -> void:
 	on_height_changed.emit(player_height, last_player_height)
 
 func add_dirty_spot_cleaned(spot : Node2D) -> void: #remover parametro?
-	spots_cleaned += 1
-	on_spot_cleaned.emit(spots_cleaned)
+	run_spots_cleaned += 1
+	on_spot_cleaned.emit(run_spots_cleaned)
 
 func add_golden_spot_cleaned(golden_spot : Node2D) -> void: #remover parametro?
 	golden_spots_cleaned += 1
 	var coins_gained : int = golden_spot_value if !on_overtime else golden_spot_value * (1.0 + overtime_extra_coin_percentage / 100.0)
-	run_coins += coins_gained
+	add_coins_to_run_coins(coins_gained)
 	update_window_related_ui(coins_gained, golden_spot.global_position)
 	#on_golden_spot_cleaned.emit(golden_spots_cleaned)
 

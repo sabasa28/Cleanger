@@ -6,4 +6,5 @@
 script = ExtResource("1_hcebo")
 text = "Earn 500 coins in a day"
 condition = 3
+upgrade_to_unlock = "Water bombs"
 metadata/_custom_type_script = "uid://h15t1q12cytw"
