@@ -32,8 +32,9 @@ var current_level : int = 0
 @export var stat_to_modify : modifiable_stat
 @export var button : NodePath
 
-@export_category("Dependencies")
+@export_group("Dependencies")
 @export var dependencies : Array[upgrade_dependency]
+@export var objective_dependencies : Array[objective]
 #export var dependency_achievement : achievement
 
 var button_node : upgrade_button
@@ -96,6 +97,9 @@ func update_available() -> void:
 	var turn_available : bool = true
 	for i in dependencies:
 		if i.dependency_upgrade.current_level < i.lvl_of_dependency:
+			turn_available = false
+	for i in objective_dependencies:
+		if !i.completed:
 			turn_available = false
 	
 	if turn_available && !disabled:

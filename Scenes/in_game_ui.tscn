@@ -22,7 +22,7 @@ font_color = Color(0, 0, 0, 1)
 atlas = ExtResource("10_6ra50")
 region = Rect2(80, 28, 48, 41)
 
-[node name="InGameUI" type="CanvasLayer" unique_id=1606358968 node_paths=PackedStringArray("timer_label", "combo_amount_label", "combo_circular_timer", "objective_label1", "objective_label2", "objective_label3", "windows_label", "final_windows_label", "final_spots_label", "final_coins_label", "end_stats_panel", "end_day_button", "combo_ui", "minimap_panel", "minimap_holder", "minimap_text_panel", "minimap_windows_text", "minimap_altitude_text")]
+[node name="InGameUI" type="CanvasLayer" unique_id=1606358968 node_paths=PackedStringArray("timer_label", "combo_amount_label", "combo_circular_timer", "objective_label1", "objective_label2", "windows_label", "final_windows_label", "final_spots_label", "final_coins_label", "end_stats_panel", "end_day_button", "combo_ui", "minimap_panel", "minimap_holder", "minimap_text_panel", "minimap_windows_text", "minimap_altitude_text")]
 script = ExtResource("1_ey7ub")
 timer_label = NodePath("GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned")
 combo_amount_label = NodePath("GameplayUI/Minimap/Minimap/Combo_UI(borrar)/Control/TextureProgressBar/ComboAmountLabel")
@@ -31,9 +31,8 @@ combo_timer_base_color = Color(0, 0.74509805, 0, 1)
 combo_timer_half_color = Color(0.7921569, 0.69411767, 0, 1)
 combo_timer_low_color = Color(1, 0, 0, 1)
 combo_timer_stoped_color = Color(0.446777, 0.44677705, 0.4467771, 1)
-objective_label1 = NodePath("GameplayUI/Objectives/Objectives/VBoxContainer/LabelObjective")
-objective_label2 = NodePath("GameplayUI/Objectives/Objectives/VBoxContainer/LabelObjective2")
-objective_label3 = NodePath("GameplayUI/Objectives/Objectives/VBoxContainer/LabelObjective3")
+objective_label1 = NodePath("GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect/LabelObjective")
+objective_label2 = NodePath("GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect2/LabelObjective2")
 windows_label = NodePath("GameplayUI/CoinsAndTime/CoinsAndTime/Control2/Windows_UI/WindowsCleaned")
 final_windows_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Final_Windows_Label")
 final_spots_label = NodePath("GameplayUI/RunStatsUI/MarginContainer/NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Final_Spots_Label")
@@ -195,11 +194,11 @@ layout_mode = 2
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 760
-theme_override_constants/margin_bottom = 385
+theme_override_constants/margin_bottom = 412
 
 [node name="Objectives" type="NinePatchRect" parent="GameplayUI/Objectives" unique_id=1202373938]
-self_modulate = Color(0.427493, 0.42749307, 0.42749307, 1)
-custom_minimum_size = Vector2(195, 150)
+self_modulate = Color(0.8175213, 0.8175213, 0.81752115, 1)
+custom_minimum_size = Vector2(195, 95.405)
 layout_mode = 2
 texture = ExtResource("2_dfbn1")
 region_rect = Rect2(0, 0, 32, 32)
@@ -223,45 +222,41 @@ theme_override_constants/margin_top = 10
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Objective"
+text = "Objectives"
 label_settings = SubResource("LabelSettings_dmca1")
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GameplayUI/Objectives/Objectives" unique_id=1574017930]
-custom_minimum_size = Vector2(237.665, 0)
-custom_maximum_size = Vector2(163.97, 202.93)
+[node name="MarginContainer2" type="MarginContainer" parent="GameplayUI/Objectives/Objectives" unique_id=1683580566]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.023255875
-anchor_top = 0.21333334
-anchor_right = 0.9739159
-anchor_bottom = 1.0250533
-offset_right = 0.45648193
-offset_bottom = -6.595001
-theme_override_constants/separation = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameplayUI/Objectives/Objectives/MarginContainer2" unique_id=1574017930]
+custom_minimum_size = Vector2(174.525, 0)
+layout_mode = 2
+theme_override_constants/separation = 5
 alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="LabelObjective" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/VBoxContainer" unique_id=132683095]
-custom_minimum_size = Vector2(17.925, 22.785)
+[node name="ColorRect" type="ColorRect" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer" unique_id=407259088]
+custom_minimum_size = Vector2(189.745, 40)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = ExtResource("4_orthm")
-theme_override_fonts/italics_font = ExtResource("3_t3gp5")
-theme_override_font_sizes/normal_font_size = 12
-theme_override_font_sizes/italics_font_size = 12
-bbcode_enabled = true
-text = "objective"
-fit_content = true
-scroll_active = false
-autowrap_mode = 2
-horizontal_alignment = 1
 
-[node name="LabelObjective2" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/VBoxContainer" unique_id=1982886260]
-custom_minimum_size = Vector2(17.925, 22.785)
-layout_mode = 2
+[node name="LabelObjective" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect" unique_id=132683095]
+custom_minimum_size = Vector2(100.605, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -275,10 +270,21 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 2
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="LabelObjective3" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/VBoxContainer" unique_id=2045548230]
-custom_minimum_size = Vector2(17.925, 22.785)
+[node name="ColorRect2" type="ColorRect" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer" unique_id=1107265679]
+custom_minimum_size = Vector2(189.745, 40)
 layout_mode = 2
+color = Color(1, 1, 0.6156863, 1)
+
+[node name="LabelObjective2" type="RichTextLabel" parent="GameplayUI/Objectives/Objectives/MarginContainer2/VBoxContainer/ColorRect2" unique_id=1982886260]
+custom_minimum_size = Vector2(17.925, 22.785)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -292,6 +298,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 2
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Minimap" type="MarginContainer" parent="GameplayUI" unique_id=1157958951]
 layout_mode = 2

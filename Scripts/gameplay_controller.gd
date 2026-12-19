@@ -9,7 +9,6 @@ var initial_combo_time : float = 0.0
 var running_combo_timer : bool = false
 var combo_timer_speed : float = 1.0
 var on_cleaning_phase : bool = false
-var current_objective
 @export var stage_spawner : Stage_spawner
 @export var run_time : float
 var overtime_time : float
@@ -45,6 +44,18 @@ func _ready() -> void:
 	atmosphere_light_light_panel.color = Color.LIGHT_GOLDENROD
 	atmosphere_dark_light_panel.color = Color.MIDNIGHT_BLUE
 	max_overtime_time = Stats.max_overtime_time
+	set_building_limits()
+	stage_spawner.reset_windows(player.initial_pos)
+	InGameUi.on_day_end.connect(end_day)
+	Stats.gameplay_controller = self
+	Stats.set_initial_values()
+	combo_timer_speed = Stats.combo_time_lowering_speed
+	upgrades_ui.on_upgrades_finished.connect(start_cleaning_phase)
+	start_cleaning_phase()
+	max_time_between_pelican_spawn = Stats.max_time_pelican_spawn
+	time_until_next_pelican_spawn = randf_range(min_time_between_pelican_spawn, max_time_between_pelican_spawn)
+
+func set_building_limits() -> void:
 	var map_limits = Stats.get_map_h_limits()
 	left_limit = map_limits.x
 	right_limit = map_limits.y
@@ -55,15 +66,6 @@ func _ready() -> void:
 	collision_limit_Roof.global_position.y = map_height - collision_limits_offset
 	building_visual.size = Vector2(map_length + building_offset_to_windows * 2.0, -map_height + building_offset_to_windows)
 	building_visual.global_position = Vector2(-building_visual.size.x / 2.0, -building_visual.size.y)
-	stage_spawner.reset_windows(player.initial_pos)
-	InGameUi.on_day_end.connect(end_day)
-	Stats.gameplay_controller = self
-	Stats.set_initial_values()
-	combo_timer_speed = Stats.combo_time_lowering_speed
-	upgrades_ui.on_upgrades_finished.connect(start_cleaning_phase)
-	start_cleaning_phase()
-	max_time_between_pelican_spawn = Stats.max_time_pelican_spawn
-	time_until_next_pelican_spawn = randf_range(min_time_between_pelican_spawn, max_time_between_pelican_spawn)
 
 func start_cleaning_phase() -> void:
 	water_pelican_chance = Stats.water_pelican_chance

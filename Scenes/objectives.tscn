@@ -1,82 +1,32 @@
 [gd_scene format=3 uid="uid://ceapmndublf88"]
 
 [ext_resource type="Script" uid="uid://b1na4udcebee5" path="res://Scripts/objectives.gd" id="1_2s8qj"]
-[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="2_whe8l"]
+[ext_resource type="Script" uid="uid://k5cibvrt1meu" path="res://Assets/Sprites/objective_set.gd" id="2_whe8l"]
+[ext_resource type="Resource" uid="uid://c4sdsm0ngyn66" path="res://Resources/Objectives/WindowsToday1.tres" id="3_mh8vo"]
+[ext_resource type="Resource" uid="uid://dx7uf2p7fw7hs" path="res://Resources/Objectives/Floors1.tres" id="4_ulmjy"]
+[ext_resource type="Resource" uid="uid://pyk0d46p0s3r" path="res://Resources/Objectives/CoinsToday1.tres" id="5_3q2xl"]
+[ext_resource type="Resource" uid="uid://ukl6f8e1gp5u" path="res://Resources/Objectives/Spots1.tres" id="6_v48pj"]
+[ext_resource type="Resource" uid="uid://bhu3f5gwe18tm" path="res://Resources/Objectives/SpotsToday1.tres" id="7_aevrf"]
+[ext_resource type="Resource" uid="uid://c4hnafranpgkt" path="res://Resources/Objectives/Coins1.tres" id="8_t06hc"]
 
-[sub_resource type="Resource" id="Resource_2s8qj"]
+[sub_resource type="Resource" id="Resource_b6taf"]
 script = ExtResource("2_whe8l")
-text = "Clean 15 windows"
-metadata/_custom_type_script = "uid://h15t1q12cytw"
+minor_objective = ExtResource("4_ulmjy")
+mayor_objective = ExtResource("3_mh8vo")
+metadata/_custom_type_script = "uid://k5cibvrt1meu"
 
-[sub_resource type="Resource" id="Resource_whe8l"]
+[sub_resource type="Resource" id="Resource_wx844"]
 script = ExtResource("2_whe8l")
-text = "Clean 15 dirty spots"
-condition = 1
-metadata/_custom_type_script = "uid://h15t1q12cytw"
+minor_objective = ExtResource("6_v48pj")
+mayor_objective = ExtResource("5_3q2xl")
+metadata/_custom_type_script = "uid://k5cibvrt1meu"
 
-[sub_resource type="Resource" id="Resource_1lemk"]
+[sub_resource type="Resource" id="Resource_l6g7q"]
 script = ExtResource("2_whe8l")
-text = "Clean 10 windows in one day"
-condition = 2
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_7fe5c"]
-script = ExtResource("2_whe8l")
-text = "Clean the first 3 floors"
-condition = 3
-is_mayor = true
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_7nu0l"]
-script = ExtResource("2_whe8l")
-text = "Collect 100 coins"
-condition = 4
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_o6n2p"]
-script = ExtResource("2_whe8l")
-text = "Clean 40 windows"
-condition = 5
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_3o6yc"]
-script = ExtResource("2_whe8l")
-text = "Climb 100 meters"
-condition = 6
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_rbh1s"]
-script = ExtResource("2_whe8l")
-text = "Collect 200 coins in one day"
-condition = 7
-is_mayor = true
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_883fa"]
-script = ExtResource("2_whe8l")
-text = "Clean 80 windows"
-condition = 8
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_ie2xj"]
-script = ExtResource("2_whe8l")
-text = "Reach floor 50"
-condition = 9
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_k6euy"]
-script = ExtResource("2_whe8l")
-text = "Clean 50 dirty spots"
-condition = 10
-metadata/_custom_type_script = "uid://h15t1q12cytw"
-
-[sub_resource type="Resource" id="Resource_f6eqc"]
-script = ExtResource("2_whe8l")
-text = "END OF OBJECTIVES"
-condition = 21
-is_mayor = true
-metadata/_custom_type_script = "uid://h15t1q12cytw"
+minor_objective = ExtResource("8_t06hc")
+mayor_objective = ExtResource("7_aevrf")
+metadata/_custom_type_script = "uid://k5cibvrt1meu"
 
 [node name="Objectives" type="Node" unique_id=687341925]
 script = ExtResource("1_2s8qj")
-objectives = Array[ExtResource("2_whe8l")]([SubResource("Resource_2s8qj"), SubResource("Resource_whe8l"), SubResource("Resource_1lemk"), SubResource("Resource_7fe5c"), SubResource("Resource_7nu0l"), SubResource("Resource_o6n2p"), SubResource("Resource_3o6yc"), SubResource("Resource_rbh1s"), SubResource("Resource_883fa"), SubResource("Resource_ie2xj"), SubResource("Resource_k6euy"), SubResource("Resource_f6eqc")])
+objectives = Array[ExtResource("2_whe8l")]([SubResource("Resource_b6taf"), SubResource("Resource_wx844"), SubResource("Resource_l6g7q")])

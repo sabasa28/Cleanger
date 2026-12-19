@@ -10,9 +10,11 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gqsxi"]
 shader = ExtResource("4_o6n2p")
+shader_parameter/modulate_color = Vector4(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b6mhp"]
 shader = ExtResource("3_v5mwd")
+shader_parameter/modulate_color = Vector4(1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_okk06"]
 

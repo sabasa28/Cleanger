@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="objective" format=3 uid="uid://ukl6f8e1gp5u"]
+
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="1_13mrb"]
+
+[resource]
+script = ExtResource("1_13mrb")
+text = "Clean 20 spots"
+condition = 2
+metadata/_custom_type_script = "uid://h15t1q12cytw"

@@ -1,11 +1,18 @@
 class_name objective_manager
 extends Node
 
-@export var objectives : Array[objective]
-enum possible_objectives {
-	clean_windows_1,
-	clean_spots_1,
+@export var objectives : Array[ObjectiveSet]
+
+enum possible_objectives 
+{
+	clean_floors_1,
 	clean_windows_today_1,
+	clean_spots_1,
+	coins_today_1,
+	coins_1,
+	spots_today_1,
+	clean_floors_2,
+	clean_windows_1,
 	M_clean_first_3_floors_today,
 	coins_mission_1,
 	clean_windows_2,
@@ -27,9 +34,8 @@ enum possible_objectives {
 	kill_yourself
 }
 
-var current_obj = 0
+var current_obj_set = 0
 var player_stats_ref : Stats
-var minor_objs_completed = 0
 
 var window_spawn_y : float
 var window_height : float
@@ -44,73 +50,42 @@ func _ready() -> void:
 	first_3_floors_clean_state.resize(3)
 	Stats.on_run_ended.connect(reset_run_vars)
 	for i in objectives:
-		match i.condition:
-			possible_objectives.clean_windows_1:
-				i.function = Callable(check_clean_windows_1)
-				pass
-			possible_objectives.clean_spots_1:
-				i.function = Callable(check_clean_spots_1)
-				pass
-			possible_objectives.clean_windows_today_1:
-				i.function = Callable(check_clean_windows_today_1)
-				pass
-			possible_objectives.M_clean_first_3_floors_today:
-				i.function = Callable(check_clean_first_3_floors_today)
-				pass
-			possible_objectives.coins_mission_1:
-				i.function = Callable(check_coins_since_mission_1)
-				pass
-			possible_objectives.clean_windows_2:
-				i.function = Callable(check_clean_windows_2)
-				pass
-			possible_objectives.climb_meters_1:
-				i.function = Callable(check_meters_climbed_1)
-				pass
-			possible_objectives.M_earn_coins_today_1:
-				i.function = Callable(check_coins_earned_1)
-				pass
-			possible_objectives.clean_windows_3:
-				i.function = Callable(check_clean_windows_3)
-				pass
-			possible_objectives.reach_floor_1:
-				i.function = Callable(check_player_reach_floor)
-				pass
-			possible_objectives.clean_spots_2:
-				i.function = Callable(check_clean_spots_2)
-				pass
-			possible_objectives.M_clean_floors_in_zones_1_2_and_3:
-				pass
-			possible_objectives.clean_golden_spots_1:
-				i.function = Callable(check_clean_golden_spots_1)
-				pass
-			possible_objectives.clean_windows_4:
-				i.function = Callable(check_clean_windows_4)
-				pass
-			possible_objectives.coins_mission_12:
-				pass
-			possible_objectives.M_clean_floors_today_1:
-				pass
-			possible_objectives.clean_windows_with_bombs_1:
-				pass
-			possible_objectives.travel_meters_1:
-				pass
-			possible_objectives.clean_spots_and_golden_spots_1:
-				pass
-			possible_objectives.M_clean_floor_on_zone_5_only:
-				pass
-			possible_objectives.reach_peak:
-				pass
-			possible_objectives.kill_yourself:
-				pass
+		set_obj_function(i.minor_objective)
+		set_obj_function(i.mayor_objective)
+
+func set_obj_function(obj : objective) -> void:
+	match obj.condition:
+		possible_objectives.clean_floors_1:
+			obj.function = Callable(check_clean_first_3_floors_today)
+			pass
+		possible_objectives.clean_windows_today_1:
+			pass
+		possible_objectives.clean_spots_1:
+			pass
+		possible_objectives.coins_today_1:
+			pass
+		possible_objectives.coins_1:
+			pass
+		possible_objectives.spots_today_1:
+			pass
+		possible_objectives.clean_floors_2:
+			pass
 
 
 func on_objective_completed(condition_met : Callable) -> void:
-
 	var obj : objective
+	var obj_set : ObjectiveSet
 	for i in objectives:
-		if i.function == condition_met:
-			obj = i
-			
+		if i.minor_objective.function == condition_met:
+			obj = i.minor_objective
+			obj_set = i
+			break
+		if i.mayor_objective.function == condition_met:
+			obj = i.mayor_objective
+			obj_set = i
+			break
+
+	obj.completed = true
 	match obj.condition:
 		possible_objectives.clean_windows_1:
 			Stats.on_window_cleaned.disconnect(obj.function)
@@ -170,89 +145,36 @@ func on_objective_completed(condition_met : Callable) -> void:
 		possible_objectives.kill_yourself:
 			pass
 	
-	if !objectives[current_obj].is_mayor:
-		var minor_obj_num : int = 0
-		for i in objectives.size():
-			if objectives[i] == obj:
-				minor_obj_num = i - current_obj
-				break
-		InGameUi.cross_out_minor_objective(minor_obj_num)
-		minor_objs_completed += 1
-		if minor_objs_completed < 3:
-			return
-	if objectives[current_obj].is_mayor:
-		current_obj += 1
-	else:
-		current_obj += 3
+	#InGameUi.cross_out_minor_objective(minor_obj_num)
+	
+	if obj_set.minor_objective.completed && obj_set.mayor_objective.completed:
+		current_obj_set += 1
 	initiate_objective() 
 
 func initiate_objective() -> void:
-	minor_objs_completed = 0
-	if objectives[current_obj].is_mayor:
-		InGameUi.update_mayor_objective_text(objectives[current_obj].text)
-	else:
-		InGameUi.update_minor_objective_text(objectives[current_obj].text, objectives[current_obj+1].text, objectives[current_obj+2].text)
-	
-	var max_i : int = current_obj + 1 if objectives[current_obj].is_mayor else current_obj + 3
-	for i in range(current_obj, max_i):
-		match objectives[i].condition:
-			possible_objectives.clean_windows_1:
-				Stats.on_window_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.clean_spots_1:
-				Stats.on_spot_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.clean_windows_today_1:
-				Stats.on_window_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.M_clean_first_3_floors_today:
-				Stats.on_floor_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.coins_mission_1:
-				Stats.on_coins_changed.connect(objectives[i].function)
-				pass
-			possible_objectives.clean_windows_2:
-				Stats.on_window_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.climb_meters_1:
-				Stats.on_height_changed.connect(objectives[i].function)
-				pass
-			possible_objectives.M_earn_coins_today_1:
-				Stats.on_coins_changed.connect(objectives[i].function)
-				pass
-			possible_objectives.clean_windows_3:
-				Stats.on_window_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.reach_floor_1:
-				Stats.on_height_changed.connect(objectives[i].function)
-				pass
-			possible_objectives.clean_spots_2:
-				Stats.on_spot_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.M_clean_floors_in_zones_1_2_and_3:
-				pass
-			possible_objectives.clean_golden_spots_1:
-				Stats.on_spot_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.clean_windows_4:
-				Stats.on_window_cleaned.connect(objectives[i].function)
-				pass
-			possible_objectives.coins_mission_12:
-				pass
-			possible_objectives.M_clean_floors_today_1:
-				pass
-			possible_objectives.clean_windows_with_bombs_1:
-				pass
-			possible_objectives.travel_meters_1:
-				pass
-			possible_objectives.clean_spots_and_golden_spots_1:
-				pass
-			possible_objectives.M_clean_floor_on_zone_5_only:
-				pass
-			possible_objectives.reach_peak:
-				pass
-			possible_objectives.kill_yourself:
-				pass
+	InGameUi.update_mayor_objective_text(objectives[current_obj_set].mayor_objective.text)
+	InGameUi.update_minor_objective_text(objectives[current_obj_set].minor_objective.text)
+
+func connect_objective_callbacks(obj : objective) -> void:
+	match obj.condition:
+		possible_objectives.clean_floors_1:
+			Stats.on_floor_cleaned.connect(obj.function)
+		possible_objectives.clean_windows_today_1:
+			pass
+		possible_objectives.clean_spots_1:
+			Stats.on_spot_cleaned.connect(obj.function)
+			pass
+		possible_objectives.coins_today_1:
+			Stats.on_coins_changed.connect(obj.function)#CHECKEAR
+			pass
+		possible_objectives.coins_1:
+			Stats.on_coins_changed.connect(obj.function)#CHECKEAR
+			pass
+		possible_objectives.spots_today_1:
+			pass
+		possible_objectives.clean_floors_2:
+			Stats.on_floor_cleaned.connect(obj.function)
+			pass
 
 func check_clean_first_3_floors_today(last_floor_cleaned : int, total_floors_cleaned : int) -> void:
 	var mission_floors_cleaned : bool = false

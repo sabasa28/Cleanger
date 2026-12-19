@@ -181,6 +181,7 @@ frog_animator = NodePath("FrogAnimationPlayer")
 text_animator = NodePath("TextAnimationPlayer")
 frog_stun_sprite = NodePath("FrogPivot/FrogSprite/StunSprite")
 frog_sprite = NodePath("FrogPivot/FrogSprite")
+min_loading_time = 5.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=334895754]
 self_modulate = Color(0, 0.47843137, 0, 1)

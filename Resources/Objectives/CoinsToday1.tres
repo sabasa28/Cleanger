@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="objective" format=3 uid="uid://pyk0d46p0s3r"]
+
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="1_hcebo"]
+
+[resource]
+script = ExtResource("1_hcebo")
+text = "Earn 500 coins in a day"
+condition = 3
+metadata/_custom_type_script = "uid://h15t1q12cytw"

@@ -411,5 +411,7 @@ func get_map_windows_amount() -> Vector2i:
 	return windows_amount[current_map]
 
 func raise_current_map_num() -> void:
-	current_map += 1
-	gameplay_controller.update_map()
+	if current_map + 1 < windows_amount.size():
+		current_map += 1
+		limits_calculated = false
+		gameplay_controller.update_map()

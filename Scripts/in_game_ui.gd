@@ -9,7 +9,6 @@ extends CanvasLayer
 @export var combo_timer_stoped_color : Color
 @export var objective_label1 : RichTextLabel
 @export var objective_label2 : RichTextLabel
-@export var objective_label3 : RichTextLabel
 @export var windows_label : RichTextLabel
 @export var floors_label : RichTextLabel
 @export var final_windows_label : Label
@@ -92,15 +91,11 @@ func format_time(time_left_num : int) -> String:
 		secs = "0" + str(secs)
 	return str(mins, ":", secs)
 
-func update_minor_objective_text(objective_text1 : String, objective_text2 : String, objective_text3 : String) -> void:
-	objective_label1.text = objective_text1
-	objective_label2.text = objective_text2
-	objective_label3.text = objective_text3
+func update_minor_objective_text(objective_text : String) -> void:
+	objective_label1.text = objective_text
 
 func update_mayor_objective_text(objective_text : String) -> void:
-	objective_label1.text = ""
 	objective_label2.text = objective_text
-	objective_label3.text = ""
 
 func cross_out_minor_objective(obj_num : int) -> void:
 	match obj_num:
@@ -108,8 +103,6 @@ func cross_out_minor_objective(obj_num : int) -> void:
 			objective_label1.text = "[i]" + objective_label1.text + "[/i]"#o se puede usar [s][/s]
 		1:
 			objective_label2.text = "[i]" + objective_label2.text + "[/i]"
-		_:
-			objective_label3.text = "[i]" + objective_label3.text + "[/i]"
 
 func update_windows_label(new_windows_amount : int) -> void:
 	windows_label.text = str(new_windows_amount)

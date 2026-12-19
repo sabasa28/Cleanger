@@ -54,6 +54,7 @@ func thread_stop() -> void:
 	print("YA NO SOY UN THREAD!!!")
 	maps[Stats.current_map].process_mode = Node.PROCESS_MODE_INHERIT
 	maps[Stats.current_map].visible = true
+	Stats.gameplay_controller.set_building_limits()
 
 func generate_windows() -> void:
 	var spawned_window : Node2D

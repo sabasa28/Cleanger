@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="objective" format=3 uid="uid://dx7uf2p7fw7hs"]
+
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="1_esl4x"]
+
+[resource]
+script = ExtResource("1_esl4x")
+text = "Clean the first floor"
+metadata/_custom_type_script = "uid://h15t1q12cytw"

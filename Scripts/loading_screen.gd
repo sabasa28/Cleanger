@@ -1,3 +1,4 @@
+class_name LoadingScreen
 extends Control
 
 @export var min_pos : Vector2
@@ -9,8 +10,12 @@ extends Control
 @export var text_animator : AnimationPlayer
 @export var frog_stun_sprite : Sprite2D
 @export var frog_sprite : Sprite2D
-@export var frog_mat_shader : Material
-# Called when the node enters the scene tree for the first time.
+var loading : bool = false
+@export var min_loading_time : float
+var timer : float = 0.0
+var path_to_load : String
+signal on_load_completed(loaded_res : Resource)
+
 func _ready() -> void:
 	text_animator.play("LoadingText")
 	randomize_frogs_pos_and_rot()
@@ -49,3 +54,17 @@ func _on_frog_pressed() -> void:
 	frog_stun_sprite.visible = true
 	frog_sprite.material.set_shader_parameter("modulate_color", Color.LIGHT_PINK)
 	frog_sprite.self_modulate = Color.CADET_BLUE
+
+func load_resource(resource_path : String) -> void:
+	path_to_load = resource_path
+	ResourceLoader.load_threaded_request(path_to_load)
+	loading = true
+
+func _process(delta: float) -> void:
+	if loading:
+		if timer < min_loading_time:
+			timer += delta
+		else: 
+			if ResourceLoader.load_threaded_get_status(path_to_load) == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
+				loading = false
+				on_load_completed.emit(ResourceLoader.load_threaded_get(path_to_load))
