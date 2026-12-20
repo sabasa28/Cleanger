@@ -27,10 +27,13 @@ var waiting_to_unpause : bool = false
 var last_pos : Vector2 
 
 @export var impulse_strength_modifier : float
-var time_impulsing : float = 0.0
+var time_charging_impulse : float = 0.0
 @export var time_for_max_impulse : float
-var impulsing : bool = false
+@export var time_for_min_impulse : float
+var charging_impulse : bool = false
 @export var impulse_cd : float
+var impulse_flying : bool = false
+var time_impulse_flying : float = 0.0
 
 var stunned : bool = false
 var stun_timer : float = 0.0
@@ -102,7 +105,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("DEBUGfinish_run"):
 		Stats.debug_force_end_run()
 	
-	swiping = Input.is_action_pressed("clean") if !stunned && !paused else false
+	swiping = Input.is_action_pressed("clean") if !stunned && !paused && !impulse_flying else false
 	
 	if stunned:
 		stun_timer -= delta
@@ -114,7 +117,7 @@ func _process(delta: float) -> void:
 	
 	var target_rot : float = cleanerPivot.get_angle_to(get_global_mouse_position())
 	var rot_speed : float = (cleaner_rot_speed_base * delta * cleaner_cleaning_rot_speed_modifier) if cleaner.cleaning else cleaner_rot_speed_base * delta
-	if !stunned && !paused:
+	if !stunned && !paused && !impulse_flying:
 		cleanerPivot.rotate(lerp(0.0, target_rot, rot_speed))
 	
 	cleaner.player_dir = linear_velocity.normalized()
@@ -129,7 +132,7 @@ func _process(delta: float) -> void:
 			gravity_scale = initial_gravity_scale
 			cleaner.stop_cleaning()
 	
-	if swiping && !impulsing:
+	if swiping && !charging_impulse:
 		if ready_to_swipe:
 			swipe_current_cooldown = swipe_base_cooldown / Stats.speed_modifier
 			ready_to_swipe = false
@@ -160,17 +163,30 @@ func _process(delta: float) -> void:
 			playing_swipe_anim = false
 			cleaning_timer = 0.0
 	
-	#if impulsing:
-		#time_impulsing += delta
-		#if Input.is_action_just_released("impulse"):
-			#impulsing = false
-			#gravity_scale = initial_gravity_scale
-			#apply_force((cleanerPivot.global_position - cleaner.global_position).normalized() * BASE_strength * impulse_strength_modifier * minf(time_impulsing / time_for_max_impulse, 1.0))
-	#
-	#if !swiping && Input.is_action_just_pressed("impulse"): #si queda aplicar stun
-		#impulsing = true
-		#gravity_scale = 0.0
-		#time_impulsing = 0.0 
+	if impulse_flying:
+		time_impulse_flying += delta
+		if time_impulse_flying >= impulse_cd:
+			impulse_flying = false
+			cleaner.visible = true
+			print("impulse end")
+	
+	if charging_impulse:
+		time_charging_impulse += delta
+		if Input.is_action_just_released("impulse"):
+			charging_impulse = false
+			gravity_scale = initial_gravity_scale
+			if time_charging_impulse > time_for_min_impulse:
+				impulse_flying = true
+				time_impulse_flying = 0.0
+				apply_force((cleaner.global_position - cleanerPivot.global_position).normalized() * BASE_strength * impulse_strength_modifier * minf(time_charging_impulse / time_for_max_impulse, 1.0))
+			else:
+				cleaner.visible = true
+	
+	if !swiping && Input.is_action_just_pressed("impulse"): #si queda aplicar stun
+		charging_impulse = true
+		cleaner.visible = false
+		gravity_scale = 0.0
+		time_charging_impulse = 0.0 
 	
 	if pasive_water_bomb_unlocked:
 		pasive_water_bomb_timer -= delta
@@ -206,6 +222,9 @@ func reset() -> void:
 	on_water_bomb_frenesi = false
 	stunned = false
 	stun_sprite.visible = false
+	impulse_flying = false
+	cleaner.visible = true
+	charging_impulse = false
 	stun_anim.stop()
 	global_position = initial_pos
 	last_pos = initial_pos
@@ -260,6 +279,8 @@ func stun(stun_time : float) -> void:
 		stun_timer = stun_time
 		stunned = true
 		stun_sprite.visible = true
+		charging_impulse = false
+		gravity_scale = initial_gravity_scale
 		stun_sprite.flip_v = sprite.flip_v
 		stun_anim.play("StunAnim")
 

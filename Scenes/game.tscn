@@ -38,6 +38,7 @@ limit_enabled = false
 limit_left = -2750
 limit_right = 2500
 position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 
 [node name="LightLight" type="ColorRect" parent="Player/Camera2D" unique_id=1668575895]
 z_index = 3000
