@@ -17,7 +17,6 @@ signal on_water_bomb_frenesi_started()
 
 var gameplay_controller : GameplayController
 
-
 var total_coins : int = 1000000000000000
 var run_coins : int = 0
 var run_coins_for_objectives : int = 0

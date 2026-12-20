@@ -78,6 +78,7 @@ func set_obj_function(obj : objective) -> void:
 		possible_objectives.spots_today_1:
 			obj.function = Callable(check_spots_today_1)
 			obj.signal_ref = Stats.on_spot_cleaned
+		
 		possible_objectives.clean_floors_2:
 			pass
 
@@ -141,22 +142,22 @@ func check_cleaned_windows_today_1(run_windows_cleaned : int) -> void:
 	if run_windows_cleaned >= 6:
 		on_objective_completed(check_cleaned_windows_today_1)
 
-func check_clean_windows_1(run_windows_cleaned) -> void:
+func check_clean_windows_1(_run_windows_cleaned) -> void:
 	run_windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
 	if run_windows_cleaned_since_mission >= 15:
 		on_objective_completed(check_clean_windows_1)
 
-func check_clean_windows_2(run_windows_cleaned) -> void:
+func check_clean_windows_2(_run_windows_cleaned) -> void:
 	run_windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
 	if run_windows_cleaned_since_mission >= 40:
 		on_objective_completed(check_clean_windows_2)
 
-func check_clean_windows_3(run_windows_cleaned) -> void:
+func check_clean_windows_3(_run_windows_cleaned) -> void:
 	run_windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
 	if run_windows_cleaned_since_mission >= 80:
 		on_objective_completed(check_clean_windows_3)
 
-func check_clean_windows_4(run_windows_cleaned) -> void:
+func check_clean_windows_4(_run_windows_cleaned) -> void:
 	run_windows_cleaned_since_mission += 1 #el parametro nos da las limpias este dia, para las limpias desde que obtuvimos la mision (o sea que tambien puede ser entre dias) usamos esta var
 	if run_windows_cleaned_since_mission >= 200:
 		on_objective_completed(check_clean_windows_4)
@@ -186,7 +187,7 @@ func check_clean_golden_spots_1(_spots_cleaned) -> void:
 	if golden_spots_cleaned_since_mission >= 1:
 		on_objective_completed(check_clean_golden_spots_1)
 
-func check_player_reach_floor(player_y : float, last_player_y : float) -> void:
+func check_player_reach_floor(player_y : float, _last_player_y : float) -> void:
 	var current_floor = abs((player_y - window_spawn_y) / window_height) + 1 #para no empezar en piso 0 
 	if current_floor >= 50: 
 		on_objective_completed(check_player_reach_floor)

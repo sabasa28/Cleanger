@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://ck7kg8jmb577v"]
+
+[ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_tywpf"]
+[ext_resource type="Resource" uid="uid://ch3hvnxk0cti8" path="res://Resources/Upgrades/GoldCleaning.tres" id="2_j1o5k"]
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="3_rwxe4"]
+
+[sub_resource type="Resource" id="Resource_2nh7p"]
+script = ExtResource("1_tywpf")
+dependency_upgrade = ExtResource("2_j1o5k")
+lvl_of_dependency = 1
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[resource]
+script = ExtResource("3_rwxe4")
+name = "Limpieza de UV"
+initial_description = null
+description = "Te permite limpiar manchas de UV."
+disabled = true
+description_modifier = null
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([250])
+upgrade_main_amount = null
+upgrade_extra_amount = null
+stat_to_modify = 30
+button = NodePath("MarginContainer/Control/Removedor de UV")
+dependencies = Array[ExtResource("1_tywpf")]([SubResource("Resource_2nh7p")])
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

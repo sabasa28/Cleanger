@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://3eu8vsvft47u"]
+
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="1_ftc4g"]
+
+[resource]
+script = ExtResource("1_ftc4g")
+name = "Manchas explosivas"
+initial_description = null
+description = "Aumenta un & las chances de que una mancha sea una mancha explosiva"
+disabled = true
+description_modifier = 1
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500])
+upgrade_main_amount = 0.05
+upgrade_extra_amount = null
+stat_to_modify = 12
+button = NodePath("MarginContainer/Control/ManchasExplosivas")
+dependencies = null
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

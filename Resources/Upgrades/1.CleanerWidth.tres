@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://4uraeyblyqnu"]
+
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="1_bdhkm"]
+
+[resource]
+script = ExtResource("1_bdhkm")
+name = "Más ancho"
+description = "Aumenta el ancho del limpiador"
+disabled = null
+force_to_int = null
+upgrade_price = Array[int]([10, 300, 1000, 10000, 50000, 100000, 250000])
+upgrade_main_amount = 1.0
+upgrade_extra_amount = null
+stat_to_modify = 5
+button = NodePath("MarginContainer/Control/Ancho")
+dependencies = null
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

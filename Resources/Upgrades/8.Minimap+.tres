@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://dmlhae727xkvl"]
+
+[ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_e2dgi"]
+[ext_resource type="Resource" uid="uid://b6cqfg8lvx3h6" path="res://Resources/Upgrades/7.Minimap.tres" id="2_njmsj"]
+[ext_resource type="Resource" uid="uid://c1gggyol656le" path="res://Resources/Upgrades/2.MoreCoins.tres" id="3_86ten"]
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="4_vn80s"]
+
+[sub_resource type="Resource" id="Resource_bcx3w"]
+script = ExtResource("1_e2dgi")
+dependency_upgrade = ExtResource("2_njmsj")
+lvl_of_dependency = 1
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[sub_resource type="Resource" id="Resource_p853g"]
+script = ExtResource("1_e2dgi")
+dependency_upgrade = ExtResource("3_86ten")
+lvl_of_dependency = 6
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[resource]
+script = ExtResource("4_vn80s")
+name = "minimapa (+)"
+initial_description = null
+description = "El minimapa también te muestra las ventanas restantes y tu altitud."
+disabled = null
+description_modifier = null
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([200])
+upgrade_main_amount = null
+upgrade_extra_amount = null
+stat_to_modify = 26
+button = NodePath("MarginContainer/Control/Minimapa+")
+dependencies = Array[ExtResource("1_e2dgi")]([SubResource("Resource_bcx3w"), SubResource("Resource_p853g")])
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

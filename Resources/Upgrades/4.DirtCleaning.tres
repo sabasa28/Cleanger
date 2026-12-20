@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://cct0bq6jjkvck"]
+
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="1_gw0ep"]
+
+[resource]
+script = ExtResource("1_gw0ep")
+name = "Limpieza de tierra"
+initial_description = null
+description = "Te permite limpiar manchas de tierra."
+disabled = null
+description_modifier = null
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([250])
+upgrade_main_amount = null
+upgrade_extra_amount = null
+stat_to_modify = 28
+button = NodePath("MarginContainer/Control/Removedor de tierra")
+dependencies = null
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

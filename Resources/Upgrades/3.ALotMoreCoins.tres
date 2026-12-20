@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://biw7wwi2jq5q0"]
+
+[ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_2nrp5"]
+[ext_resource type="Resource" uid="uid://c1gggyol656le" path="res://Resources/Upgrades/2.MoreCoins.tres" id="2_f636d"]
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="3_ghwtm"]
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="4_k72eq"]
+
+[sub_resource type="Resource" id="Resource_pxa0e"]
+script = ExtResource("1_2nrp5")
+dependency_upgrade = ExtResource("2_f636d")
+lvl_of_dependency = 10
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[resource]
+script = ExtResource("4_k72eq")
+name = "Muchas más monedas"
+initial_description = null
+description = "Gana +& monedas por limpiar una ventana"
+disabled = null
+description_modifier = null
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([10000, 13000, 17000, 22000, 28000])
+upgrade_main_amount = 10.0
+upgrade_extra_amount = null
+stat_to_modify = 1
+button = NodePath("MarginContainer/Control/MuchasMasMonedas")
+dependencies = Array[ExtResource("1_2nrp5")]([SubResource("Resource_pxa0e")])
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

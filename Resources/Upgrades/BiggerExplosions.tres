@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://c5wyt78fpadv6"]
+
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="1_xkg44"]
+
+[resource]
+script = ExtResource("1_xkg44")
+name = "Explosiones mas grandes"
+initial_description = null
+description = "Aumenta el tamaño de todas las explosiones de agua un &"
+disabled = true
+description_modifier = 1
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([12000, 40000, 85000])
+upgrade_main_amount = 0.25
+upgrade_extra_amount = null
+stat_to_modify = 21
+button = NodePath("MarginContainer/Control/ExplosionesMasGrandes")
+dependencies = null
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

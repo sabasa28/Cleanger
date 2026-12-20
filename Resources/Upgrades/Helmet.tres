@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://gmhlut53sahd"]
+
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="1_ma8ud"]
+
+[resource]
+script = ExtResource("1_ma8ud")
+name = "Casco"
+initial_description = null
+description = "Obtenés un casco que te proteje de los pájaros, reduciendo la duracion del aturdimiento un &"
+disabled = true
+description_modifier = 1
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([12000, 17000, 22000, 27000, 32000, 37000, 42000, 47000, 52000, 57000])
+upgrade_main_amount = 0.1
+upgrade_extra_amount = null
+stat_to_modify = 20
+button = NodePath("MarginContainer/Control/Casco")
+dependencies = null
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

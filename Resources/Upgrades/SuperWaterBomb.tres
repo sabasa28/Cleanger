@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://ckxihfr2vjy0l"]
+
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="1_j0u5q"]
+
+[resource]
+script = ExtResource("1_j0u5q")
+name = "Super bombita"
+initial_description = null
+description = "Al limpiar un piso por completo, lanzá 1 bombita de agua muy grande hacia arriba."
+disabled = true
+description_modifier = null
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([500])
+upgrade_main_amount = null
+upgrade_extra_amount = null
+stat_to_modify = 15
+button = NodePath("MarginContainer/Control/SuperBombita")
+dependencies = null
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

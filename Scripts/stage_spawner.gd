@@ -6,6 +6,7 @@ extends Node2D
 @export var window_spawn_origin : Vector2
 var columns_and_rows : Vector2i
 var windows_state : Array[bool]
+var floors_state : Array[bool]
 @export var weird_window_sprites : Array[Texture2D]
 @export var very_weird_window_sprite : Texture2D
 var window_super_pixels_per_side : Vector2i = Vector2i(31,52)
@@ -36,6 +37,7 @@ func on_window_cleaned(window_num : int, window_pos : Vector2) -> void:
 			floor_cleaned = false
 			break
 	if floor_cleaned:
+		floors_state[window_floor] = true
 		Stats.add_floor_cleaned(window_floor)
 
 func reset_windows(player_inital_pos : Vector2) -> void:
@@ -45,6 +47,10 @@ func reset_windows(player_inital_pos : Vector2) -> void:
 	on_reset_windows.emit()
 	windows_state.clear()
 	windows_state.resize(columns_and_rows.x * columns_and_rows.y + columns_and_rows.x)
+	floors_state.clear()
+	floors_state.resize(columns_and_rows.y)
+	for floor_state in floors_state:
+		floor_state = false
 	if Stats.current_map - 1 >= 0:
 		maps[Stats.current_map - 1].process_mode = Node.PROCESS_MODE_DISABLED
 		maps[Stats.current_map - 1].visible = false

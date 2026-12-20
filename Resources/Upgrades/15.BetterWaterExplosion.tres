@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://bannnlceu0f5y"]
+
+[ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_0scsk"]
+[ext_resource type="Resource" uid="uid://q48hrgwidwx7" path="res://Resources/Upgrades/13.WaterExplosion.tres" id="2_637ri"]
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="3_ytuth"]
+
+[sub_resource type="Resource" id="Resource_k4gvb"]
+script = ExtResource("1_0scsk")
+dependency_upgrade = ExtResource("2_637ri")
+lvl_of_dependency = 1
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[resource]
+script = ExtResource("3_ytuth")
+name = "Explosión mejorada"
+initial_description = null
+description = "Aumenta el tamaño de tu explosión de agua un &"
+disabled = null
+description_modifier = 1
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([400, 800, 1200, 2000, 3000])
+upgrade_main_amount = 0.1
+upgrade_extra_amount = null
+stat_to_modify = 10
+button = NodePath("MarginContainer/Control/ExplosionDeAguaMejorada")
+dependencies = Array[ExtResource("1_0scsk")]([SubResource("Resource_k4gvb")])
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

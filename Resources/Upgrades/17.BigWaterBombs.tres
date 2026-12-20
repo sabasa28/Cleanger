@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://dgpqyac0mtbth"]
+
+[ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_rupdy"]
+[ext_resource type="Resource" uid="uid://duxuwcixc6msa" path="res://Resources/Upgrades/14.WaterBombs.tres" id="2_ghk24"]
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="3_4j28w"]
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="4_e2jtj"]
+
+[sub_resource type="Resource" id="Resource_nh07m"]
+script = ExtResource("1_rupdy")
+dependency_upgrade = ExtResource("2_ghk24")
+lvl_of_dependency = 1
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[resource]
+script = ExtResource("4_e2jtj")
+name = "Bombitas grandes"
+initial_description = null
+description = "Aumenta el tamaño de las bombitas de agua un &"
+disabled = null
+description_modifier = 1
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([700, 1000, 1500, 2000, 3000])
+upgrade_main_amount = 0.1
+upgrade_extra_amount = null
+stat_to_modify = 14
+button = NodePath("MarginContainer/Control/BombitasGrandes")
+dependencies = Array[ExtResource("1_rupdy")]([SubResource("Resource_nh07m")])
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

@@ -94,6 +94,9 @@ func _process(delta: float) -> void:
 				paused = false
 				gravity_scale = initial_gravity_scale
 				waiting_to_unpause = false
+				ready_to_swipe = true
+				swipe_current_cooldown = 0.0
+				playing_swipe_anim = false
 		return
 	
 	if Input.is_action_just_pressed("DEBUGfinish_run"):

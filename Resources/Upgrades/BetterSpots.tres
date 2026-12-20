@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://obi75s02g18g"]
+
+[ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_hkxcl"]
+[ext_resource type="Resource" uid="uid://c1gggyol656le" path="res://Resources/Upgrades/2.MoreCoins.tres" id="2_iilpn"]
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="3_rg2el"]
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="4_0ie3q"]
+
+[sub_resource type="Resource" id="Resource_77ywq"]
+script = ExtResource("1_hkxcl")
+dependency_upgrade = ExtResource("2_iilpn")
+lvl_of_dependency = 3
+metadata/_custom_type_script = "uid://bjten1lq0xe2e"
+
+[resource]
+script = ExtResource("4_0ie3q")
+name = "Mejores manchas"
+initial_description = null
+description = "Gana & monedas extra por limpiar una mancha."
+disabled = true
+description_modifier = null
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([20, 40, 60, 80, 100, 120, 140, 160, 180, 200])
+upgrade_main_amount = 1.0
+upgrade_extra_amount = null
+stat_to_modify = 2
+button = NodePath("MarginContainer/Control/MejoresManchas")
+dependencies = Array[ExtResource("1_hkxcl")]([SubResource("Resource_77ywq")])
+metadata/_custom_type_script = "uid://b13bbk8g4cak"

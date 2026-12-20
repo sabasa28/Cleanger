@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://egifwvw4k0a6"]
+
+[ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="1_61mcd"]
+
+[resource]
+script = ExtResource("1_61mcd")
+name = "Pelicanos con agua"
+initial_description = null
+description = "Los pelicanos tienen un & de probabilidad de traer agua que cause una explosión al chocarlos."
+disabled = true
+description_modifier = 1
+modifier_N = null
+extra_modifier_N = null
+force_to_int = null
+upgrade_price = Array[int]([2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000, 18000, 20000])
+upgrade_main_amount = 0.1
+upgrade_extra_amount = null
+stat_to_modify = 17
+button = NodePath("MarginContainer/Control/PelicanosConAgua")
+dependencies = null
+objective_dependencies = null
+metadata/_custom_type_script = "uid://b13bbk8g4cak"
