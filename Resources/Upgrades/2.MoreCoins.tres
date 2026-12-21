@@ -1,21 +1,15 @@
 [gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://c1gggyol656le"]
 
+[ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_go8dx"]
 [ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="1_wgqqp"]
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="2_ngumd"]
 
 [resource]
 script = ExtResource("1_wgqqp")
 name = "Más monedas"
 description = "Gana & monedas extra por limpiar una ventana"
-disabled = null
-description_modifier = null
-modifier_N = null
-extra_modifier_N = null
-force_to_int = null
 upgrade_price = Array[int]([10, 50, 150, 360, 520, 980, 1320, 1660, 2040, 2500])
 upgrade_main_amount = 10.0
-upgrade_extra_amount = null
 stat_to_modify = 1
 button = NodePath("MarginContainer/Control/MasMonedas")
-dependencies = null
-objective_dependencies = null
 metadata/_custom_type_script = "uid://b13bbk8g4cak"

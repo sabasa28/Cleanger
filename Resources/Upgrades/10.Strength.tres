@@ -14,16 +14,9 @@ metadata/_custom_type_script = "uid://bjten1lq0xe2e"
 [resource]
 script = ExtResource("4_0oq26")
 name = "Más fuerza"
-initial_description = null
 description = "Aumenta la fuerza del impulso de tu limpiador"
-disabled = null
-description_modifier = null
-modifier_N = null
-extra_modifier_N = null
-force_to_int = null
 upgrade_price = Array[int]([100, 450, 1000, 2100, 3200, 5000])
 upgrade_main_amount = 0.1
-upgrade_extra_amount = null
 stat_to_modify = 4
 button = NodePath("MarginContainer/Control/Fuerza")
 dependencies = Array[ExtResource("1_tb1g4")]([SubResource("Resource_jhom8")])

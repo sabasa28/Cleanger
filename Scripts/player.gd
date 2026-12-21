@@ -28,6 +28,7 @@ var unpaused_timer : float
 var waiting_to_unpause : bool = false
 var last_pos : Vector2 
 
+var super_impulse_unlocked = false
 @export var impulse_strength_modifier : float
 var time_charging_impulse : float = 0.0
 @export var time_for_max_impulse : float
@@ -80,6 +81,7 @@ func _ready() -> void:
 	Stats.on_cleaner_explotion_unlocked.connect(unlock_cleaner_explotions)
 	Stats.on_pasive_water_bomb_unlocked.connect(unlock_pasive_water_bomb)
 	Stats.on_water_bomb_frenesi_started.connect(on_water_bomb_frenesi_started)
+	Stats.on_super_impulse_enabled.connect(unlock_super_impulse)
 	cleaner_cleaning_rot_speed_modifier = Stats.rotation_speed
 	initial_pos = global_position
 	last_pos = initial_pos
@@ -197,7 +199,7 @@ func _process(delta: float) -> void:
 			else:
 				cleaner.visible = true
 	
-	if !swiping && !charging_impulse && !impulse_flying &&Input.is_action_pressed("impulse"): #si queda aplicar stun
+	if super_impulse_unlocked && !swiping && !charging_impulse && !impulse_flying &&Input.is_action_pressed("impulse"): #si queda aplicar stun
 		charging_impulse = true
 		cleaner.visible = false
 		gravity_scale = 0.0
@@ -309,3 +311,6 @@ func stun(stun_time : float) -> void:
 func _on_stop_lunge_animation_finished(anim_name: StringName) -> void:
 	if anim_name == lunge_end_anim_name:
 		ready_to_swipe = true
+
+func unlock_super_impulse() -> void:
+	super_impulse_unlocked = true

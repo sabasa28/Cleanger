@@ -73,7 +73,8 @@ enum modifiable_stat
 	dirt_remover,
 	gold_remover,
 	uv_remover,
-	spots_removal_power
+	spots_removal_power,
+	super_impulse
 }
 
 func try_init(upgrade_num : int) -> void:
@@ -180,6 +181,8 @@ func apply_upgrade() -> bool:
 			Stats.enable_uv_spot_remover()
 		modifiable_stat.spots_removal_power:
 			Stats.raise_spot_removal_power(upgrade_main_amount)
+		modifiable_stat.super_impulse:
+			Stats.enable_super_impulse()
 	
 	current_level += 1
 	if current_level == 1:

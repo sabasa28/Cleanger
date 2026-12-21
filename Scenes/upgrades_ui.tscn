@@ -43,6 +43,7 @@
 [ext_resource type="Resource" uid="uid://ch3hvnxk0cti8" path="res://Resources/Upgrades/GoldCleaning.tres" id="31_ll0g8"]
 [ext_resource type="Resource" uid="uid://ck7kg8jmb577v" path="res://Resources/Upgrades/UVCleaning.tres" id="32_nn2ms"]
 [ext_resource type="Resource" uid="uid://dmfxqeepwjgau" path="res://Resources/Upgrades/5.DeepCleaning.tres" id="33_22yev"]
+[ext_resource type="Resource" uid="uid://t8tfumvrix0" path="res://Resources/Upgrades/18.SuperImpulse.tres" id="34_2nh7p"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kwblu"]
 load_path = "res://.godot/imported/Circle16x16Transparent.png-5971a33b7675edbf39b7cd779e5a3a89.ctex"
@@ -158,7 +159,7 @@ load_path = "res://.godot/imported/Circle32x32.png-1875a1b407d3ca4e9c2193bbea12d
 
 [node name="upgrades_ui" type="CanvasLayer" unique_id=820732258 node_paths=PackedStringArray("coins_text")]
 script = ExtResource("1_r7ofa")
-all_upgrades = Array[ExtResource("2_mnydp")]([ExtResource("3_nh07m"), ExtResource("4_2nh7p"), ExtResource("5_8lo3x"), ExtResource("6_45j3v"), ExtResource("7_4aay1"), ExtResource("8_yqr4h"), ExtResource("9_7cpmm"), ExtResource("10_3mceq"), ExtResource("11_omtow"), ExtResource("12_2aypy"), ExtResource("13_jiyxa"), ExtResource("14_f02sr"), ExtResource("15_nsp0u"), ExtResource("16_rpawt"), ExtResource("17_lx1cj"), ExtResource("18_tv6cp"), ExtResource("19_47sjw"), ExtResource("20_lvkyt"), ExtResource("21_2pn8m"), ExtResource("22_pexad"), ExtResource("23_12hok"), ExtResource("24_oscrd"), ExtResource("25_0ddmn"), ExtResource("26_mx2xl"), ExtResource("27_55f1b"), ExtResource("28_xxqvy"), ExtResource("29_7h35n"), ExtResource("30_xcjm1"), ExtResource("31_ll0g8"), ExtResource("32_nn2ms"), ExtResource("33_22yev")])
+all_upgrades = Array[ExtResource("2_mnydp")]([ExtResource("3_nh07m"), ExtResource("4_2nh7p"), ExtResource("5_8lo3x"), ExtResource("6_45j3v"), ExtResource("7_4aay1"), ExtResource("8_yqr4h"), ExtResource("9_7cpmm"), ExtResource("10_3mceq"), ExtResource("11_omtow"), ExtResource("12_2aypy"), ExtResource("13_jiyxa"), ExtResource("14_f02sr"), ExtResource("15_nsp0u"), ExtResource("16_rpawt"), ExtResource("17_lx1cj"), ExtResource("18_tv6cp"), ExtResource("19_47sjw"), ExtResource("20_lvkyt"), ExtResource("21_2pn8m"), ExtResource("22_pexad"), ExtResource("23_12hok"), ExtResource("24_oscrd"), ExtResource("25_0ddmn"), ExtResource("26_mx2xl"), ExtResource("27_55f1b"), ExtResource("28_xxqvy"), ExtResource("29_7h35n"), ExtResource("30_xcjm1"), ExtResource("31_ll0g8"), ExtResource("32_nn2ms"), ExtResource("33_22yev"), ExtResource("34_2nh7p")])
 coins_text = NodePath("MarginContainer/Control/Control/RichTextLabel Coins")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=91577738]
@@ -3841,6 +3842,121 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/HorasExtra/TextureRect/Control" unique_id=723420387]
+custom_minimum_size = Vector2(-1, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -58.36499
+offset_right = 300.0
+offset_bottom = -1.8299866
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "Cost:"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SuperImpulse" type="TextureButton" parent="MarginContainer/Control" unique_id=942250270]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 390.0
+offset_top = 182.0
+offset_right = 518.0
+offset_bottom = 262.00076
+scale = Vector2(2, 2)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("CompressedTexture2D_kwblu")
+texture_disabled = SubResource("AtlasTexture_di7eb")
+script = ExtResource("6_q746k")
+bought_texture = SubResource("CompressedTexture2D_4kwkh")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/SuperImpulse" unique_id=801672284 node_paths=PackedStringArray("upgrade_name_text", "upgrade_description_text", "upgrade_cost_text")]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = -31.499998
+offset_top = 17.000004
+offset_right = 868.5
+offset_bottom = 517.0
+scale = Vector2(0.1, 0.1)
+texture = SubResource("NoiseTexture2D_23g7n")
+expand_mode = 1
+script = ExtResource("4_tyk1r")
+upgrade_name_text = NodePath("Control/RichTextLabel")
+upgrade_description_text = NodePath("Control/RichTextLabel2")
+upgrade_cost_text = NodePath("Control/RichTextLabel3")
+
+[node name="Control" type="Control" parent="MarginContainer/Control/SuperImpulse/TextureRect" unique_id=1720764615]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Control/SuperImpulse/TextureRect/Control" unique_id=209672281]
+custom_minimum_size = Vector2(64.825, 0)
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.0
+offset_top = 6.6666665
+offset_right = 144.0
+offset_bottom = 59.666668
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "Upgrade name?"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/Control/SuperImpulse/TextureRect/Control" unique_id=704727907]
+custom_minimum_size = Vector2(-1, 0)
+custom_maximum_size = Vector2(894.415, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.00003
+offset_top = -169.99998
+offset_right = 444.0
+offset_bottom = 172.21002
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
+theme_override_fonts/normal_font = ExtResource("4_n72eg")
+theme_override_fonts/italics_font = ExtResource("5_8o8co")
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+bbcode_enabled = true
+text = "This is a test text for the upgrades if you see this I fucked up"
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/Control/SuperImpulse/TextureRect/Control" unique_id=84220305]
 custom_minimum_size = Vector2(-1, 0)
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 1

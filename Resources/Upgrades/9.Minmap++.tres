@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_jqyh5"]
 [ext_resource type="Resource" uid="uid://dmlhae727xkvl" path="res://Resources/Upgrades/8.Minimap+.tres" id="2_m5bha"]
-[ext_resource type="Resource" uid="uid://c1gggyol656le" path="res://Resources/Upgrades/2.MoreCoins.tres" id="3_c3gls"]
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="3_1w3v4"]
 [ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="4_ag8k0"]
 
 [sub_resource type="Resource" id="Resource_iul44"]
@@ -11,27 +11,12 @@ dependency_upgrade = ExtResource("2_m5bha")
 lvl_of_dependency = 1
 metadata/_custom_type_script = "uid://bjten1lq0xe2e"
 
-[sub_resource type="Resource" id="Resource_4kwkh"]
-script = ExtResource("1_jqyh5")
-dependency_upgrade = ExtResource("3_c3gls")
-lvl_of_dependency = 10
-metadata/_custom_type_script = "uid://bjten1lq0xe2e"
-
 [resource]
 script = ExtResource("4_ag8k0")
 name = "Minimapa (++)"
-initial_description = null
 description = "El minimapa ahora señala en la dirección de la suciedad más cercana."
-disabled = null
-description_modifier = null
-modifier_N = null
-extra_modifier_N = null
-force_to_int = null
 upgrade_price = Array[int]([300])
-upgrade_main_amount = null
-upgrade_extra_amount = null
 stat_to_modify = 27
 button = NodePath("MarginContainer/Control/Minimapa++")
-dependencies = Array[ExtResource("1_jqyh5")]([SubResource("Resource_iul44"), SubResource("Resource_4kwkh")])
-objective_dependencies = null
+dependencies = Array[ExtResource("1_jqyh5")]([SubResource("Resource_iul44")])
 metadata/_custom_type_script = "uid://b13bbk8g4cak"

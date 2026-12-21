@@ -14,6 +14,7 @@ signal on_width_modified(new_width_level : int)
 signal on_cleaner_explotion_unlocked()
 signal on_pasive_water_bomb_unlocked()
 signal on_water_bomb_frenesi_started()
+signal on_super_impulse_enabled()
 
 var gameplay_controller : GameplayController
 
@@ -98,6 +99,8 @@ var max_overtime_time : float = 20.0
 var overtime_time : float = 0.0
 var overtime_extra_coin_percentage : float = 10.0
 var on_overtime : bool = false
+
+var super_impulse_enabled : bool = false
 
 var minimap_lvl :  int = 0
 
@@ -435,3 +438,6 @@ func raise_current_map_num() -> void:
 		current_map += 1
 		limits_calculated = false
 		gameplay_controller.update_map()
+
+func enable_super_impulse() -> void:
+	on_super_impulse_enabled.emit()
