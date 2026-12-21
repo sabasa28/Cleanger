@@ -94,7 +94,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	print("Damp: ", linear_damp)
 	sprite.flip_v = cleanerPivot.transform.x.x < 0.0
 	if paused:
 		if waiting_to_unpause:
@@ -142,7 +141,6 @@ func _process(delta: float) -> void:
 		if ready_to_swipe:
 			swipe_current_cooldown = swipe_base_cooldown / Stats.speed_modifier
 			ready_to_swipe = false
-			stop_impulse_landing()
 			cleaner_anim.play("Swipe")
 			gravity_scale = initial_gravity_scale / 3.0
 			swipe_anim_timer = swipe_anim_cooldown
@@ -155,7 +153,6 @@ func _process(delta: float) -> void:
 				cleaner.start_cleaning()
 				splash_anim.play("Splash")
 			#no cambiar de lugar con lo de arriba
-			impulse_landing = false
 			apply_force((cleanerPivot.global_position - cleaner.global_position).normalized() * BASE_strength * strength_modifier)
 			if cleaner_explotions_unlocked:
 				cleaner_swipes_left_before_explotion -= 1
@@ -171,18 +168,22 @@ func _process(delta: float) -> void:
 			playing_swipe_anim = false
 			cleaning_timer = 0.0
 	
-	if impulse_flying || impulse_landing:
+	if impulse_flying:
 		time_impulse_flying += delta
-		if impulse_flying && time_impulse_flying >= impulse_cd/ 2.0:
+		if time_impulse_flying >= impulse_cd:
 			cleaner.visible = true
 			impulse_flying = false
-			impulse_landing = true
-		elif impulse_landing && time_impulse_flying >= impulse_cd:
-			stop_impulse_landing()
-			print("impulse end")
+			linear_damp = initial_damp
+			gravity_scale = initial_gravity_scale
+		#elif impulse_landing && time_impulse_flying >= impulse_cd:
+			#stop_impulse_landing()
+			#print("impulse end")
 	
 	if charging_impulse:
 		time_charging_impulse += delta
+		#print(time_charging_impulse)
+		if time_charging_impulse >= time_for_max_impulse:
+			sprite.material.set_shader_parameter("modulate_color", Color.INDIAN_RED)
 		if Input.is_action_just_released("impulse"):
 			charging_impulse = false
 			gravity_scale = initial_gravity_scale / 3.0
@@ -192,10 +193,11 @@ func _process(delta: float) -> void:
 				time_impulse_flying = 0.0
 				impulse_cd = impulse_cd_base * minf(time_charging_impulse / time_for_max_impulse, 1.0)
 				apply_force((cleaner.global_position - cleanerPivot.global_position).normalized() * BASE_strength * impulse_strength_modifier * minf(time_charging_impulse / time_for_max_impulse, 1.0))
+				sprite.material.set_shader_parameter("modulate_color", Color.WHITE)
 			else:
 				cleaner.visible = true
 	
-	if !swiping && !impulse_flying &&Input.is_action_just_pressed("impulse"): #si queda aplicar stun
+	if !swiping && !charging_impulse && !impulse_flying &&Input.is_action_pressed("impulse"): #si queda aplicar stun
 		charging_impulse = true
 		cleaner.visible = false
 		gravity_scale = 0.0
@@ -237,6 +239,7 @@ func pause() -> void:
 
 func reset() -> void:
 	stun_timer = 0.0
+	sprite.material.set_shader_parameter("modulate_color", Color.WHITE)
 	on_water_bomb_frenesi = false
 	stunned = false
 	stun_sprite.visible = false
