@@ -16,6 +16,8 @@ var cleaning_timer = 0.0
 @export var cleanerPivot : Node2D
 @export var cleaner : Cleaner
 var initial_gravity_scale : float
+var initial_damp : float
+@export var damp_when_not_on_wall : float
 var last_checked_height : float
 var paused : bool = false
 var initial_pos : Vector2
@@ -31,8 +33,10 @@ var time_charging_impulse : float = 0.0
 @export var time_for_max_impulse : float
 @export var time_for_min_impulse : float
 var charging_impulse : bool = false
-@export var impulse_cd : float
+@export var impulse_cd_base : float
+var impulse_cd : float
 var impulse_flying : bool = false
+var impulse_landing : bool = false
 var time_impulse_flying : float = 0.0
 
 var stunned : bool = false
@@ -81,6 +85,7 @@ func _ready() -> void:
 	last_pos = initial_pos
 	last_checked_height = global_position.y
 	initial_gravity_scale = gravity_scale
+	initial_damp = linear_damp
 	Objectives.initiate_objective()
 	height_checking_timer = height_checking_cooldown
 	cleaner.on_stuck_on_spot.connect(start_cleaning_dirty_spot)
@@ -89,6 +94,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	print("Damp: ", linear_damp)
 	sprite.flip_v = cleanerPivot.transform.x.x < 0.0
 	if paused:
 		if waiting_to_unpause:
@@ -136,6 +142,7 @@ func _process(delta: float) -> void:
 		if ready_to_swipe:
 			swipe_current_cooldown = swipe_base_cooldown / Stats.speed_modifier
 			ready_to_swipe = false
+			stop_impulse_landing()
 			cleaner_anim.play("Swipe")
 			gravity_scale = initial_gravity_scale / 3.0
 			swipe_anim_timer = swipe_anim_cooldown
@@ -148,6 +155,7 @@ func _process(delta: float) -> void:
 				cleaner.start_cleaning()
 				splash_anim.play("Splash")
 			#no cambiar de lugar con lo de arriba
+			impulse_landing = false
 			apply_force((cleanerPivot.global_position - cleaner.global_position).normalized() * BASE_strength * strength_modifier)
 			if cleaner_explotions_unlocked:
 				cleaner_swipes_left_before_explotion -= 1
@@ -163,26 +171,31 @@ func _process(delta: float) -> void:
 			playing_swipe_anim = false
 			cleaning_timer = 0.0
 	
-	if impulse_flying:
+	if impulse_flying || impulse_landing:
 		time_impulse_flying += delta
-		if time_impulse_flying >= impulse_cd:
-			impulse_flying = false
+		if impulse_flying && time_impulse_flying >= impulse_cd/ 2.0:
 			cleaner.visible = true
+			impulse_flying = false
+			impulse_landing = true
+		elif impulse_landing && time_impulse_flying >= impulse_cd:
+			stop_impulse_landing()
 			print("impulse end")
 	
 	if charging_impulse:
 		time_charging_impulse += delta
 		if Input.is_action_just_released("impulse"):
 			charging_impulse = false
-			gravity_scale = initial_gravity_scale
+			gravity_scale = initial_gravity_scale / 3.0
 			if time_charging_impulse > time_for_min_impulse:
 				impulse_flying = true
+				linear_damp = damp_when_not_on_wall
 				time_impulse_flying = 0.0
+				impulse_cd = impulse_cd_base * minf(time_charging_impulse / time_for_max_impulse, 1.0)
 				apply_force((cleaner.global_position - cleanerPivot.global_position).normalized() * BASE_strength * impulse_strength_modifier * minf(time_charging_impulse / time_for_max_impulse, 1.0))
 			else:
 				cleaner.visible = true
 	
-	if !swiping && Input.is_action_just_pressed("impulse"): #si queda aplicar stun
+	if !swiping && !impulse_flying &&Input.is_action_just_pressed("impulse"): #si queda aplicar stun
 		charging_impulse = true
 		cleaner.visible = false
 		gravity_scale = 0.0
@@ -209,6 +222,11 @@ func _process(delta: float) -> void:
 		InGameUi.update_minimap_pos(global_position - last_pos, global_position.y)
 		last_pos = global_position
 
+func stop_impulse_landing() -> void:
+	linear_damp = initial_damp
+	gravity_scale = initial_gravity_scale
+	impulse_landing = false
+
 func start_cleaning_dirty_spot() -> void:
 	linear_velocity *= 0.7
 
@@ -223,6 +241,7 @@ func reset() -> void:
 	stunned = false
 	stun_sprite.visible = false
 	impulse_flying = false
+	linear_damp = initial_damp
 	cleaner.visible = true
 	charging_impulse = false
 	stun_anim.stop()
