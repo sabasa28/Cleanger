@@ -12,7 +12,7 @@
 [ext_resource type="FontFile" uid="uid://c1u302hkj1on4" path="res://Fonts/bptypewrite.strikethrough-italic.ttf" id="5_8o8co"]
 [ext_resource type="Texture2D" uid="uid://syfb4wvhx6f1" path="res://Assets/Sprites/room_assets.png" id="5_ws6wd"]
 [ext_resource type="Resource" uid="uid://c1j03v7r2yvi3" path="res://Resources/Upgrades/6.EvenMoreCoins.tres" id="6_45j3v"]
-[ext_resource type="Script" uid="uid://dlj805srkerp8" path="res://Scenes/upgrade_button.gd" id="6_q746k"]
+[ext_resource type="Script" uid="uid://dlj805srkerp8" path="res://Scripts/upgrade_button.gd" id="6_q746k"]
 [ext_resource type="Resource" uid="uid://obi75s02g18g" path="res://Resources/Upgrades/BetterSpots.tres" id="7_4aay1"]
 [ext_resource type="Texture2D" uid="uid://ck7okvrjtpu53" path="res://Assets/Sprites/Circle16x16.png" id="7_8sexr"]
 [ext_resource type="Texture2D" uid="uid://1yydvvxep17" path="res://Assets/Sprites/Circle32x32.png" id="7_kwblu"]

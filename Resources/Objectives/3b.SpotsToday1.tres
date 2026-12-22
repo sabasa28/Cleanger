@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="objective" format=3 uid="uid://bhu3f5gwe18tm"]
 
-[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="1_oxki2"]
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="1_iqia5"]
 
 [resource]
-script = ExtResource("1_oxki2")
+script = ExtResource("1_iqia5")
 text = "Clean 8 spots in a day"
 condition = 5
-upgrade_to_unlock = "Minimap, Overtime"
+upgrade_to_unlock = "Minimap"
 metadata/_custom_type_script = "uid://h15t1q12cytw"

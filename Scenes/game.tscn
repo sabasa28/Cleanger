@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://0cwkukjtbrr8" path="res://Scripts/rising_fading_text.gd" id="11_1phco"]
 [ext_resource type="PackedScene" uid="uid://s1giahhsg5hp" path="res://Scenes/tool_drawing.tscn" id="12_rku1e"]
 [ext_resource type="PackedScene" uid="uid://cdr73n5qjk6q2" path="res://Scenes/window_square.tscn" id="13_1phco"]
+[ext_resource type="Script" uid="uid://bqdrs8gybemos" path="res://Scripts/TESTING_STUFF.gd" id="13_rfjv2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h4fw4"]
 shader = ExtResource("7_1l0tm")
@@ -16650,3 +16651,7 @@ position = Vector2(4216, -166080)
 
 [node name="@Node2D@66188" parent="tool_drawing3" unique_id=1434742307 instance=ExtResource("13_1phco")]
 position = Vector2(4712, -166080)
+
+[node name="TESTING_MODE" type="Node2D" parent="." unique_id=1134910349]
+script = ExtResource("13_rfjv2")
+elon_musk = true

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_wiirc")
-text = "Clean 15 floors"
+text = "Clean the first 15 floors"
 condition = 6
+coins_to_award = 900
 metadata/_custom_type_script = "uid://h15t1q12cytw"

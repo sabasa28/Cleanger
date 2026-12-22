@@ -38,7 +38,7 @@ func on_window_cleaned(window_num : int, window_pos : Vector2) -> void:
 			break
 	if floor_cleaned:
 		floors_state[window_floor] = true
-		Stats.add_floor_cleaned(window_floor)
+		Stats.add_floor_cleaned(floors_state)
 
 func reset_windows(player_inital_pos : Vector2) -> void:
 	#window_spawn_origin.x = Stats.get_map_h_limits().x

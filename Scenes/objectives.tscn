@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://ceapmndublf88"]
 
 [ext_resource type="Script" uid="uid://b1na4udcebee5" path="res://Scripts/objectives.gd" id="1_2s8qj"]
-[ext_resource type="Script" uid="uid://k5cibvrt1meu" path="res://Assets/Sprites/objective_set.gd" id="2_whe8l"]
-[ext_resource type="Resource" uid="uid://c4sdsm0ngyn66" path="res://Resources/Objectives/WindowsToday1.tres" id="3_mh8vo"]
-[ext_resource type="Resource" uid="uid://dx7uf2p7fw7hs" path="res://Resources/Objectives/Floors1.tres" id="4_ulmjy"]
-[ext_resource type="Resource" uid="uid://pyk0d46p0s3r" path="res://Resources/Objectives/CoinsToday1.tres" id="5_3q2xl"]
-[ext_resource type="Resource" uid="uid://ukl6f8e1gp5u" path="res://Resources/Objectives/Spots1.tres" id="6_v48pj"]
-[ext_resource type="Resource" uid="uid://bhu3f5gwe18tm" path="res://Resources/Objectives/SpotsToday1.tres" id="7_aevrf"]
-[ext_resource type="Resource" uid="uid://c4hnafranpgkt" path="res://Resources/Objectives/Coins1.tres" id="8_t06hc"]
+[ext_resource type="Script" uid="uid://k5cibvrt1meu" path="res://Scripts/objective_set.gd" id="2_whe8l"]
+[ext_resource type="Resource" uid="uid://c4sdsm0ngyn66" path="res://Resources/Objectives/1b.WindowsToday1.tres" id="3_mh8vo"]
+[ext_resource type="Resource" uid="uid://dx7uf2p7fw7hs" path="res://Resources/Objectives/1a.Floors1.tres" id="4_ulmjy"]
+[ext_resource type="Resource" uid="uid://pyk0d46p0s3r" path="res://Resources/Objectives/2b.CoinsToday1.tres" id="5_3q2xl"]
+[ext_resource type="Resource" uid="uid://ukl6f8e1gp5u" path="res://Resources/Objectives/2a.Spots1.tres" id="6_v48pj"]
+[ext_resource type="Resource" uid="uid://chkadtsjp7piy" path="res://Resources/Objectives/4b.ReachFloor1.tres" id="7_3q2xl"]
+[ext_resource type="Resource" uid="uid://bhu3f5gwe18tm" path="res://Resources/Objectives/3b.SpotsToday1.tres" id="7_aevrf"]
+[ext_resource type="Resource" uid="uid://c4hnafranpgkt" path="res://Resources/Objectives/3a.Coins1.tres" id="8_t06hc"]
+[ext_resource type="Resource" uid="uid://drq4e44n005an" path="res://Resources/Objectives/4a.Floors2.tres" id="10_v48pj"]
 
 [sub_resource type="Resource" id="Resource_b6taf"]
 script = ExtResource("2_whe8l")
@@ -24,9 +26,15 @@ metadata/_custom_type_script = "uid://k5cibvrt1meu"
 [sub_resource type="Resource" id="Resource_l6g7q"]
 script = ExtResource("2_whe8l")
 minor_objective = ExtResource("8_t06hc")
+mayor_objective = ExtResource("7_3q2xl")
+metadata/_custom_type_script = "uid://k5cibvrt1meu"
+
+[sub_resource type="Resource" id="Resource_ynvi7"]
+script = ExtResource("2_whe8l")
+minor_objective = ExtResource("10_v48pj")
 mayor_objective = ExtResource("7_aevrf")
 metadata/_custom_type_script = "uid://k5cibvrt1meu"
 
 [node name="Objectives" type="Node" unique_id=687341925]
 script = ExtResource("1_2s8qj")
-objectives = Array[ExtResource("2_whe8l")]([SubResource("Resource_b6taf"), SubResource("Resource_wx844"), SubResource("Resource_l6g7q")])
+objectives = Array[ExtResource("2_whe8l")]([SubResource("Resource_b6taf"), SubResource("Resource_wx844"), SubResource("Resource_l6g7q"), SubResource("Resource_ynvi7")])

@@ -2,7 +2,7 @@ extends Node
 
 signal on_coins_changed(coins_total, coins_this_run, coins_just_earned)
 signal on_height_changed(current_height, last_height)
-signal on_floor_cleaned(floor_cleaned, total_floors_cleaned)
+signal on_floor_cleaned(total_floors_cleaned, floors_state)
 signal on_window_cleaned(current_run_windows_cleaned)
 signal on_total_windows_updated(current_total_windows_cleaned)
 signal on_spot_cleaned(spots_cleaned_run)
@@ -18,7 +18,7 @@ signal on_super_impulse_enabled()
 
 var gameplay_controller : GameplayController
 
-var total_coins : int = 1000000000000000
+var total_coins : int = 0
 var run_coins : int = 0
 var run_coins_for_objectives : int = 0
 var run_upgrades_unlocked : String = ""
@@ -97,7 +97,7 @@ var stun_resistance : float = 0.0
 
 var max_overtime_time : float = 20.0
 var overtime_time : float = 0.0
-var overtime_extra_coin_percentage : float = 10.0
+var overtime_extra_coin_percentage : float = 0.0
 var on_overtime : bool = false
 
 var super_impulse_enabled : bool = false
@@ -199,7 +199,7 @@ func try_remove_coins_from_total(coins_to_remove : int) -> bool:
 	else:
 		return false
 
-func add_floor_cleaned(floor_cleaned : int) -> void:
+func add_floor_cleaned(floors_state : Array[bool]) -> void:
 	floors_cleaned += 1 #necessary??
 	#if super_water_bomb_enabled:
 		#var spawned_bomb = Stats.water_bomb_prefab.instantiate()
@@ -207,7 +207,7 @@ func add_floor_cleaned(floor_cleaned : int) -> void:
 		#spawned_bomb.global_position = player.global_position
 		#player.add_sibling(spawned_bomb)
 		#spawned_bomb.initialize(false, true)
-	on_floor_cleaned.emit(floor_cleaned, floors_cleaned)
+	on_floor_cleaned.emit(floors_cleaned, floors_state)
 
 func add_window_cleaned(window_pos : Vector2) -> void:
 	run_windows_cleaned += 1

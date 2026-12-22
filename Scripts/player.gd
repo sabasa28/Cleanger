@@ -71,6 +71,9 @@ var camera_offest : Vector2
 
 func _ready() -> void:
 	#camera_offest = camera.position
+	var floors_to_check : int = 15
+	for i in floors_to_check:
+		print(i)
 	stun_sprite.visible = false
 	stun_anim.stop()
 	swipe_modified_cooldown = swipe_base_cooldown / Stats.speed_modifier
@@ -199,7 +202,7 @@ func _process(delta: float) -> void:
 			else:
 				cleaner.visible = true
 	
-	if super_impulse_unlocked && !swiping && !charging_impulse && !impulse_flying &&Input.is_action_pressed("impulse"): #si queda aplicar stun
+	if super_impulse_unlocked && !stunned && !cleaner.cleaning && !playing_swipe_anim && !charging_impulse && !impulse_flying &&Input.is_action_pressed("impulse"): #si queda aplicar stun
 		charging_impulse = true
 		cleaner.visible = false
 		gravity_scale = 0.0
@@ -300,6 +303,10 @@ func stun(stun_time : float) -> void:
 		return
 	stun_time *= (1.0 - stun_resistance)
 	if stun_timer < stun_time:
+		if charging_impulse:
+			charging_impulse = false
+			cleaner.visible = true
+			gravity_scale = initial_gravity_scale
 		stun_timer = stun_time
 		stunned = true
 		stun_sprite.visible = true

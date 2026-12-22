@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="objective" format=3 uid="uid://chkadtsjp7piy"]
+
+[ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="1_xgby3"]
+
+[resource]
+script = ExtResource("1_xgby3")
+text = "Llegá a la cima del edificio."
+condition = 14
+upgrade_to_unlock = "Overtime"
+metadata/_custom_type_script = "uid://h15t1q12cytw"

@@ -362,7 +362,7 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -82.714935
 offset_right = 0.2850647
-offset_bottom = 19.0
+offset_bottom = 28.0
 grow_horizontal = 0
 theme_override_constants/margin_top = 9
 theme_override_constants/margin_right = 29
@@ -408,10 +408,10 @@ horizontal_alignment = 1
 [node name="ControlCENTRAR" type="Control" parent="GameplayUI/Minimap/Minimap" unique_id=969819836]
 layout_mode = 1
 anchors_preset = 0
-offset_left = 97.5
-offset_top = 97.5
-offset_right = 137.5
-offset_bottom = 137.5
+offset_left = 75.0
+offset_top = 75.0
+offset_right = 75.0
+offset_bottom = 75.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Control" type="Control" parent="GameplayUI/Minimap/Minimap/ControlCENTRAR" unique_id=2143313156]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_6wfrv"]
 [ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="1_y8ll2"]
-[ext_resource type="Resource" uid="uid://bhu3f5gwe18tm" path="res://Resources/Objectives/SpotsToday1.tres" id="2_6wfrv"]
+[ext_resource type="Resource" uid="uid://chkadtsjp7piy" path="res://Resources/Objectives/4b.ReachFloor1.tres" id="3_6wfrv"]
 [ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="3_j8lr3"]
 
 [resource]
@@ -17,5 +17,5 @@ upgrade_main_amount = 2.0
 upgrade_extra_amount = 2.0
 stat_to_modify = 24
 button = NodePath("MarginContainer/Control/HorasExtra")
-objective_dependencies = Array[ExtResource("1_y8ll2")]([ExtResource("2_6wfrv")])
+objective_dependencies = Array[ExtResource("1_y8ll2")]([ExtResource("3_6wfrv")])
 metadata/_custom_type_script = "uid://b13bbk8g4cak"

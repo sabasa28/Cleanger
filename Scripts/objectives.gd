@@ -56,7 +56,7 @@ func _ready() -> void:
 func set_obj_function(obj : objective) -> void:
 	match obj.condition:
 		possible_objectives.clean_floors_1:
-			obj.function = Callable(check_clean_first_floor)
+			obj.function = Callable(check_clean_first_floors_1)
 			obj.signal_ref = Stats.on_floor_cleaned
 		
 		possible_objectives.clean_windows_today_1:
@@ -79,8 +79,13 @@ func set_obj_function(obj : objective) -> void:
 			obj.function = Callable(check_spots_today_1)
 			obj.signal_ref = Stats.on_spot_cleaned
 		
+		possible_objectives.reach_floor_1:
+			obj.function = Callable(check_player_reach_floor_1)
+			obj.signal_ref = Stats.on_height_changed
+		
 		possible_objectives.clean_floors_2:
-			pass
+			obj.function = Callable(check_clean_first_floors_2)
+			obj.signal_ref = Stats.on_floor_cleaned
 
 
 func on_objective_completed(condition_met : Callable) -> void:
@@ -110,7 +115,8 @@ func on_objective_completed(condition_met : Callable) -> void:
 	
 	if obj_set.minor_objective.completed && obj_set.mayor_objective.completed:
 		current_obj_set += 1
-		initiate_objective()
+		if current_obj_set < objectives.size():
+			initiate_objective()
 
 func initiate_objective() -> void:
 	connect_objective_callbacks(objectives[current_obj_set].minor_objective)
@@ -120,23 +126,16 @@ func initiate_objective() -> void:
 func connect_objective_callbacks(obj : objective) -> void:
 	obj.signal_ref.connect(obj.function)
 
-func check_clean_first_3_floors_today(last_floor_cleaned : int, total_floors_cleaned : int) -> void:
-	var mission_floors_cleaned : bool = false
-	
-	for i in first_3_floors_clean_state.size():
-		if i == last_floor_cleaned && first_3_floors_clean_state[i] == false:
-			first_3_floors_clean_state[i] = true
-			mission_floors_cleaned = true
-			for j in first_3_floors_clean_state.size():
-				if !first_3_floors_clean_state[j]:
-					mission_floors_cleaned = false
-					break
-	if mission_floors_cleaned:
-		on_objective_completed(check_clean_first_3_floors_today)
+func check_clean_first_floors_1(_total_floors_cleaned : int, floors_state : Array[bool]) -> void:
+	if floors_state[0] == true:
+		on_objective_completed(check_clean_first_floors_1)
 
-func check_clean_first_floor(last_floor_cleaned : int, _total_floors_cleaned : int) -> void:
-	if last_floor_cleaned == 0:
-		on_objective_completed(check_clean_first_floor)
+func check_clean_first_floors_2(_total_floors_cleaned : int, floors_state : Array[bool]) -> void:
+	var floors_to_check : int = 15
+	for i in floors_to_check:
+		if !floors_state[i]:
+			return
+	on_objective_completed(check_clean_first_floors_2)
 
 func check_cleaned_windows_today_1(run_windows_cleaned : int) -> void:
 	if run_windows_cleaned >= 6:
@@ -168,7 +167,7 @@ func check_clean_windows_today_1(run_windows_cleaned) -> void:
 
 func check_clean_spots_1(_run_spots_cleaned) -> void:
 	spots_cleaned_since_mission += 1
-	if spots_cleaned_since_mission >= 20:
+	if spots_cleaned_since_mission >= 12:
 		spots_cleaned_since_mission = 0
 		on_objective_completed(check_clean_spots_1)
 
@@ -187,18 +186,18 @@ func check_clean_golden_spots_1(_spots_cleaned) -> void:
 	if golden_spots_cleaned_since_mission >= 1:
 		on_objective_completed(check_clean_golden_spots_1)
 
-func check_player_reach_floor(player_y : float, _last_player_y : float) -> void:
+func check_player_reach_floor_1(player_y : float, _last_player_y : float) -> void:
 	var current_floor = abs((player_y - window_spawn_y) / window_height) + 1 #para no empezar en piso 0 
-	if current_floor >= 50: 
-		on_objective_completed(check_player_reach_floor)
+	if current_floor >= 20:
+		on_objective_completed(check_player_reach_floor_1)
 
 func check_coins_since_mission_1(_total_coins, _run_coins, coins_earned) -> void:
 	coins_earned_since_mission += coins_earned
-	if coins_earned_since_mission > 100:
+	if coins_earned_since_mission > 3000:
 		on_objective_completed(check_coins_since_mission_1)
 
 func check_coins_today_1(_total_coins, run_coins, _coins_just_earned) -> void:
-	if run_coins >= 500:
+	if run_coins >= 350:
 		on_objective_completed(check_coins_today_1)
 
 func check_meters_climbed_1(player_y : float, last_player_y : float) -> void:

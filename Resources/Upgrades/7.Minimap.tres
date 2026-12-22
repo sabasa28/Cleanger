@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="upgrade" format=3 uid="uid://b6cqfg8lvx3h6"]
 
 [ext_resource type="Script" uid="uid://bjten1lq0xe2e" path="res://Scripts/upgrade_dependency.gd" id="1_xh5ci"]
+[ext_resource type="Resource" uid="uid://bhu3f5gwe18tm" path="res://Resources/Objectives/3b.SpotsToday1.tres" id="3_05x57"]
 [ext_resource type="Script" uid="uid://h15t1q12cytw" path="res://Scripts/objective.gd" id="3_w2axb"]
-[ext_resource type="Resource" uid="uid://bhu3f5gwe18tm" path="res://Resources/Objectives/SpotsToday1.tres" id="4_5gith"]
 [ext_resource type="Script" uid="uid://b13bbk8g4cak" path="res://Scripts/upgrade.gd" id="5_vggsp"]
 
 [resource]
@@ -12,5 +12,5 @@ description = "Desbloquea un minimapa que te muestra el estado de las ventanas a
 upgrade_price = Array[int]([100])
 stat_to_modify = 25
 button = NodePath("MarginContainer/Control/Minimapa")
-objective_dependencies = Array[ExtResource("3_w2axb")]([ExtResource("4_5gith")])
+objective_dependencies = Array[ExtResource("3_w2axb")]([ExtResource("3_05x57")])
 metadata/_custom_type_script = "uid://b13bbk8g4cak"
