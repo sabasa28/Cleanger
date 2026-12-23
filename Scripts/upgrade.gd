@@ -166,7 +166,6 @@ func apply_upgrade() -> bool:
 			Stats.raise_spot_value(upgrade_extra_amount)
 		modifiable_stat.overtime_time:
 			Stats.raise_overtime_time(upgrade_main_amount)
-			Stats.raise_overtime_extra_coins_percentage(upgrade_extra_amount)
 		modifiable_stat.minimapaV1:
 			Stats.enable_minimap_v1()
 		modifiable_stat.minimapaV2:

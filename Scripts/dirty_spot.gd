@@ -61,6 +61,9 @@ func clean_once() -> void:
 				dirt_left = 0.0
 	if dirt_left > 0.0:
 		var divisor_dirt_to_remove : float = (cleaning_resistance - Stats.spot_removal_power)
+		var dirt_to_remove : float = (cleaning_resistance / divisor_dirt_to_remove)
+		if dirt_left < cleaning_resistance:
+			dirt_left = floor(dirt_left / dirt_to_remove) * dirt_to_remove #en caso de que haya sido limpiado con otro removal power lo redondeamos al nivel de limpio mas cercano dentro de las fracciones del nuevo removal power
 		if divisor_dirt_to_remove > 1.0:
 			dirt_left -= (cleaning_resistance / divisor_dirt_to_remove)
 		else:

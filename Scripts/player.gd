@@ -71,9 +71,6 @@ var camera_offest : Vector2
 
 func _ready() -> void:
 	#camera_offest = camera.position
-	var floors_to_check : int = 15
-	for i in floors_to_check:
-		print(i)
 	stun_sprite.visible = false
 	stun_anim.stop()
 	swipe_modified_cooldown = swipe_base_cooldown / Stats.speed_modifier

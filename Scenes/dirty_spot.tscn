@@ -6,6 +6,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7ff18"]
 shader = ExtResource("2_1tmk4")
+shader_parameter/modulate_color = Vector4(1, 1, 1, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m8yxx"]
 radius = 13.341664

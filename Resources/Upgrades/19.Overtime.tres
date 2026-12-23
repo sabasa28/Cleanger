@@ -8,13 +8,12 @@
 [resource]
 script = ExtResource("3_j8lr3")
 name = "Horas extra"
-initial_description = "Te permite seguir trabajando durante 2 segundos más. Durante este tiempo ganas un 10% extra de monedas"
-description = "Mejora las \"Horas extra\" aumentando en & segundos la duración y en @% las monedas ganadas"
+initial_description = "Te permite seguir trabajando durante 5 segundos más."
+description = "Mejora las \"Horas extra\" aumentando en & segundos la duración"
 description_modifier = 3
 extra_modifier_N = 10.0
-upgrade_price = Array[int]([200, 800, 1600, 2400, 3200, 4000, 4800, 5600, 6400, 7200])
-upgrade_main_amount = 2.0
-upgrade_extra_amount = 2.0
+upgrade_price = Array[int]([200, 800, 1600, 2400, 3200])
+upgrade_main_amount = 5.0
 stat_to_modify = 24
 button = NodePath("MarginContainer/Control/HorasExtra")
 objective_dependencies = Array[ExtResource("1_y8ll2")]([ExtResource("3_6wfrv")])
