@@ -9,6 +9,8 @@ extends CanvasLayer
 @export var combo_timer_stoped_color : Color
 @export var objective_label1 : RichTextLabel
 @export var objective_label2 : RichTextLabel
+var objective_1_crossed_out : bool = false
+var objective_2_crossed_out : bool = false
 @export var windows_label : RichTextLabel
 @export var floors_label : RichTextLabel
 @export var final_windows_label : Label
@@ -95,6 +97,8 @@ func format_time(time_left_num : int) -> String:
 	return str(mins, ":", secs)
 
 func update_objectives_text(minor_objective_text : String, mayor_objective_text : String) -> void:
+	objective_1_crossed_out = false
+	objective_2_crossed_out = false
 	fade_out_text_change_obj_fade_in(minor_objective_text, mayor_objective_text)
 
 func fade_out_text_change_obj_fade_in(minor_objective_text : String, mayor_objective_text : String) -> void:
@@ -111,8 +115,16 @@ func fade_out_text_change_obj_fade_in(minor_objective_text : String, mayor_objec
 	
 	objective_label1.set("theme_override_colors/default_color", Color.TRANSPARENT)
 	objective_label2.set("theme_override_colors/default_color", Color.TRANSPARENT)
-	objective_label1.text = minor_objective_text
-	objective_label2.text = mayor_objective_text
+	if objective_1_crossed_out:
+		objective_label1.text = "[i]" + minor_objective_text + "[/i]"
+	else:
+		objective_label1.text = minor_objective_text
+	
+	if objective_2_crossed_out:
+		objective_label2.text = "[i]" + mayor_objective_text + "[/i]"
+	else:
+		objective_label2.text = mayor_objective_text
+	
 	timer = 0.0
 	
 	while timer < fade_time:
@@ -125,9 +137,11 @@ func fade_out_text_change_obj_fade_in(minor_objective_text : String, mayor_objec
 	objective_label2.set("theme_override_colors/default_color", initial_color_2)
 
 func cross_out_minor_objective() -> void:
+	objective_1_crossed_out = true
 	cross_out_objective(0)
 
 func cross_out_mayor_objective() -> void:
+	objective_2_crossed_out = true
 	cross_out_objective(1)
 
 func cross_out_objective(obj_num : int) -> void:

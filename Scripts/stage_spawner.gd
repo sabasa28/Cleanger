@@ -24,6 +24,7 @@ func _ready() -> void:
 	window_min_super_pixels_to_clear = int((window_super_pixels_per_side.x * window_super_pixels_per_side.y) * Stats.necessary_cleanlyness)
 	Objectives.window_height = window_interval.y
 	Objectives.window_spawn_y = window_spawn_origin.y
+	Stats.on_floors_state_required.connect(provide_floors_stats)
 
 func on_window_cleaned(window_num : int, window_pos : Vector2) -> void:
 	InGameUi.clean_minimap_window(window_num)
@@ -136,3 +137,6 @@ func get_weird_window_sprite() -> Texture2D:
 func _exit_tree() -> void:
 	if map_loading_thread.is_alive():
 		map_loading_thread.wait_to_finish()
+
+func provide_floors_stats() -> void:
+	Stats.check_floors_state_for_objectives(floors_state)

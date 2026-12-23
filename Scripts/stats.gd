@@ -1,11 +1,11 @@
 extends Node
 
 signal on_coins_changed(coins_total, coins_this_run, coins_just_earned)
-signal on_height_changed(current_height, last_height)
+signal on_height_changed(current_height, last_height, map)
 signal on_floor_cleaned(total_floors_cleaned, floors_state)
-signal on_window_cleaned(current_run_windows_cleaned)
+signal on_window_cleaned(current_run_windows_cleaned, windows_just_cleaned)
 signal on_total_windows_updated(current_total_windows_cleaned)
-signal on_spot_cleaned(spots_cleaned_run)
+signal on_spot_cleaned(spots_cleaned_run, spots_just_cleaned)
 signal on_run_started
 signal on_run_ended
 signal on_rotation_speed_changed(current_rot_speed)
@@ -15,6 +15,10 @@ signal on_cleaner_explotion_unlocked()
 signal on_pasive_water_bomb_unlocked()
 signal on_water_bomb_frenesi_started()
 signal on_super_impulse_enabled()
+#objectives instacomplete callbacks
+signal on_floors_state_required()
+signal on_windows_state_required()
+signal on_coins_state_required()
 
 var gameplay_controller : GameplayController
 
@@ -137,6 +141,7 @@ func set_initial_values() -> void:
 	on_rotation_speed_changed.emit(rotation_speed)
 	on_speed_modified.emit(speed_modifier, cleaner_speed_level)
 	on_width_modified.emit(cleaner_width_level)
+	#on_windows_state_required.connect()
 
 func start_run() -> void:
 	on_run_started.emit()
@@ -194,7 +199,7 @@ func add_run_coins_to_total() -> void:
 func try_remove_coins_from_total(coins_to_remove : int) -> bool:
 	if coins_to_remove < total_coins:
 		total_coins -= coins_to_remove
-		on_coins_changed.emit(total_coins, 0, 0)
+		on_coins_changed.emit(total_coins, run_coins, 0)
 		return true
 	else:
 		return false
@@ -221,7 +226,7 @@ func add_window_cleaned(window_pos : Vector2) -> void:
 			on_water_bomb_frenesi_started.emit()
 	try_add_combo()
 	update_window_related_ui(coins_gained, window_pos)
-	on_window_cleaned.emit(run_windows_cleaned)
+	on_window_cleaned.emit(run_windows_cleaned, 1)
 
 func try_add_combo() -> void:
 	if initial_combo_value == 0.0: #this means we didn't unlock combo yet
@@ -255,11 +260,11 @@ func on_combo_finished() -> void:
 		current_combo_coins = 0
 
 func check_height(player_height : float, last_player_height : float) -> void:
-	on_height_changed.emit(player_height, last_player_height)
+	on_height_changed.emit(player_height, last_player_height, current_map)
 
 func add_dirty_spot_cleaned(spot : Node2D) -> void: #remover parametro?
 	run_spots_cleaned += 1
-	on_spot_cleaned.emit(run_spots_cleaned)
+	on_spot_cleaned.emit(run_spots_cleaned, 1)
 
 func add_golden_spot_cleaned(golden_spot : Node2D) -> void: #remover parametro?
 	golden_spots_cleaned += 1
@@ -441,3 +446,18 @@ func raise_current_map_num() -> void:
 
 func enable_super_impulse() -> void:
 	on_super_impulse_enabled.emit()
+
+func request_floor_state() -> void:
+	on_floors_state_required.emit()
+
+func check_floors_state_for_objectives(floors_state : Array[bool]) -> void:
+	on_floor_cleaned.emit(floors_cleaned, floors_state)
+
+func check_windows_cleaned_for_objectives() -> void:
+	on_window_cleaned.emit(run_windows_cleaned, 0)
+
+func check_coins_earned_for_objectives() -> void:
+	on_coins_changed.emit(total_coins, run_coins, 0)
+
+func check_spots_cleaned_for_objectives() -> void:
+	on_spot_cleaned.emit(run_spots_cleaned, 0)
