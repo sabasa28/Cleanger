@@ -181,7 +181,6 @@ func update_run_windows_floors_and_combo(windows : int, spots : int) -> void:
 func reset_ui() -> void:
 	windows_label.text = str(0)
 	return
-	floors_label.text = str(1.0, "x")
 
 func show_run_stats() -> void:
 	end_day_button.disabled = true

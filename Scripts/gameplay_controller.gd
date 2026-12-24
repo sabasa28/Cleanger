@@ -43,6 +43,8 @@ func _ready() -> void:
 	InGameUi.visible = true
 	atmosphere_light_light_panel.color = Color.LIGHT_GOLDENROD
 	atmosphere_dark_light_panel.color = Color.MIDNIGHT_BLUE
+	atmosphere_dark_light_panel.color.a = initial_alpha
+	atmosphere_light_light_panel.color.a = 0.0
 	max_overtime_time = Stats.max_overtime_time
 	set_building_limits()
 	stage_spawner.reset_windows(player.initial_pos)
@@ -51,6 +53,7 @@ func _ready() -> void:
 	Stats.set_initial_values()
 	combo_timer_speed = Stats.combo_time_lowering_speed
 	upgrades_ui.on_upgrades_finished.connect(start_cleaning_phase)
+	player.pause()
 	start_cleaning_phase()
 	max_time_between_pelican_spawn = Stats.max_time_pelican_spawn
 	time_until_next_pelican_spawn = randf_range(min_time_between_pelican_spawn, max_time_between_pelican_spawn)
@@ -157,3 +160,6 @@ func release_floating_numbers(number : int, pos : Vector2) -> void:
 
 func update_map() -> void:
 	stage_spawner.reset_windows(player.initial_pos)
+
+func start_initial_animation() -> void:
+	pass
